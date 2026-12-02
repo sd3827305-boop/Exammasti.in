@@ -1179,6 +1179,34 @@
     }
 
     initApp();
+    // Phone Back Button Fix
+    (function() {
+      const origOpenDash = openCourseDashboard;
+      openCourseDashboard = function(cId) {
+        origOpenDash(cId);
+        history.pushState({ page: "dashboard" }, "");
+      };
+
+      const origStartQuiz = start100QuestionDemo;
+      start100QuestionDemo = function(modeTag) {
+        origStartQuiz(modeTag);
+        history.pushState({ page: "quiz" }, "");
+      };
+
+      window.addEventListener("popstate", function() {
+        const quiz = document.getElementById("quizEngine");
+        const dash = document.getElementById("courseDashboard");
+        const reg = document.getElementById("regOverlay");
+
+        if (reg && reg.style.display === "flex") {
+          hideOverlay();
+        } else if (quiz && quiz.style.display === "block") {
+          exitQuiz();
+        } else if (dash && dash.style.display === "block") {
+          closeDashboard();
+        }
+      });
+    })();
   </script>
 </body>
 </html>
