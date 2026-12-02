@@ -3,394 +3,884 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exammasti.in - Notes, PDFs &amp; Practice Quiz</title>
+  <title>Exammasti.in — Study Notes, PDFs & Quizzes</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #1f2937;
-      line-height: 1.6;
-    }
-    header {
-      background: #0f294a;
-      color: #ffffff;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand img {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
-      object-fit: cover;
-      background: #ffffff;
-    }
-    .brand-title {
-      font-size: 1.35rem;
-      font-weight: bold;
-    }
-    .status-badge {
-      background: #1e40af;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 0.9rem;
-    }
-    .container {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 0 16px;
-    }
-    .hero {
-      background: linear-gradient(135deg, #1d4ed8, #0f294a);
-      color: #ffffff;
-      padding: 28px 22px;
-      border-radius: 14px;
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .shayari {
-      font-size: 1.15rem;
-      font-weight: bold;
-      margin-top: 12px;
-      color: #fde68a;
-    }
-    h2 {
-      font-size: 1.3rem;
-      margin-bottom: 14px;
-      color: #0f294a;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    .card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      border: 1px solid #e5e7eb;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .card h3 {
-      font-size: 1.1rem;
-      color: #111827;
-    }
-    .btn {
-      background: #1d4ed8;
-      color: #ffffff;
-      border: none;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: bold;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-    }
-    .btn:hover { background: #1e40af; }
-    .btn-green { background: #15803d; }
-    .btn-green:hover { background: #166534; }
-    .coming-badge {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 0.8rem;
-      font-weight: bold;
-      padding: 4px 10px;
-      border-radius: 20px;
-      width: fit-content;
-    }
-    .demo-box {
-      display: none;
-      background: #ffffff;
-      border: 2px solid #1d4ed8;
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 28px;
-    }
-    .demo-box img {
-      max-width: 100%;
-      width: 420px;
-      border-radius: 8px;
-      margin-top: 12px;
-      border: 1px solid #cbd5e1;
-    }
-    .quiz-option {
-      display: block;
-      width: 100%;
-      text-align: left;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-top: 8px;
-      cursor: pointer;
-      font-size: 0.95rem;
+      color: #0f172a;
+      line-height: 1.5;
+      padding-bottom: 90px;
     }
-    .quiz-option:hover { background: #e2e8f0; }
 
-    /* Registration Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.6);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
-    .modal {
+    /* Top Navbar */
+    .topbar {
       background: #ffffff;
-      width: 100%;
-      max-width: 420px;
-      border-radius: 12px;
-      padding: 22px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    }
-    .modal h3 { margin-bottom: 8px; color: #0f294a; }
-    .modal label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: bold;
-      margin-top: 12px;
-      margin-bottom: 4px;
-    }
-    .modal input, .modal select {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-    .modal-actions {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
       display: flex;
-      gap: 10px;
-      margin-top: 18px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
-    .btn-cancel {
-      background: #e5e7eb;
-      color: #1f2937;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo-wrap {
+      width: 44px; height: 44px; border-radius: 50%;
+      overflow: hidden; border: 2px solid #1e3a5f;
+      background: #173459; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
     }
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title { font-size: 1.2rem; font-weight: 800; color: #173459; line-height: 1.1; }
+    .brand-title span { color: #ea580c; }
+    .brand-sub { font-size: 0.7rem; color: #64748b; font-weight: 600; }
+    .user-info {
+      font-size: 0.8rem; font-weight: 700; color: #047857;
+      background: #ecfdf5; border: 1px solid #a7f3d0;
+      padding: 5px 11px; border-radius: 999px; display: none;
+    }
+
+    .container { max-width: 680px; margin: 18px auto; padding: 0 14px; }
+
+    /* Hero Banner */
+    .banner {
+      background: linear-gradient(135deg, #173459 0%, #1e40af 60%, #2563eb 100%);
+      color: #ffffff; padding: 26px 18px; border-radius: 22px; text-align: center;
+      margin-bottom: 24px; box-shadow: 0 12px 24px -6px rgba(23, 52, 89, 0.3);
+    }
+    .hero-logo-wrap {
+      width: 96px; height: 96px; margin: 0 auto 12px auto;
+      border-radius: 50%; overflow: hidden;
+      border: 4px solid #ffffff; background: #173459;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .banner h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: 0.3px; }
+    .banner h1 span { color: #fb923c; }
+    .banner-tag {
+      font-size: 0.88rem; color: #dbeafe; margin-top: 4px; font-weight: 500;
+    }
+    .quote {
+      margin-top: 14px; padding: 12px 14px; background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(4px); border-radius: 14px; color: #fef3c7; font-weight: 600;
+      font-size: 0.98rem; border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 22px 0 14px 0; padding-left: 10px; border-left: 4px solid #ea580c;
+    }
+    .section-head h2 { font-size: 1.15rem; font-weight: 800; color: #0f172a; }
+    .section-head span {
+      font-size: 0.72rem; font-weight: 700; color: #2563eb;
+      background: #eff6ff; padding: 3px 9px; border-radius: 999px;
+    }
+
+    /* Courses Grid */
+    .grid-app { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+    .app-card {
+      background: #ffffff; border-radius: 20px; padding: 18px 12px; text-align: center;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05); border: 1px solid #e2e8f0;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; cursor: pointer;
+    }
+    .app-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 18px rgba(15, 23, 42, 0.1);
+      border-color: #93c5fd;
+    }
+    .icon-circle {
+      width: 64px; height: 64px; border-radius: 50%; background: #eff6ff;
+      border: 2px solid #dbeafe; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px; font-size: 1.85rem;
+    }
+    .app-card h3 { font-size: 0.98rem; color: #0f172a; font-weight: 800; margin-bottom: 3px; }
+    .course-sub { font-size: 0.74rem; color: #64748b; margin-bottom: 8px; }
+
+    .badge-status {
+      display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 3px 10px;
+      border-radius: 999px; letter-spacing: 0.6px; text-transform: uppercase;
+    }
+    .badge-live { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-soon { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    .price-container { margin-top: 8px; }
+    .original-price {
+      font-size: 0.76rem; color: #94a3b8; text-decoration: line-through; margin-right: 4px;
+    }
+    .badge-price {
+      display: inline-block; font-size: 0.88rem; font-weight: 800; padding: 3px 11px;
+      border-radius: 999px; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;
+    }
+    .offer-tag {
+      display: block; font-size: 0.72rem; font-weight: 700; background: #fef3c7;
+      color: #92400e; padding: 3px 8px; border-radius: 999px; margin-top: 6px;
+      border: 1px solid #f59e0b;
+    }
+
+    /* Course Dashboard */
+    .course-dashboard {
+      display: none; background: #ffffff; border-radius: 22px; padding: 20px;
+      border: 2px solid #2563eb; margin-bottom: 28px;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+    }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9;
+      color: #334155; padding: 7px 14px; border-radius: 999px; font-weight: 700;
+      font-size: 0.82rem; cursor: pointer; margin-bottom: 14px; border: 1px solid #cbd5e1;
+    }
+    .back-btn:hover { background: #e2e8f0; }
+    .dash-meta {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px 0;
+    }
+    .meta-chip {
+      font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+    }
+    .meta-chip.blue { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+
+    .category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .cat-card {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 14px 10px;
+      border-radius: 14px; text-align: center; cursor: pointer; transition: all 0.2s;
+    }
+    .cat-card:hover, .cat-card.active {
+      background: #eff6ff; border-color: #2563eb; transform: translateY(-2px);
+    }
+    .cat-card h4 { color: #173459; font-size: 0.94rem; font-weight: 800; margin-bottom: 3px; }
+    .cat-card p { font-size: 0.74rem; color: #64748b; }
+
+    .sub-options {
+      display: none; margin-top: 18px; padding-top: 16px; border-top: 2px dashed #bfdbfe;
+    }
+    .option-pill {
+      width: 100%; background: #eff6ff; border: 1px solid #bfdbfe;
+      color: #173459; padding: 13px 15px; border-radius: 14px; font-weight: 700;
+      font-size: 0.94rem; text-align: left; margin-top: 10px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.2s;
+    }
+    .option-pill:hover { background: #dbeafe; border-color: #60a5fa; }
+
+    .demo-access-box {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1.5px solid #f59e0b; padding: 16px; border-radius: 16px;
+      margin-top: 22px; text-align: center;
+    }
+    .demo-access-box h4 { color: #92400e; font-size: 1rem; font-weight: 800; }
+    .demo-access-box p { font-size: 0.84rem; color: #78350f; margin: 6px 0 12px 0; }
+
+    /* NCC Certificate Showcase inside Demo */
+    .ncc-cert-box {
+      display: none;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .ncc-cert-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      border: 1px solid #86efac;
+    }
+    .ncc-cert-box img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 12px;
+      border: 2px solid #173459;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+      display: block;
+      margin: 0 auto;
+    }
+    .ncc-cert-caption {
+      font-size: 0.8rem;
+      color: #475569;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* Quiz Engine */
+    .quiz-engine {
+      display: none; background: #ffffff; padding: 20px; border-radius: 22px;
+      border: 2px solid #10b981; margin-top: 18px;
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.12);
+    }
+    .quiz-top {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .quiz-badge {
+      background: #d1fae5; color: #065f46; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.82rem;
+    }
+    .progress-track {
+      width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px;
+      overflow: hidden; margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #2563eb);
+      transition: width 0.25s ease;
+    }
+    .ans-btn {
+      display: block; width: 100%; text-align: left; background: #f8fafc;
+      border: 1.5px solid #cbd5e1; padding: 12px 14px; border-radius: 12px;
+      margin-top: 10px; font-size: 0.96rem; font-weight: 600; cursor: pointer;
+      color: #0f172a;
+    }
+    .ans-btn:hover:not(:disabled) { background: #eff6ff; border-color: #60a5fa; }
+    .ans-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .ans-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .quiz-feedback {
+      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      font-size: 0.86rem; font-weight: 600; display: none;
+    }
+
+    /* Buttons & Modal */
+    .btn-action {
+      width: 100%; background: #2563eb; color: #ffffff; border: none; padding: 12px 16px;
+      border-radius: 12px; font-weight: 700; font-size: 0.96rem; cursor: pointer;
+    }
+    .btn-action:hover { background: #1d4ed8; }
+    .btn-cancel { background: #e2e8f0; color: #334155; }
+    .btn-cancel:hover { background: #cbd5e1; }
+
+    .overlay {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px); align-items: center; justify-content: center;
+      padding: 16px; z-index: 1000;
+    }
+    .popup {
+      background: #ffffff; width: 100%; max-width: 400px; border-radius: 22px;
+      padding: 22px; box-shadow: 0 20px 30px rgba(0, 0, 0, 0.25);
+    }
+    .popup h3 { color: #173459; margin-bottom: 6px; font-size: 1.25rem; }
+    .popup p { font-size: 0.88rem; color: #475569; margin-bottom: 14px; }
+    .popup label {
+      display: block; font-weight: 700; font-size: 0.84rem;
+      color: #334155; margin-top: 12px; margin-bottom: 4px;
+    }
+    .popup input {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1.5px solid #cbd5e1; font-size: 0.95rem; background: #f8fafc;
+    }
+    .popup-btns { display: flex; gap: 10px; margin-top: 20px; }
+
+    /* Floating WhatsApp Support */
+    .whatsapp-float {
+      position: fixed; bottom: 18px; right: 18px; background: #25d366; color: #ffffff;
+      padding: 11px 18px; border-radius: 999px; font-weight: 700; text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4); z-index: 99; font-size: 0.9rem;
+    }
+
+    /* Privacy-First Footer */
+    .site-footer {
+      max-width: 680px; margin: 36px auto 0 auto; padding: 16px 16px 10px 16px;
+      border-top: 1px solid #cbd5e1; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.78rem; color: #64748b;
+    }
+    .footer-wa { color: #059669; font-weight: 700; text-decoration: none; }
+    .footer-credit { margin-left: auto; color: #94a3b8; font-size: 0.74rem; }
   </style>
 </head>
 <body>
 
-  <header>
+  <!-- Top Navbar -->
+  <div class="topbar">
     <div class="brand">
-      <img src="logo.png" alt="Exammasti.in Logo" />
-      <div class="brand-title">Exammasti.in</div>
+      <div class="brand-logo-wrap" id="navLogoWrap">
+        <img src="logo.png" alt="Exammasti.in" onerror="renderFallbackLogo('navLogoWrap')" />
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">Exammasti<span>.in</span></div>
+        <div class="brand-sub">Study Notes, PDFs & Quizzes</div>
+      </div>
     </div>
-    <div class="status-badge" id="userStatus">एक बार रजिस्ट्रेशन करें</div>
-  </header>
+    <div id="userPill" class="user-info"></div>
+  </div>
 
   <div class="container">
-    <section class="hero">
-      <h1>Exammasti.in में आपका स्वागत है</h1>
-      <p class="shayari">
-        "सपनों की ऊँचाई तभी छू पाओगे, जब आज की मेहनत में जान लगाओगे।<br />
-        कल की कामयाबी उन्हीं के हिस्से आती है, जो आज हर मुश्किल से मुस्कुराकर टकराते हैं।"
-      </p>
-    </section>
+    <!-- Hero Banner -->
+    <div class="banner">
+      <div class="hero-logo-wrap" id="heroLogoWrap">
+        <img src="logo.png" alt="Exammasti.in Logo" onerror="renderFallbackLogo('heroLogoWrap')" />
+      </div>
+      <h1>Exammasti<span>.in</span></h1>
+      <div class="banner-tag">Smart Exam Preparation • Notes • PDFs • Mock Quizzes</div>
+      <div class="quote">
+        "न शब्दों का शोर, न झूठा कोई वादा — बस सच्ची मेहनत और कामयाबी का इरादा।"
+      </div>
+    </div>
 
-    <h2>तैयार स्टडी सेक्शन और डेमो</h2>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <h3>NCC 'C' Certificate डेमो और नोट्स</h3>
-          <p>NCC 'C' सर्टिफिकेट की तैयारी का डेमो देखें। डेमो खुलने के बाद नीचे मेरा पास किया हुआ NCC 'C' Certificate भी दिखेगा।</p>
+    <!-- Courses Section -->
+    <div id="coursesWrapper">
+      <div class="section-head">
+        <h2>हमारे लाइव कोर्सेज (Live Courses)</h2>
+        <span>1 Year Validity</span>
+      </div>
+
+      <div class="grid-app">
+        <div class="app-card" onclick="openCourseDashboard('ncc')">
+          <div class="icon-circle">🎖️</div>
+          <div>
+            <h3>NCC A, B, C</h3>
+            <div class="course-sub">Certificate Exam</div>
+            <span class="badge-status badge-live">LIVE</span>
+            <div class="price-container">
+              <span class="original-price">MRP ₹249</span>
+              <span class="badge-price">₹49</span>
+              <div class="offer-tag">प्रथम 5 छात्र: ₹11 (96% OFF)</div>
+            </div>
+          </div>
         </div>
-        <button class="btn" onclick="openProtected('ncc')">NCC डेमो देखें</button>
-      </div>
 
-      <div class="card">
-        <div>
-          <h3>नवीन राज्यों का उदय (PDF / नोट्स)</h3>
-          <p>इतिहास के महत्वपूर्ण विषय 'नवीन राज्यों का उदय' के मुख्य बिंदु और डेमो नोट्स यहाँ देखें।</p>
+        <div class="app-card" onclick="openCourseDashboard('bihar')">
+          <div class="icon-circle">🗺️</div>
+          <div>
+            <h3>बिहार स्पेशल</h3>
+            <div class="course-sub">Bihar Special GK</div>
+            <span class="badge-status badge-live">LIVE</span>
+            <div class="price-container">
+              <span class="original-price">MRP ₹199</span>
+              <span class="badge-price">₹49</span>
+              <div class="offer-tag">75% OFF</div>
+            </div>
+          </div>
         </div>
-        <button class="btn" onclick="openProtected('states')">नोट्स डेमो खोलें</button>
-      </div>
 
-      <div class="card">
-        <div>
-          <h3>अभ्यास क्विज़ (Practice Quiz)</h3>
-          <p>तैयारी जाँचने के लिए छोटा अभ्यास क्विज़ हल करें। (एक बार रजिस्ट्रेशन के बाद सीधे खुलेगा)</p>
+        <div class="app-card" onclick="openCourseDashboard('ugc')">
+          <div class="icon-circle">📚</div>
+          <div>
+            <h3>UGC NET JRF</h3>
+            <div class="course-sub">Paper 1 & Paper 2 History</div>
+            <span class="badge-status badge-live">LIVE</span>
+            <div class="price-container">
+              <span class="original-price">MRP ₹499</span>
+              <span class="badge-price">₹199</span>
+              <div class="offer-tag">60% OFF</div>
+            </div>
+          </div>
         </div>
-        <button class="btn btn-green" onclick="openProtected('quiz')">क्विज़ शुरू करें</button>
+
+        <div class="app-card" onclick="openCourseDashboard('science')">
+          <div class="icon-circle">🔬</div>
+          <div>
+            <h3>सामान्य विज्ञान</h3>
+            <div class="course-sub">General Science</div>
+            <span class="badge-status badge-live">LIVE</span>
+            <div class="price-container">
+              <span class="original-price">MRP ₹199</span>
+              <span class="badge-price">₹99</span>
+              <div class="offer-tag">50% OFF</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card" onclick="openCourseDashboard('social')">
+          <div class="icon-circle">🌍</div>
+          <div>
+            <h3>सामाजिक अध्ययन</h3>
+            <div class="course-sub">Social Studies + EVS</div>
+            <span class="badge-status badge-live">LIVE</span>
+            <div class="price-container">
+              <span class="original-price">MRP ₹199</span>
+              <span class="badge-price">₹99</span>
+              <div class="offer-tag">50% OFF</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card" onclick="openCourseDashboard('aedo')">
+          <div class="icon-circle">🏛️</div>
+          <div>
+            <h3>BPSC AEDO</h3>
+            <div class="course-sub">Complete Batch</div>
+            <span class="badge-status badge-live">LIVE</span>
+            <div class="price-container">
+              <span class="original-price">MRP ₹499</span>
+              <span class="badge-price">₹199</span>
+              <div class="offer-tag">60% OFF</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>आगामी कोर्सेज (Upcoming)</h2>
+        <span>Coming Soon</span>
+      </div>
+
+      <div class="grid-app">
+        <div class="app-card" onclick="showLockedAlert('बिहार STET')">
+          <div class="icon-circle">📝</div>
+          <div>
+            <h3>बिहार STET</h3>
+            <span class="badge-status badge-soon">COMING SOON</span>
+          </div>
+        </div>
+
+        <div class="app-card" onclick="showLockedAlert('BPSC TRE')">
+          <div class="icon-circle">👨‍🏫</div>
+          <div>
+            <h3>BPSC TRE</h3>
+            <span class="badge-status badge-soon">COMING SOON</span>
+          </div>
+        </div>
+
+        <div class="app-card" onclick="showLockedAlert('बिहार दरोगा / पुलिस')">
+          <div class="icon-circle">👮‍♂️</div>
+          <div>
+            <h3>बिहार दरोगा</h3>
+            <span class="badge-status badge-soon">COMING SOON</span>
+          </div>
+        </div>
+
+        <div class="app-card" onclick="showLockedAlert('CTET')">
+          <div class="icon-circle">🍎</div>
+          <div>
+            <h3>CTET</h3>
+            <span class="badge-status badge-soon">COMING SOON</span>
+          </div>
+        </div>
+
+        <div class="app-card" onclick="showLockedAlert('UP D.El.Ed')">
+          <div class="icon-circle">📘</div>
+          <div>
+            <h3>UP D.El.Ed</h3>
+            <span class="badge-status badge-soon">COMING SOON</span>
+          </div>
+        </div>
+
+        <div class="app-card" onclick="showLockedAlert('बिहार D.El.Ed')">
+          <div class="icon-circle">📗</div>
+          <div>
+            <h3>बिहार D.El.Ed</h3>
+            <span class="badge-status badge-soon">COMING SOON</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- NCC Demo + Pass Certificate Box -->
-    <div class="demo-box" id="nccBox">
-      <h3>NCC 'C' Certificate — डेमो जानकारी</h3>
-      <p><strong>मुख्य विषय:</strong> ड्रिल, वेपन ट्रेनिंग, मैप रीडिंग, फील्ड क्राफ्ट और बैटल क्राफ्ट, तथा लीडरशिप व राष्ट्रीय एकता।</p>
-      <p style="margin-top: 8px;"><strong>मेरा पास किया हुआ NCC 'C' Certificate:</strong></p>
-      <img src="ncc (C) certificate .png" alt="NCC C Certificate" />
+    <!-- Course Dashboard -->
+    <div id="courseDashboard" class="course-dashboard">
+      <div class="back-btn" onclick="closeDashboard()">← Back to All Courses</div>
+      <h2 id="dashTitle" style="color: #173459; font-size: 1.3rem;"></h2>
+      <div class="dash-meta">
+        <span id="dashPriceChip" class="meta-chip"></span>
+        <span class="meta-chip blue">Validity: 1 Year</span>
+      </div>
+
+      <div id="subSectionsContainer"></div>
+
+      <div id="optionSelector" class="sub-options">
+        <h4 id="selectorHeader" style="color: #173459; margin-bottom: 10px; font-size: 0.96rem;">अध्ययन विकल्प चुनें (Select Mode):</h4>
+        <button class="option-pill" onclick="triggerOptionAction('pdf')">
+          <span>📄 Chapter-Wise One-Liner PDF</span> <span>→</span>
+        </button>
+        <button class="option-pill" onclick="triggerOptionAction('mcq')">
+          <span>📖 Chapter-Wise MCQ Notes</span> <span>→</span>
+        </button>
+        <button class="option-pill" onclick="triggerOptionAction('quiz')">
+          <span>🎯 Chapter-Wise MCQ Quiz</span> <span>→</span>
+        </button>
+        <button class="option-pill" onclick="triggerOptionAction('mix')">
+          <span>⚡ All India Mix Quiz</span> <span>→</span>
+        </button>
+      </div>
+
+      <div class="demo-access-box">
+        <h4>🔓 Free Demo — 100 Questions Mix Test</h4>
+        <p>इस कोर्स से जुड़े 100 महत्वपूर्ण प्रश्नों का फ्री डेमो टेस्ट अभी आज़माएँ:</p>
+        <button class="btn-action" style="background: #d97706; max-width: 260px;" onclick="accessInCourseDemo()">
+          Start 100-Q Free Demo
+        </button>
+      </div>
     </div>
 
-    <!-- Rise of New States Demo Box -->
-    <div class="demo-box" id="statesBox">
-      <h3>नवीन राज्यों का उदय — मुख्य बिंदु</h3>
-      <p>मुग़ल सत्ता के कमजोर होने के बाद 18वीं शताब्दी में बंगाल, अवध, हैदराबाद, मैसूर, मराठा और सिख जैसे नवीन राज्यों का उभार हुआ।</p>
-      <p style="margin-top: 6px;">यहाँ आप आगे अपनी पूरी PDF फाइल का लिंक भी जोड़ सकते हैं।</p>
-    </div>
+    <!-- Interactive Quiz Engine -->
+    <div id="quizEngine" class="quiz-engine">
+      <div class="back-btn" onclick="exitQuiz()">← Dashboard पर वापस जाएँ</div>
 
-    <!-- Quiz Box -->
-    <div class="demo-box" id="quizBox">
-      <h3>अभ्यास प्रश्न (Practice Quiz)</h3>
-      <p><strong>प्रश्न:</strong> 18वीं शताब्दी में स्वतंत्र 'अवध' राज्य की स्थापना किसने की थी?</p>
-      <button class="quiz-option" onclick="checkQuiz(this, true)">क) सआदत खाँ (बुरहान-उल-मुल्क)</button>
-      <button class="quiz-option" onclick="checkQuiz(this, false)">ख) मुर्शिद कुली खाँ</button>
-      <button class="quiz-option" onclick="checkQuiz(this, false)">ग) हैदर अली</button>
-      <p id="quizResult" style="margin-top: 10px; font-weight: bold;"></p>
-    </div>
+      <!-- NCC 'C' Certificate Banner (Sirf NCC Demo mein dikhega) -->
+      <div id="nccCertBox" class="ncc-cert-box">
+        <div class="ncc-cert-badge">🎖️ Verified NCC 'C' Certificate Mentor (Rank: SUO)</div>
+        <img src="ncc-cert.png" alt="NCC C Certificate" />
+        <div class="ncc-cert-caption">42 BIH BN NCC • अनुभवी मार्गदर्शन के साथ सटीक तैयारी</div>
+      </div>
 
-    <h2>आगामी कोर्सेज (Coming Soon)</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="coming-badge">Coming Soon</span>
-        <h3>UGC-NET (History)</h3>
-        <p>इतिहास विषय के नोट्स, वन-लाइनर और प्रश्न बैंक जल्द आ रहे हैं।</p>
+      <div class="quiz-top">
+        <h3 id="engineTitle" style="color: #047857; font-size: 1.05rem;"></h3>
+        <div>
+          <span id="engineCounter" class="quiz-badge"></span>
+          <span id="liveScoreBadge" class="quiz-badge" style="background:#eff6ff; color:#1e40af; margin-left:4px;">Score: 0</span>
+        </div>
       </div>
-      <div class="card">
-        <span class="coming-badge">Coming Soon</span>
-        <h3>Bihar STET (Physical Education)</h3>
-        <p>शारीरिक शिक्षा की अभ्यास सामग्री और क्विज़ जल्द जुड़ेंगे।</p>
-      </div>
-      <div class="card">
-        <span class="coming-badge">Coming Soon</span>
-        <h3>BPSC &amp; PCS</h3>
-        <p>सामान्य अध्ययन और विषयवार नोट्स जल्द उपलब्ध होंगे।</p>
-      </div>
+      <div class="progress-track"><div id="quizProgress" class="progress-fill"></div></div>
+      <p id="questionBox" style="font-size: 1.05rem; font-weight: 700; color: #0f172a;"></p>
+      <div id="answersContainer"></div>
+      <div id="quizFeedback" class="quiz-feedback"></div>
+      <button id="engineNextBtn" class="btn-action" style="background: #10b981; margin-top: 16px; display: none;" onclick="loadNextEngineQuestion()">
+        अगला प्रश्न (Next) →
+      </button>
     </div>
   </div>
 
-  <!-- One-Time Registration Modal -->
-  <div class="modal-backdrop" id="regModal">
-    <div class="modal">
-      <h3>एक बार रजिस्ट्रेशन करें</h3>
-      <p style="font-size: 0.9rem; color: #4b5563;">डेमो, नोट्स या क्विज़ खोलने के लिए एक बार विवरण भरें। इसके बाद इस ब्राउज़र में दोबारा नहीं पूछा जाएगा।</p>
-      <form id="regForm">
-        <label for="userName">पूरा नाम *</label>
-        <input type="text" id="userName" required placeholder="अपना नाम लिखें" />
+  <!-- Privacy-First Floating WhatsApp Support -->
+  <a href="https://wa.me/916200930906?text=नमस्ते%20सर%2C%20मुझे%20Exammasti.in%20के%20कोर्स%20के%20बारे%20में%20जानकारी%20चाहिए।" class="whatsapp-float" target="_blank" rel="noopener">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.443-9.89 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+    </svg>
+    WhatsApp Support
+  </a>
 
-        <label for="userMobile">मोबाइल / WhatsApp नंबर *</label>
-        <input type="tel" id="userMobile" required placeholder="10 अंकों का नंबर" />
+  <!-- Privacy-First Footer -->
+  <footer class="site-footer">
+    <div>
+      © 2026 Exammasti.in •
+      <a href="https://wa.me/916200930906?text=नमस्ते%20सर%2C%20मुझे%20सहायता%20चाहिए।" class="footer-wa" target="_blank" rel="noopener">WhatsApp चैट सहायता</a>
+    </div>
+    <div class="footer-credit">प्रस्तुति: सुशील दुबे</div>
+  </footer>
 
-        <label for="userExam">परीक्षा या विषय *</label>
-        <select id="userExam" required>
-          <option value="">चुनें</option>
-          <option value="NCC C Certificate">NCC 'C' Certificate</option>
-          <option value="History / Navin Rajyo Ka Uday">इतिहास / नवीन राज्यों का उदय</option>
-          <option value="UGC-NET / Teaching Exam">UGC-NET / शिक्षक परीक्षा</option>
-          <option value="Physical Education / BPSC / PCS">शारीरिक शिक्षा / BPSC / PCS</option>
-        </select>
+  <!-- Registration Modal -->
+  <div class="overlay" id="regOverlay">
+    <div class="popup">
+      <h3>Student Registration</h3>
+      <p id="popupSubtitle"></p>
+      <form id="popupForm">
+        <label for="pName">पूरा नाम (Full Name) *</label>
+        <input type="text" id="pName" required placeholder="अपना पूरा नाम लिखें" />
 
-        <div class="modal-actions">
-          <button type="submit" class="btn btn-green" style="flex: 1;">रजिस्टर करें और खोलें</button>
-          <button type="button" class="btn btn-cancel" onclick="closeModal()">बंद करें</button>
+        <label for="pMob">मोबाइल नंबर (10-Digit Mobile) *</label>
+        <input type="tel" id="pMob" required maxlength="10" pattern="[6-9][0-9]{9}" title="कृपया 6, 7, 8 या 9 से शुरू होने वाला 10 अंकों का सही मोबाइल नंबर दर्ज करें" placeholder="9876543210" />
+
+        <div class="popup-btns">
+          <button type="submit" class="btn-action">Register Now</button>
+          <button type="button" class="btn-action btn-cancel" onclick="hideOverlay()">Cancel</button>
         </div>
       </form>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "exammasti_registered_user";
-    let pendingTarget = null;
+    const STORE_KEY = "exammasti_student_v10";
+    let activeCourseId = null;
+    let selectedSubSection = null;
+    let pendingAction = null;
+    let engineQuestions = [];
+    let engineQIndex = 0;
+    let engineScore = 0;
 
-    function getRegisteredUser() {
+    function renderFallbackLogo(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = `
+        <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="50" fill="#173459"/>
+          <circle cx="50" cy="30" r="11" fill="none" stroke="#ffffff" stroke-width="3"/>
+          <rect x="46" y="15" width="8" height="3" rx="1" fill="#ffffff"/>
+          <text x="50" y="34" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold" font-family="Arial">?</text>
+          <path d="M24 62 Q37 54 50 64 Q63 54 76 62 L72 46 Q60 40 50 48 Q40 40 28 46 Z" fill="#ffffff"/>
+          <path d="M22 65 Q36 58 50 68 Q64 58 78 65" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M47 64 L66 34" stroke="#ea580c" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="71,26 57,33 68,42" fill="#ea580c"/>
+          <text x="50" y="81" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800" font-family="Arial">Exammasti<tspan fill="#ea580c">.in</tspan></text>
+        </svg>
+      `;
+    }
+
+    const courseConfig = {
+      ncc: { title: "NCC A, B, C Certificate", price: "₹49 (प्रथम 5 छात्र: ₹11)", sections: [] },
+      bihar: { title: "बिहार स्पेशल (Bihar Special)", price: "₹49 (75% OFF)", sections: [] },
+      ugc: { title: "UGC NET JRF", price: "₹199 (60% OFF)", sections: ["Paper 1 (General)", "Paper 2 (History)"] },
+      science: {
+        title: "सामान्य विज्ञान (General Science)",
+        price: "₹99 (50% OFF)",
+        sections: ["भौतिकी (Physics)", "रसायन विज्ञान (Chemistry)", "जीव विज्ञान (Biology)"]
+      },
+      social: {
+        title: "सामाजिक अध्ययन (Social Studies)",
+        price: "₹99 (50% OFF)",
+        sections: [
+          "इतिहास (History)",
+          "भूगोल (Geography)",
+          "संविधान (Polity)",
+          "अर्थशास्त्र (Economics)",
+          "पर्यावरण अध्ययन (Environment / EVS)"
+        ]
+      },
+      aedo: { title: "BPSC AEDO", price: "₹199 (60% OFF)", sections: [] }
+    };
+
+    function readUser() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY));
-      } catch (e) {
-        return null;
-      }
+        const data = JSON.parse(localStorage.getItem(STORE_KEY));
+        if (!data || !data.expiry) return null;
+        if (Date.now() > data.expiry) {
+          localStorage.removeItem(STORE_KEY);
+          alert("आपके कोर्स की 1 साल की वैलिडिटी समाप्त हो गई है। कृपया पुनः रजिस्टर करें।");
+          return null;
+        }
+        return data;
+      } catch (e) { return null; }
     }
 
-    function updateHeaderStatus() {
-      const user = getRegisteredUser();
-      const badge = document.getElementById("userStatus");
-      if (user && user.name) {
-        badge.textContent = "स्वागत है, " + user.name;
-      }
-    }
-
-    function showSection(target) {
-      document.getElementById("nccBox").style.display = "none";
-      document.getElementById("statesBox").style.display = "none";
-      document.getElementById("quizBox").style.display = "none";
-
-      let boxId = null;
-      if (target === "ncc") boxId = "nccBox";
-      if (target === "states") boxId = "statesBox";
-      if (target === "quiz") boxId = "quizBox";
-
-      if (boxId) {
-        const box = document.getElementById(boxId);
-        box.style.display = "block";
-        box.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    }
-
-    function openProtected(target) {
-      pendingTarget = target;
-      const user = getRegisteredUser();
-      if (user && user.name) {
-        showSection(target);
+    function initApp() {
+      const u = readUser();
+      const pill = document.getElementById("userPill");
+      if (u && u.name) {
+        pill.textContent = "👤 " + u.name;
+        pill.style.display = "inline-block";
       } else {
-        document.getElementById("regModal").style.display = "flex";
+        pill.style.display = "none";
       }
     }
 
-    function closeModal() {
-      document.getElementById("regModal").style.display = "none";
-      pendingTarget = null;
+    function showLockedAlert(cName) {
+      alert(cName + " कोर्स जल्द ही लॉन्च होने वाला है (Coming Soon)!");
     }
 
-    document.getElementById("regForm").addEventListener("submit", function (e) {
+    function openCourseDashboard(cId) {
+      activeCourseId = cId;
+      selectedSubSection = null;
+      const cfg = courseConfig[cId];
+      if (!cfg) return;
+
+      document.getElementById("coursesWrapper").style.display = "none";
+      document.getElementById("quizEngine").style.display = "none";
+      document.getElementById("dashTitle").textContent = cfg.title;
+      document.getElementById("dashPriceChip").textContent = "Fee: " + cfg.price;
+
+      const subCont = document.getElementById("subSectionsContainer");
+      subCont.innerHTML = "";
+      document.getElementById("optionSelector").style.display = "none";
+
+      if (cfg.sections && cfg.sections.length > 0) {
+        renderSubsections(cfg.sections);
+      } else {
+        document.getElementById("selectorHeader").textContent = "अध्ययन विकल्प चुनें (Select Mode):";
+        document.getElementById("optionSelector").style.display = "block";
+      }
+
+      const dash = document.getElementById("courseDashboard");
+      dash.style.display = "block";
+      dash.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderSubsections(sectionList) {
+      const subCont = document.getElementById("subSectionsContainer");
+      subCont.innerHTML = '<h4 style="color: #173459; font-size: 0.95rem;">विषय चुनें (Select Subject):</h4>';
+      const grid = document.createElement("div");
+      grid.className = "category-grid";
+
+      sectionList.forEach(secName => {
+        const card = document.createElement("div");
+        card.className = "cat-card";
+        card.innerHTML = `<h4>${secName}</h4><p>विकल्प देखने के लिए क्लिक करें</p>`;
+        card.onclick = () => {
+          grid.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
+          card.classList.add("active");
+          selectedSubSection = secName;
+          document.getElementById("selectorHeader").textContent = "चयनित: " + secName + " — विकल्प चुनें:";
+          document.getElementById("optionSelector").style.display = "block";
+          document.getElementById("optionSelector").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+        grid.appendChild(card);
+      });
+      subCont.appendChild(grid);
+    }
+
+    function closeDashboard() {
+      document.getElementById("courseDashboard").style.display = "none";
+      document.getElementById("coursesWrapper").style.display = "block";
+      document.getElementById("coursesWrapper").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function triggerOptionAction(optType) {
+      const u = readUser();
+      const cfg = courseConfig[activeCourseId];
+      if (!u || !u.name) {
+        pendingAction = { type: "option", optType };
+        const subInfo = selectedSubSection ? " (" + selectedSubSection + ")" : "";
+        document.getElementById("popupSubtitle").textContent =
+          cfg.title + subInfo + " के नोट्स और क्विज़ एक्सेस करने के लिए रजिस्टर करें (1 Year Validity)।";
+        document.getElementById("regOverlay").style.display = "flex";
+      } else {
+        executeCourseAction(optType);
+      }
+    }
+
+    function accessInCourseDemo() {
+      const u = readUser();
+      if (!u || !u.name) {
+        pendingAction = { type: "demo" };
+        const cTitle = courseConfig[activeCourseId].title;
+        document.getElementById("popupSubtitle").textContent =
+          cTitle + " का 100 प्रश्नों का फ्री डेमो टेस्ट शुरू करने के लिए अपना विवरण दर्ज करें।";
+        document.getElementById("regOverlay").style.display = "flex";
+      } else {
+        start100QuestionDemo();
+      }
+    }
+
+    function hideOverlay() {
+      document.getElementById("regOverlay").style.display = "none";
+    }
+
+    document.getElementById("popupForm").addEventListener("submit", function(e) {
       e.preventDefault();
-      const name = document.getElementById("userName").value.trim();
-      const mobile = document.getElementById("userMobile").value.trim();
-      const exam = document.getElementById("userExam").value;
-
-      if (!name || !mobile || !exam) return;
-
-      const userData = { name, mobile, exam, registeredAt: new Date().toISOString() };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
-      updateHeaderStatus();
-
-      const targetToOpen = pendingTarget;
-      closeModal();
-      if (targetToOpen) {
-        showSection(targetToOpen);
+      const name = document.getElementById("pName").value.trim();
+      const mobile = document.getElementById("pMob").value.trim();
+      if (!name || !/^[6-9][0-9]{9}$/.test(mobile)) {
+        alert("कृपया सही नाम और 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें।");
+        return;
       }
+      const oneYearExpiry = Date.now() + (365 * 24 * 60 * 60 * 1000);
+      localStorage.setItem(STORE_KEY, JSON.stringify({ name, mobile, expiry: oneYearExpiry }));
+      initApp();
+      hideOverlay();
+
+      if (pendingAction && pendingAction.type === "demo") {
+        start100QuestionDemo();
+      } else if (pendingAction && pendingAction.type === "option") {
+        executeCourseAction(pendingAction.optType);
+      }
+      pendingAction = null;
     });
 
-    function checkQuiz(btn, isCorrect) {
-      const res = document.getElementById("quizResult");
-      if (isCorrect) {
-        res.style.color = "#15803d";
-        res.textContent = "सही उत्तर! अवध की स्थापना सआदत खाँ (बुरहान-उल-मुल्क) ने की थी।";
+    function executeCourseAction(optType) {
+      const cTitle = courseConfig[activeCourseId].title;
+      const subInfo = selectedSubSection ? " — " + selectedSubSection : "";
+      const labels = {
+        pdf: "Chapter-Wise One-Liner PDF",
+        mcq: "Chapter-Wise MCQ Notes",
+        quiz: "Chapter-Wise MCQ Quiz",
+        mix: "All India Mix Quiz"
+      };
+      alert(
+        "सफलतापूर्वक अनलॉक!\n\nकोर्स: " + cTitle + subInfo +
+        "\nविकल्प: " + labels[optType] +
+        "\nवैलिडिटी: 1 वर्ष (Active)\n\n(आप यहाँ अपने PDF/Quiz लिंक जोड़ सकते हैं।)"
+      );
+    }
+
+    function generate100Questions(subjName) {
+      const list = [];
+      for (let i = 1; i <= 100; i++) {
+        list.push({
+          q: "Q" + i + ". [" + subjName + "] परीक्षा की दृष्टि से सर्वाधिक उपयुक्त उत्तर का चयन करें (मॉडल डेमो प्रश्न #" + i + ")?",
+          ops: ["विकल्प (A)", "विकल्प (B)", "विकल्प (C)", "विकल्प (D)"],
+          ans: i % 4
+        });
+      }
+      return list;
+    }
+
+    function start100QuestionDemo() {
+      const cTitle = courseConfig[activeCourseId].title;
+      engineQuestions = generate100Questions(cTitle);
+      engineQIndex = 0;
+      engineScore = 0;
+
+      document.getElementById("courseDashboard").style.display = "none";
+      document.getElementById("coursesWrapper").style.display = "none";
+      document.getElementById("engineTitle").textContent = cTitle + " — Free Demo";
+      document.getElementById("liveScoreBadge").textContent = "Score: 0";
+
+      // Sirf NCC Free Demo mein certificate dikhana
+      const nccBox = document.getElementById("nccCertBox");
+      if (nccBox) {
+        nccBox.style.display = (activeCourseId === "ncc") ? "block" : "none";
+      }
+
+      document.getElementById("quizEngine").style.display = "block";
+      document.getElementById("quizEngine").scrollIntoView({ behavior: "smooth", block: "start" });
+      renderEngineQuestion();
+    }
+
+    function renderEngineQuestion() {
+      const qObj = engineQuestions[engineQIndex];
+      document.getElementById("questionBox").textContent = qObj.q;
+      document.getElementById("engineCounter").textContent = "Q " + (engineQIndex + 1) + " / " + engineQuestions.length;
+      document.getElementById("quizProgress").style.width = ((engineQIndex / engineQuestions.length) * 100) + "%";
+
+      const fb = document.getElementById("quizFeedback");
+      fb.style.display = "none";
+
+      const ansCont = document.getElementById("answersContainer");
+      ansCont.innerHTML = "";
+      qObj.ops.forEach((opText, i) => {
+        const btn = document.createElement("button");
+        btn.className = "ans-btn";
+        btn.textContent = opText;
+        btn.onclick = () => evaluateEngineAnswer(btn, i, qObj.ans, qObj.ops[qObj.ans]);
+        ansCont.appendChild(btn);
+      });
+      document.getElementById("engineNextBtn").style.display = "none";
+    }
+
+    function evaluateEngineAnswer(btnEl, selectedIdx, correctIdx, correctText) {
+      const allBtns = btnEl.parentElement.querySelectorAll(".ans-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById("quizFeedback");
+      fb.style.display = "block";
+
+      if (selectedIdx === correctIdx) {
+        btnEl.classList.add("correct");
+        engineScore++;
+        document.getElementById("liveScoreBadge").textContent = "Score: " + engineScore;
+        fb.style.background = "#dcfce7";
+        fb.style.color = "#166534";
+        fb.textContent = "✅ सही उत्तर! बहुत बढ़िया।";
       } else {
-        res.style.color = "#b91c1c";
-        res.textContent = "यह सही उत्तर नहीं है। दोबारा प्रयास करें।";
+        btnEl.classList.add("wrong");
+        allBtns[correctIdx].classList.add("correct");
+        fb.style.background = "#fee2e2";
+        fb.style.color = "#991b1b";
+        fb.textContent = "❌ गलत उत्तर। सही उत्तर: " + correctText;
+      }
+      document.getElementById("engineNextBtn").style.display = "block";
+    }
+
+    function loadNextEngineQuestion() {
+      engineQIndex++;
+      if (engineQIndex < engineQuestions.length) {
+        renderEngineQuestion();
+      } else {
+        const acc = Math.round((engineScore / engineQuestions.length) * 100);
+        document.getElementById("quizEngine").innerHTML = `
+          <div style="text-align: center; padding: 24px 10px;">
+            <h2 style="color: #059669; margin-bottom: 10px;">🎉 100-Questions Demo Complete!</h2>
+            <p style="font-size: 1.25rem; font-weight: 800; color: #173459;">Score: ${engineScore} / ${engineQuestions.length}</p>
+            <p style="font-size: 1rem; color: #047857; font-weight: 700; margin: 6px 0 20px 0;">Accuracy: ${acc}%</p>
+            <button class="btn-action" style="background: #173459; max-width: 240px;" onclick="location.reload()">होमपेज पर वापस जाएँ</button>
+          </div>
+        `;
       }
     }
 
-    updateHeaderStatus();
+    function exitQuiz() {
+      document.getElementById("quizEngine").style.display = "none";
+      document.getElementById("courseDashboard").style.display = "block";
+    }
+
+    initApp();
   </script>
 </body>
 </html>
