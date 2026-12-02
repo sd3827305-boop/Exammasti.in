@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exammasti.in - Notes, PDFs &amp; Practice Quiz</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    header {
+      background: #0f294a;
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #ffffff;
+    }
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: bold;
+    }
+    .status-badge {
+      background: #1e40af;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8, #0f294a);
+      color: #ffffff;
+      padding: 28px 22px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .shayari {
+      font-size: 1.15rem;
+      font-weight: bold;
+      margin-top: 12px;
+      color: #fde68a;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      color: #0f294a;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      color: #111827;
+    }
+    .btn {
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn:hover { background: #1e40af; }
+    .btn-green { background: #15803d; }
+    .btn-green:hover { background: #166534; }
+    .coming-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 20px;
+      width: fit-content;
+    }
+    .demo-box {
+      display: none;
+      background: #ffffff;
+      border: 2px solid #1d4ed8;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+    .demo-box img {
+      max-width: 100%;
+      width: 420px;
+      border-radius: 8px;
+      margin-top: 12px;
+      border: 1px solid #cbd5e1;
+    }
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .quiz-option:hover { background: #e2e8f0; }
+
+    /* Registration Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    .modal h3 { margin-bottom: 8px; color: #0f294a; }
+    .modal label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-top: 12px;
+      margin-bottom: 4px;
+    }
+    .modal input, .modal select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn-cancel {
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="Exammasti.in Logo" />
+      <div class="brand-title">Exammasti.in</div>
+    </div>
+    <div class="status-badge" id="userStatus">एक बार रजिस्ट्रेशन करें</div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <h1>Exammasti.in में आपका स्वागत है</h1>
+      <p class="shayari">
+        "सपनों की ऊँचाई तभी छू पाओगे, जब आज की मेहनत में जान लगाओगे।<br />
+        कल की कामयाबी उन्हीं के हिस्से आती है, जो आज हर मुश्किल से मुस्कुराकर टकराते हैं।"
+      </p>
+    </section>
+
+    <h2>तैयार स्टडी सेक्शन और डेमो</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>NCC 'C' Certificate डेमो और नोट्स</h3>
+          <p>NCC 'C' सर्टिफिकेट की तैयारी का डेमो देखें। डेमो खुलने के बाद नीचे मेरा पास किया हुआ NCC 'C' Certificate भी दिखेगा।</p>
+        </div>
+        <button class="btn" onclick="openProtected('ncc')">NCC डेमो देखें</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>नवीन राज्यों का उदय (PDF / नोट्स)</h3>
+          <p>इतिहास के महत्वपूर्ण विषय 'नवीन राज्यों का उदय' के मुख्य बिंदु और डेमो नोट्स यहाँ देखें।</p>
+        </div>
+        <button class="btn" onclick="openProtected('states')">नोट्स डेमो खोलें</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>अभ्यास क्विज़ (Practice Quiz)</h3>
+          <p>तैयारी जाँचने के लिए छोटा अभ्यास क्विज़ हल करें। (एक बार रजिस्ट्रेशन के बाद सीधे खुलेगा)</p>
+        </div>
+        <button class="btn btn-green" onclick="openProtected('quiz')">क्विज़ शुरू करें</button>
+      </div>
+    </div>
+
+    <!-- NCC Demo + Pass Certificate Box -->
+    <div class="demo-box" id="nccBox">
+      <h3>NCC 'C' Certificate — डेमो जानकारी</h3>
+      <p><strong>मुख्य विषय:</strong> ड्रिल, वेपन ट्रेनिंग, मैप रीडिंग, फील्ड क्राफ्ट और बैटल क्राफ्ट, तथा लीडरशिप व राष्ट्रीय एकता।</p>
+      <p style="margin-top: 8px;"><strong>मेरा पास किया हुआ NCC 'C' Certificate:</strong></p>
+      <img src="ncc (C) certificate .png" alt="NCC C Certificate" />
+    </div>
+
+    <!-- Rise of New States Demo Box -->
+    <div class="demo-box" id="statesBox">
+      <h3>नवीन राज्यों का उदय — मुख्य बिंदु</h3>
+      <p>मुग़ल सत्ता के कमजोर होने के बाद 18वीं शताब्दी में बंगाल, अवध, हैदराबाद, मैसूर, मराठा और सिख जैसे नवीन राज्यों का उभार हुआ।</p>
+      <p style="margin-top: 6px;">यहाँ आप आगे अपनी पूरी PDF फाइल का लिंक भी जोड़ सकते हैं।</p>
+    </div>
+
+    <!-- Quiz Box -->
+    <div class="demo-box" id="quizBox">
+      <h3>अभ्यास प्रश्न (Practice Quiz)</h3>
+      <p><strong>प्रश्न:</strong> 18वीं शताब्दी में स्वतंत्र 'अवध' राज्य की स्थापना किसने की थी?</p>
+      <button class="quiz-option" onclick="checkQuiz(this, true)">क) सआदत खाँ (बुरहान-उल-मुल्क)</button>
+      <button class="quiz-option" onclick="checkQuiz(this, false)">ख) मुर्शिद कुली खाँ</button>
+      <button class="quiz-option" onclick="checkQuiz(this, false)">ग) हैदर अली</button>
+      <p id="quizResult" style="margin-top: 10px; font-weight: bold;"></p>
+    </div>
+
+    <h2>आगामी कोर्सेज (Coming Soon)</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="coming-badge">Coming Soon</span>
+        <h3>UGC-NET (History)</h3>
+        <p>इतिहास विषय के नोट्स, वन-लाइनर और प्रश्न बैंक जल्द आ रहे हैं।</p>
+      </div>
+      <div class="card">
+        <span class="coming-badge">Coming Soon</span>
+        <h3>Bihar STET (Physical Education)</h3>
+        <p>शारीरिक शिक्षा की अभ्यास सामग्री और क्विज़ जल्द जुड़ेंगे।</p>
+      </div>
+      <div class="card">
+        <span class="coming-badge">Coming Soon</span>
+        <h3>BPSC &amp; PCS</h3>
+        <p>सामान्य अध्ययन और विषयवार नोट्स जल्द उपलब्ध होंगे।</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- One-Time Registration Modal -->
+  <div class="modal-backdrop" id="regModal">
+    <div class="modal">
+      <h3>एक बार रजिस्ट्रेशन करें</h3>
+      <p style="font-size: 0.9rem; color: #4b5563;">डेमो, नोट्स या क्विज़ खोलने के लिए एक बार विवरण भरें। इसके बाद इस ब्राउज़र में दोबारा नहीं पूछा जाएगा।</p>
+      <form id="regForm">
+        <label for="userName">पूरा नाम *</label>
+        <input type="text" id="userName" required placeholder="अपना नाम लिखें" />
+
+        <label for="userMobile">मोबाइल / WhatsApp नंबर *</label>
+        <input type="tel" id="userMobile" required placeholder="10 अंकों का नंबर" />
+
+        <label for="userExam">परीक्षा या विषय *</label>
+        <select id="userExam" required>
+          <option value="">चुनें</option>
+          <option value="NCC C Certificate">NCC 'C' Certificate</option>
+          <option value="History / Navin Rajyo Ka Uday">इतिहास / नवीन राज्यों का उदय</option>
+          <option value="UGC-NET / Teaching Exam">UGC-NET / शिक्षक परीक्षा</option>
+          <option value="Physical Education / BPSC / PCS">शारीरिक शिक्षा / BPSC / PCS</option>
+        </select>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-green" style="flex: 1;">रजिस्टर करें और खोलें</button>
+          <button type="button" class="btn btn-cancel" onclick="closeModal()">बंद करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "exammasti_registered_user";
+    let pendingTarget = null;
+
+    function getRegisteredUser() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateHeaderStatus() {
+      const user = getRegisteredUser();
+      const badge = document.getElementById("userStatus");
+      if (user && user.name) {
+        badge.textContent = "स्वागत है, " + user.name;
+      }
+    }
+
+    function showSection(target) {
+      document.getElementById("nccBox").style.display = "none";
+      document.getElementById("statesBox").style.display = "none";
+      document.getElementById("quizBox").style.display = "none";
+
+      let boxId = null;
+      if (target === "ncc") boxId = "nccBox";
+      if (target === "states") boxId = "statesBox";
+      if (target === "quiz") boxId = "quizBox";
+
+      if (boxId) {
+        const box = document.getElementById(boxId);
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function openProtected(target) {
+      pendingTarget = target;
+      const user = getRegisteredUser();
+      if (user && user.name) {
+        showSection(target);
+      } else {
+        document.getElementById("regModal").style.display = "flex";
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("regModal").style.display = "none";
+      pendingTarget = null;
+    }
+
+    document.getElementById("regForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("userName").value.trim();
+      const mobile = document.getElementById("userMobile").value.trim();
+      const exam = document.getElementById("userExam").value;
+
+      if (!name || !mobile || !exam) return;
+
+      const userData = { name, mobile, exam, registeredAt: new Date().toISOString() };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
+      updateHeaderStatus();
+
+      const targetToOpen = pendingTarget;
+      closeModal();
+      if (targetToOpen) {
+        showSection(targetToOpen);
+      }
+    });
+
+    function checkQuiz(btn, isCorrect) {
+      const res = document.getElementById("quizResult");
+      if (isCorrect) {
+        res.style.color = "#15803d";
+        res.textContent = "सही उत्तर! अवध की स्थापना सआदत खाँ (बुरहान-उल-मुल्क) ने की थी।";
+      } else {
+        res.style.color = "#b91c1c";
+        res.textContent = "यह सही उत्तर नहीं है। दोबारा प्रयास करें।";
+      }
+    }
+
+    updateHeaderStatus();
+  </script>
+</body>
+</html>
