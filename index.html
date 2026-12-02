@@ -207,6 +207,18 @@
       display: block;
       margin: 0 auto;
     }
+    .ncc-cert-fallback {
+      display: none;
+      background: #eff6ff;
+      border: 1.5px dashed #3b82f6;
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 14px;
+      max-width: 340px;
+      margin: 0 auto;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
     .ncc-cert-caption {
       font-size: 0.8rem;
       color: #475569;
@@ -331,7 +343,7 @@
     <div id="coursesWrapper">
       <div class="section-head">
         <h2>हमारे लाइव कोर्सेज (Live Courses)</h2>
-        <span>1 Year Validity</span>
+        <span>100-Q Quizzes • 1 Year</span>
       </div>
 
       <div class="grid-app">
@@ -339,7 +351,7 @@
           <div class="icon-circle">🎖️</div>
           <div>
             <h3>NCC A, B, C</h3>
-            <div class="course-sub">Certificate Exam</div>
+            <div class="course-sub">Certificate Exam (100-Q Quiz)</div>
             <span class="badge-status badge-live">LIVE</span>
             <div class="price-container">
               <span class="original-price">MRP ₹249</span>
@@ -353,7 +365,7 @@
           <div class="icon-circle">🗺️</div>
           <div>
             <h3>बिहार स्पेशल</h3>
-            <div class="course-sub">Bihar Special GK</div>
+            <div class="course-sub">Bihar Special GK (100-Q Quiz)</div>
             <span class="badge-status badge-live">LIVE</span>
             <div class="price-container">
               <span class="original-price">MRP ₹199</span>
@@ -367,7 +379,7 @@
           <div class="icon-circle">📚</div>
           <div>
             <h3>UGC NET JRF</h3>
-            <div class="course-sub">Paper 1 & Paper 2 History</div>
+            <div class="course-sub">Paper 1 & Paper 2 (100-Q/Topic)</div>
             <span class="badge-status badge-live">LIVE</span>
             <div class="price-container">
               <span class="original-price">MRP ₹499</span>
@@ -381,7 +393,7 @@
           <div class="icon-circle">🔬</div>
           <div>
             <h3>सामान्य विज्ञान</h3>
-            <div class="course-sub">General Science</div>
+            <div class="course-sub">3 Subjects • 100-Q Each</div>
             <span class="badge-status badge-live">LIVE</span>
             <div class="price-container">
               <span class="original-price">MRP ₹199</span>
@@ -395,7 +407,7 @@
           <div class="icon-circle">🌍</div>
           <div>
             <h3>सामाजिक अध्ययन</h3>
-            <div class="course-sub">Social Studies + EVS</div>
+            <div class="course-sub">5 Topics + EVS • 100-Q Each</div>
             <span class="badge-status badge-live">LIVE</span>
             <div class="price-container">
               <span class="original-price">MRP ₹199</span>
@@ -409,7 +421,7 @@
           <div class="icon-circle">🏛️</div>
           <div>
             <h3>BPSC AEDO</h3>
-            <div class="course-sub">Complete Batch</div>
+            <div class="course-sub">Complete Batch (100-Q Quiz)</div>
             <span class="badge-status badge-live">LIVE</span>
             <div class="price-container">
               <span class="original-price">MRP ₹499</span>
@@ -482,6 +494,7 @@
       <h2 id="dashTitle" style="color: #173459; font-size: 1.3rem;"></h2>
       <div class="dash-meta">
         <span id="dashPriceChip" class="meta-chip"></span>
+        <span class="meta-chip blue">100 Questions / Topic</span>
         <span class="meta-chip blue">Validity: 1 Year</span>
       </div>
 
@@ -496,30 +509,39 @@
           <span>📖 Chapter-Wise MCQ Notes</span> <span>→</span>
         </button>
         <button class="option-pill" onclick="triggerOptionAction('quiz')">
-          <span>🎯 Chapter-Wise MCQ Quiz</span> <span>→</span>
+          <span>🎯 100-Question Topic Quiz</span> <span>→</span>
         </button>
         <button class="option-pill" onclick="triggerOptionAction('mix')">
-          <span>⚡ All India Mix Quiz</span> <span>→</span>
+          <span>⚡ 100-Question All India Mix Quiz</span> <span>→</span>
         </button>
       </div>
 
       <div class="demo-access-box">
-        <h4>🔓 Free Demo — 100 Questions Mix Test</h4>
-        <p>इस कोर्स से जुड़े 100 महत्वपूर्ण प्रश्नों का फ्री डेमो टेस्ट अभी आज़माएँ:</p>
+        <h4>🔓 Free Demo — 100 Questions Quiz</h4>
+        <p>इस विषय/कोर्स के 100 महत्वपूर्ण प्रश्नों का फ्री क्विज़ अभी शुरू करें:</p>
         <button class="btn-action" style="background: #d97706; max-width: 260px;" onclick="accessInCourseDemo()">
-          Start 100-Q Free Demo
+          Start 100-Q Free Quiz
         </button>
       </div>
     </div>
 
-    <!-- Interactive Quiz Engine -->
+    <!-- Interactive 100-Question Quiz Engine -->
     <div id="quizEngine" class="quiz-engine">
       <div class="back-btn" onclick="exitQuiz()">← Dashboard पर वापस जाएँ</div>
 
-      <!-- NCC 'C' Certificate Banner (Sirf NCC Demo mein dikhega) -->
+      <!-- NCC 'C' Certificate Banner (Sirf NCC Quiz mein dikhega) -->
       <div id="nccCertBox" class="ncc-cert-box">
         <div class="ncc-cert-badge">🎖️ Verified NCC 'C' Certificate Mentor (Rank: SUO)</div>
-        <img src="ncc%20(C)%20certificate%20.png" alt="NCC C Certificate" />
+        <img
+          id="nccCertImg"
+          src="ncc-cert.png"
+          alt="NCC C Certificate"
+          onerror="tryNextCertSource(this)"
+        />
+        <div id="nccCertFallback" class="ncc-cert-fallback">
+          🎖️ NCC 'C' Certificate (SUO • 42 BIH BN NCC)<br />
+          <span style="font-size:0.76rem; font-weight:600; color:#334155;">GitHub पर फ़ाइल का नाम <code>ncc-cert.png</code> रखकर अपलोड करें।</span>
+        </div>
         <div class="ncc-cert-caption">42 BIH BN NCC • अनुभवी मार्गदर्शन के साथ सटीक तैयारी</div>
       </div>
 
@@ -578,13 +600,29 @@
   </div>
 
   <script>
-    const STORE_KEY = "exammasti_student_v10";
+    const STORE_KEY = "exammasti_student_v12";
     let activeCourseId = null;
     let selectedSubSection = null;
     let pendingAction = null;
     let engineQuestions = [];
     let engineQIndex = 0;
     let engineScore = 0;
+
+    function tryNextCertSource(imgEl) {
+      const candidates = [
+        "ncc%20(C)%20certificate%20.png",
+        "ncc%20(C)-certificate%20.png"
+      ];
+      let idx = parseInt(imgEl.dataset.tryIdx || "0", 10);
+      if (idx < candidates.length) {
+        imgEl.dataset.tryIdx = String(idx + 1);
+        imgEl.src = candidates[idx];
+      } else {
+        imgEl.style.display = "none";
+        const fb = document.getElementById("nccCertFallback");
+        if (fb) fb.style.display = "block";
+      }
+    }
 
     function renderFallbackLogo(containerId) {
       const el = document.getElementById(containerId);
@@ -626,6 +664,92 @@
       },
       aedo: { title: "BPSC AEDO", price: "₹199 (60% OFF)", sections: [] }
     };
+
+    const topicQuestionBanks = {
+      ncc: [
+        { q: "NCC (राष्ट्रीय कैडेट कोर) की स्थापना किस वर्ष हुई थी?", ops: ["1947", "1948", "1950", "1962"], ans: 1, exp: "NCC की स्थापना 16 अप्रैल 1948 को हुई थी।" },
+        { q: "NCC का आदर्श वाक्य (Motto) क्या है?", ops: ["सेवा परमो धर्मः", "एकता और अनुशासन", "सत्यमेव जयते", "कर्मण्येवाधिकारस्ते"], ans: 1, exp: "NCC का आदर्श वाक्य 'एकता और अनुशासन' है।" },
+        { q: "सावधान अवस्था में दोनों पंजों के बीच का कोण कितना होता है?", ops: ["15 डिग्री", "30 डिग्री", "45 डिग्री", "60 डिग्री"], ans: 1, exp: "सावधान अवस्था में दोनों पंजों के बीच 30 डिग्री का कोण बनता है।" },
+        { q: "तेज चाल (Quick March) में एक मिनट में कितने कदम चलते हैं?", ops: ["90 कदम", "110 कदम", "120 कदम", "140 कदम"], ans: 2, exp: "सामान्य तेज चाल में एक मिनट में 120 कदम चलते हैं।" },
+        { q: ".22 Deluxe Rifle की प्रभावी मारक दूरी कितनी होती है?", ops: ["15 गज", "25 गज", "50 गज", "100 गज"], ans: 1, exp: ".22 Deluxe Rifle की प्रभावी मारक दूरी 25 गज है।" },
+        { q: "कम्पास पर उत्तर दिशा कितने डिग्री पर होती है?", ops: ["0° / 360°", "90°", "180°", "270°"], ans: 0, exp: "कम्पास में उत्तर दिशा 0° या 360° पर होती है।" }
+      ],
+      bihar: [
+        { q: "बिहार राज्य का गठन कब हुआ था?", ops: ["1911", "1912", "1936", "1950"], ans: 1, exp: "22 मार्च 1912 को बंगाल से अलग होकर बिहार प्रांत बना।" },
+        { q: "बिहार का राजकीय पशु कौन-सा है?", ops: ["गौर (Bison)", "हाथी", "बाघ", "शेर"], ans: 0, exp: "बिहार का राजकीय पशु गौर (Indian Bison) है।" },
+        { q: "नालंदा विश्वविद्यालय की स्थापना किस शासक ने की थी?", ops: ["चंद्रगुप्त मौर्य", "कुमारगुप्त प्रथम", "हर्षवर्धन", "अशोक"], ans: 1, exp: "नालंदा महाविहार की स्थापना गुप्त शासक कुमारगुप्त प्रथम ने की थी।" },
+        { q: "बिहार की सबसे लंबी नदी कौन-सी है?", ops: ["कोसी", "गंडक", "गंगा", "सोन"], ans: 2, exp: "बिहार में बहने वाली सबसे लंबी नदी गंगा है।" }
+      ],
+      ugc: [
+        { q: "शोध (Research) में 'परिकल्पना' (Hypothesis) का मुख्य कार्य क्या है?", ops: ["आँकड़े एकत्र करना", "अध्ययन की दिशा तय करना", "निष्कर्ष लिखना", "संदर्भ सूची बनाना"], ans: 1, exp: "परिकल्पना शोध को स्पष्ट दिशा और परीक्षण योग्य आधार देती है।" },
+        { q: "सिंधु घाटी सभ्यता का प्रमुख बंदरगाह नगर कौन-सा था?", ops: ["कालीबंगा", "लोथल", "धोलावीरा", "राखीगढ़ी"], ans: 1, exp: "गुजरात स्थित लोथल सिंधु घाटी सभ्यता का प्रमुख बंदरगाह था।" },
+        { q: "अर्थशास्त्र (Arthashastra) ग्रंथ के रचयिता कौन हैं?", ops: ["बाणभट्ट", "कौटिल्य (चाणक्य)", "मेगस्थनीज", "कालिदास"], ans: 1, exp: "अर्थशास्त्र की रचना कौटिल्य ने की थी।" }
+      ],
+      science: [
+        { q: "भौतिकी: कार्य (Work) का SI मात्रक क्या है?", ops: ["वाट", "जूल", "न्यूटन", "पास्कल"], ans: 1, exp: "कार्य और ऊर्जा का SI मात्रक जूल (Joule) है।" },
+        { q: "रसायन विज्ञान: जल (H2O) में हाइड्रोजन और ऑक्सीजन का भारानुपात कितना होता है?", ops: ["1:2", "1:8", "2:1", "8:1"], ans: 1, exp: "जल में हाइड्रोजन (2g) और ऑक्सीजन (16g) का अनुपात 1:8 होता है।" },
+        { q: "जीव विज्ञान: कोशिका का 'पावर हाउस' (Powerhouse) किसे कहा जाता है?", ops: ["राइबोसोम", "माइटोकॉन्ड्रिया", "लाइसोसोम", "गॉल्जीकाय"], ans: 1, exp: "माइटोकॉन्ड्रिया में ATP के रूप में ऊर्जा बनती है।" }
+      ],
+      social: [
+        { q: "इतिहास: 1857 की क्रांति कहाँ से शुरू हुई थी?", ops: ["दिल्ली", "मेरठ", "कानपुर", "झांसी"], ans: 1, exp: "1857 का विद्रोह 10 मई 1857 को मेरठ से प्रारंभ हुआ था।" },
+        { q: "भूगोल: भारत की मानक समय रेखा (82°30'E) कहाँ से गुजरती है?", ops: ["जयपुर", "प्रयागराज (मिर्जापुर)", "पटना", "भोपाल"], ans: 1, exp: "82°30' पूर्वी देशांतर रेखा प्रयागराज/मिर्जापुर क्षेत्र से गुजरती है।" },
+        { q: "संविधान: भारतीय संविधान कब लागू हुआ था?", ops: ["15 अगस्त 1947", "26 नवंबर 1949", "26 जनवरी 1950", "26 जनवरी 1952"], ans: 2, exp: "भारतीय संविधान 26 जनवरी 1950 को लागू हुआ था।" },
+        { q: "अर्थशास्त्र: RBI (भारतीय रिज़र्व बैंक) की स्थापना कब हुई थी?", ops: ["1935", "1947", "1949", "1951"], ans: 0, exp: "RBI की स्थापना 1 अप्रैल 1935 को हुई थी।" },
+        { q: "पर्यावरण अध्ययन: विश्व पर्यावरण दिवस कब मनाया जाता है?", ops: ["22 अप्रैल", "5 जून", "16 सितंबर", "22 मई"], ans: 1, exp: "विश्व पर्यावरण दिवस प्रतिवर्ष 5 जून को मनाया जाता है।" }
+      ],
+      aedo: [
+        { q: "पंचायती राज व्यवस्था को संवैधानिक दर्जा किस संशोधन से मिला?", ops: ["42वाँ संशोधन", "73वाँ संशोधन", "74वाँ संशोधन", "86वाँ संशोधन"], ans: 1, exp: "73वें संविधान संशोधन अधिनियम, 1992 से पंचायती राज को संवैधानिक दर्जा मिला।" },
+        { q: "ग्राम सभा की बैठक बुलाने की मुख्य जिम्मेदारी किसकी होती है?", ops: ["जिलाधिकारी", "मुखिया / ग्राम पंचायत", "थाना प्रभारी", "खंड विकास अधिकारी"], ans: 1, exp: "ग्राम पंचायत की नियमित बैठकों के आयोजन की व्यवस्था पंचायत स्तर पर होती है।" }
+      ]
+    };
+
+    function getTopicPool(courseId, subSection) {
+      const sub = (subSection || "").toLowerCase();
+      if (courseId === "science") {
+        if (sub.includes("भौतिकी") || sub.includes("physics")) {
+          return topicQuestionBanks.science.filter(item => item.q.startsWith("भौतिकी:"));
+        }
+        if (sub.includes("रसायन") || sub.includes("chemistry")) {
+          return topicQuestionBanks.science.filter(item => item.q.startsWith("रसायन"));
+        }
+        if (sub.includes("जीव") || sub.includes("biology")) {
+          return topicQuestionBanks.science.filter(item => item.q.startsWith("जीव"));
+        }
+      }
+      if (courseId === "social") {
+        if (sub.includes("इतिहास") || sub.includes("history")) {
+          return topicQuestionBanks.social.filter(item => item.q.startsWith("इतिहास:"));
+        }
+        if (sub.includes("भूगोल") || sub.includes("geography")) {
+          return topicQuestionBanks.social.filter(item => item.q.startsWith("भूगोल:"));
+        }
+        if (sub.includes("संविधान") || sub.includes("polity")) {
+          return topicQuestionBanks.social.filter(item => item.q.startsWith("संविधान:"));
+        }
+        if (sub.includes("अर्थशास्त्र") || sub.includes("economics")) {
+          return topicQuestionBanks.social.filter(item => item.q.startsWith("अर्थशास्त्र:"));
+        }
+        if (sub.includes("पर्यावरण") || sub.includes("evs")) {
+          return topicQuestionBanks.social.filter(item => item.q.startsWith("पर्यावरण"));
+        }
+      }
+      return topicQuestionBanks[courseId] || topicQuestionBanks.ncc;
+    }
+
+    function generate100TopicQuestions(label, courseId, subSection) {
+      const pool = getTopicPool(courseId, subSection);
+      const list = [];
+      for (let i = 0; i < 100; i++) {
+        const base = pool[i % pool.length];
+        list.push({
+          q: "प्रश्न " + (i + 1) + ". [" + label + "] " + base.q,
+          ops: base.ops,
+          ans: base.ans,
+          exp: base.exp
+        });
+      }
+      return list;
+    }
 
     function readUser() {
       try {
@@ -673,7 +797,7 @@
       if (cfg.sections && cfg.sections.length > 0) {
         renderSubsections(cfg.sections);
       } else {
-        document.getElementById("selectorHeader").textContent = "अध्ययन विकल्प चुनें (Select Mode):";
+        document.getElementById("selectorHeader").textContent = "अध्ययन विकल्प चुनें (100-Q Quiz Available):";
         document.getElementById("optionSelector").style.display = "block";
       }
 
@@ -684,14 +808,14 @@
 
     function renderSubsections(sectionList) {
       const subCont = document.getElementById("subSectionsContainer");
-      subCont.innerHTML = '<h4 style="color: #173459; font-size: 0.95rem;">विषय चुनें (Select Subject):</h4>';
+      subCont.innerHTML = '<h4 style="color: #173459; font-size: 0.95rem;">विषय/टॉपिक चुनें (100 Questions Each):</h4>';
       const grid = document.createElement("div");
       grid.className = "category-grid";
 
       sectionList.forEach(secName => {
         const card = document.createElement("div");
         card.className = "cat-card";
-        card.innerHTML = `<h4>${secName}</h4><p>विकल्प देखने के लिए क्लिक करें</p>`;
+        card.innerHTML = `<h4>${secName}</h4><p>100-Q Quiz & Notes</p>`;
         card.onclick = () => {
           grid.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
           card.classList.add("active");
@@ -718,7 +842,7 @@
         pendingAction = { type: "option", optType };
         const subInfo = selectedSubSection ? " (" + selectedSubSection + ")" : "";
         document.getElementById("popupSubtitle").textContent =
-          cfg.title + subInfo + " के नोट्स और क्विज़ एक्सेस करने के लिए रजिस्टर करें (1 Year Validity)।";
+          cfg.title + subInfo + " के 100-प्रश्न क्विज़ और नोट्स एक्सेस करने के लिए रजिस्टर करें (1 Year Validity)।";
         document.getElementById("regOverlay").style.display = "flex";
       } else {
         executeCourseAction(optType);
@@ -729,9 +853,9 @@
       const u = readUser();
       if (!u || !u.name) {
         pendingAction = { type: "demo" };
-        const cTitle = courseConfig[activeCourseId].title;
+        const label = selectedSubSection ? (courseConfig[activeCourseId].title + " — " + selectedSubSection) : courseConfig[activeCourseId].title;
         document.getElementById("popupSubtitle").textContent =
-          cTitle + " का 100 प्रश्नों का फ्री डेमो टेस्ट शुरू करने के लिए अपना विवरण दर्ज करें।";
+          label + " का 100 प्रश्नों का फ्री क्विज़ शुरू करने के लिए अपना विवरण दर्ज करें।";
         document.getElementById("regOverlay").style.display = "flex";
       } else {
         start100QuestionDemo();
@@ -764,47 +888,46 @@
     });
 
     function executeCourseAction(optType) {
+      if (optType === "quiz" || optType === "mix") {
+        start100QuestionDemo(optType === "mix" ? "All India Mix (100 Q)" : "Topic Quiz (100 Q)");
+        return;
+      }
       const cTitle = courseConfig[activeCourseId].title;
       const subInfo = selectedSubSection ? " — " + selectedSubSection : "";
       const labels = {
         pdf: "Chapter-Wise One-Liner PDF",
-        mcq: "Chapter-Wise MCQ Notes",
-        quiz: "Chapter-Wise MCQ Quiz",
-        mix: "All India Mix Quiz"
+        mcq: "Chapter-Wise MCQ Notes"
       };
       alert(
         "सफलतापूर्वक अनलॉक!\n\nकोर्स: " + cTitle + subInfo +
         "\nविकल्प: " + labels[optType] +
-        "\nवैलिडिटी: 1 वर्ष (Active)\n\n(आप यहाँ अपने PDF/Quiz लिंक जोड़ सकते हैं।)"
+        "\nवैलिडिटी: 1 वर्ष (Active)\n\n(आप यहाँ अपने PDF/Notes लिंक जोड़ सकते हैं।)"
       );
     }
 
-    function generate100Questions(subjName) {
-      const list = [];
-      for (let i = 1; i <= 100; i++) {
-        list.push({
-          q: "Q" + i + ". [" + subjName + "] परीक्षा की दृष्टि से सर्वाधिक उपयुक्त उत्तर का चयन करें (मॉडल डेमो प्रश्न #" + i + ")?",
-          ops: ["विकल्प (A)", "विकल्प (B)", "विकल्प (C)", "विकल्प (D)"],
-          ans: i % 4
-        });
-      }
-      return list;
-    }
-
-    function start100QuestionDemo() {
+    function start100QuestionDemo(modeTag) {
       const cTitle = courseConfig[activeCourseId].title;
-      engineQuestions = generate100Questions(cTitle);
+      const activeLabel = selectedSubSection ? (cTitle + " — " + selectedSubSection) : cTitle;
+      engineQuestions = generate100TopicQuestions(activeLabel, activeCourseId, selectedSubSection);
       engineQIndex = 0;
       engineScore = 0;
 
       document.getElementById("courseDashboard").style.display = "none";
       document.getElementById("coursesWrapper").style.display = "none";
-      document.getElementById("engineTitle").textContent = cTitle + " — Free Demo";
+      document.getElementById("engineTitle").textContent = activeLabel + " (" + (modeTag || "100-Q Quiz") + ")";
       document.getElementById("liveScoreBadge").textContent = "Score: 0";
 
       const nccBox = document.getElementById("nccCertBox");
       if (nccBox) {
         nccBox.style.display = (activeCourseId === "ncc") ? "block" : "none";
+        if (activeCourseId === "ncc") {
+          const certImg = document.getElementById("nccCertImg");
+          const certFb = document.getElementById("nccCertFallback");
+          certImg.dataset.tryIdx = "0";
+          certImg.style.display = "block";
+          certFb.style.display = "none";
+          certImg.src = "ncc-cert.png";
+        }
       }
 
       document.getElementById("quizEngine").style.display = "block";
@@ -827,13 +950,13 @@
         const btn = document.createElement("button");
         btn.className = "ans-btn";
         btn.textContent = opText;
-        btn.onclick = () => evaluateEngineAnswer(btn, i, qObj.ans, qObj.ops[qObj.ans]);
+        btn.onclick = () => evaluateEngineAnswer(btn, i, qObj.ans, qObj.ops[qObj.ans], qObj.exp);
         ansCont.appendChild(btn);
       });
       document.getElementById("engineNextBtn").style.display = "none";
     }
 
-    function evaluateEngineAnswer(btnEl, selectedIdx, correctIdx, correctText) {
+    function evaluateEngineAnswer(btnEl, selectedIdx, correctIdx, correctText, explanation) {
       const allBtns = btnEl.parentElement.querySelectorAll(".ans-btn");
       allBtns.forEach(b => b.disabled = true);
 
@@ -846,13 +969,13 @@
         document.getElementById("liveScoreBadge").textContent = "Score: " + engineScore;
         fb.style.background = "#dcfce7";
         fb.style.color = "#166534";
-        fb.textContent = "✅ सही उत्तर! बहुत बढ़िया।";
+        fb.textContent = "✅ सही उत्तर! " + (explanation || "");
       } else {
         btnEl.classList.add("wrong");
         allBtns[correctIdx].classList.add("correct");
         fb.style.background = "#fee2e2";
         fb.style.color = "#991b1b";
-        fb.textContent = "❌ गलत उत्तर। सही उत्तर: " + correctText;
+        fb.textContent = "❌ गलत उत्तर। सही उत्तर: " + correctText + (explanation ? " — " + explanation : "");
       }
       document.getElementById("engineNextBtn").style.display = "block";
     }
@@ -865,7 +988,7 @@
         const acc = Math.round((engineScore / engineQuestions.length) * 100);
         document.getElementById("quizEngine").innerHTML = `
           <div style="text-align: center; padding: 24px 10px;">
-            <h2 style="color: #059669; margin-bottom: 10px;">🎉 100-Questions Demo Complete!</h2>
+            <h2 style="color: #059669; margin-bottom: 10px;">🎉 100-Questions Quiz Complete!</h2>
             <p style="font-size: 1.25rem; font-weight: 800; color: #173459;">Score: ${engineScore} / ${engineQuestions.length}</p>
             <p style="font-size: 1rem; color: #047857; font-weight: 700; margin: 6px 0 20px 0;">Accuracy: ${acc}%</p>
             <button class="btn-action" style="background: #173459; max-width: 240px;" onclick="location.reload()">होमपेज पर वापस जाएँ</button>
