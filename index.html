@@ -512,7 +512,7 @@
           <span>🎯 100-Question Topic Quiz</span> <span>→</span>
         </button>
         <button class="option-pill" onclick="triggerOptionAction('mix')">
-          <span>⚡ 100-Question All India Mix Quiz</span> <span>→</span>
+          <span>⚡ 100-Question All Mix Quiz</span> <span>→</span>
         </button>
       </div>
 
@@ -1064,23 +1064,20 @@
     });
 
     function executeCourseAction(optType) {
-      if (optType === "quiz" || optType === "mix") {
-        start100QuestionDemo(optType === "mix" ? "All India Mix (100 Q)" : "Topic Quiz (100 Q)");
-        return;
-      }
-      const cTitle = courseConfig[activeCourseId].title;
-      const subInfo = selectedSubSection ? " — " + selectedSubSection : "";
-      const labels = {
-        pdf: "Chapter-Wise One-Liner PDF",
-        mcq: "Chapter-Wise MCQ Notes"
-      };
-      alert(
-        "सफलतापूर्वक अनलॉक!\n\nकोर्स: " + cTitle + subInfo +
-        "\nविकल्प: " + labels[optType] +
-        "\nवैलिडिटी: 1 वर्ष (Active)\n\n(आप यहाँ अपने PDF/Notes लिंक जोड़ सकते हैं।)"
-      );
-    }
-
+   const cTitle = courseConfig[activeCourseId].title;
+   const subInfo = selectedSubSection ? " — " + selectedSubSection : "";
+   const labels = {
+     pdf: "Chapter-Wise One-Liner PDF",
+     mcq: "Chapter-Wise MCQ Notes",
+     quiz: "100-Question Topic Quiz",
+     mix: "100-Question All India Mix Quiz"
+   };
+   alert(
+     "कोर्स: " + cTitle + subInfo +
+     "\nविकल्प: " + labels[optType] +
+     "\n\nयह सेक्शन फुल कोर्स में उपलब्ध है। फ्री अभ्यास के लिए नीचे 'Free Demo' का उपयोग करें।"
+   );
+ }
     function start100QuestionDemo(modeTag) {
       const cTitle = courseConfig[activeCourseId].title;
       const activeLabel = selectedSubSection ? (cTitle + " — " + selectedSubSection) : cTitle;
