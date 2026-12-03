@@ -589,7 +589,7 @@
         <input type="text" id="pName" required placeholder="अपना पूरा नाम लिखें" />
 
         <label for="pMob">मोबाइल नंबर (10-Digit Mobile) *</label>
-        <input type="tel" id="pMob" required maxlength="10" pattern="[6-9][0-9]{9}" title="कृपया 6, 7, 8 या 9 से शुरू होने वाला 10 अंकों का सही मोबाइल नंबर दर्ज करें" placeholder="9876543210" />
+        <input type="tel" id="pMob" required maxlength="10" pattern="[6-9][0-9]{9}" title="कृपया 6, 7, 8 या 9 से शुरू होने वाला 10 अंकों का सही मोबाइल नंबर दर्ज करें" placeholder="0000000000" />
 
         <div class="popup-btns">
           <button type="submit" class="btn-action">Register Now</button>
@@ -1052,6 +1052,15 @@
       }
       const oneYearExpiry = Date.now() + (365 * 24 * 60 * 60 * 1000);
       localStorage.setItem(STORE_KEY, JSON.stringify({ name, mobile, expiry: oneYearExpiry }));
+      fetch('https://script.google.com/macros/s/AKfycbxrqS3wvINrJSoaMDGmntKWcU-zXpyMMMZLTNf7MzfH9U3FbaqS15_cilMD9_6Rr5I6ZQ/exec', {
+  method: 'POST',
+  mode: 'no-cors',
+  body: JSON.stringify({
+    name: name,
+    mobile: mobile,
+    exam: 'Website Registration'
+  })
+});
       initApp();
       hideOverlay();
 
