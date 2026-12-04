@@ -121,12 +121,12 @@
       border-radius: 999px; cursor: pointer;
     }
 
-    /* Courses Grid (1-Column) */
+    /* Courses Grid (1-Column Left-Aligned Card) */
     .grid-app { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 24px; }
     .app-card {
-      background: #ffffff; border-radius: 20px; padding: 18px 16px; text-align: center;
+      background: #ffffff; border-radius: 20px; padding: 18px; text-align: left;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05); border: 1px solid #e2e8f0;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      display: flex; flex-direction: column; gap: 10px;
       transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; cursor: pointer;
     }
     .app-card:hover {
@@ -134,34 +134,38 @@
       box-shadow: 0 10px 18px rgba(15, 118, 110, 0.12);
       border-color: #5eead4;
     }
-    .icon-circle {
-      width: 60px; height: 60px; border-radius: 50%; background: #f0fdfa;
-      border: 2px solid #ccfbf1; display: flex; align-items: center; justify-content: center;
-      margin-bottom: 10px; font-size: 1.75rem;
+    .card-top-row {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
     }
-    .app-card h3 { font-size: 1.05rem; color: #0f172a; font-weight: 800; margin-bottom: 3px; }
-    .course-sub { font-size: 0.8rem; color: #64748b; margin-bottom: 8px; }
-
+    .cat-pill {
+      font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: #eff6ff; color: #1e40af;
+    }
+    .cat-pill.orange { background: #fff7ed; color: #c2410c; }
     .badge-status {
-      display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 3px 10px;
-      border-radius: 999px; letter-spacing: 0.6px; text-transform: uppercase;
+      display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 4px 10px;
+      border-radius: 999px;
     }
-    .badge-live { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .badge-soon { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
-
-    .price-container { margin-top: 8px; }
-    .original-price {
-      font-size: 0.78rem; color: #94a3b8; text-decoration: line-through; margin-right: 4px;
-    }
+    .badge-live { background: #dcfce7; color: #166534; }
+    .badge-soon { background: #fef3c7; color: #b45309; }
+    .app-card h3 { font-size: 1.15rem; color: #0f172a; font-weight: 800; margin: 0; }
+    .course-syllabus { font-size: 0.88rem; color: #475569; line-height: 1.45; margin: 0; }
+    .price-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .original-price { font-size: 0.78rem; color: #94a3b8; text-decoration: line-through; }
     .badge-price {
-      display: inline-block; font-size: 0.9rem; font-weight: 800; padding: 3px 11px;
+      font-size: 0.88rem; font-weight: 800; padding: 2px 10px;
       border-radius: 999px; background: #fff7ed; color: #c2410c; border: 1px solid #fdba74;
     }
     .offer-tag {
-      display: block; font-size: 0.74rem; font-weight: 700; background: #fef3c7;
-      color: #92400e; padding: 3px 10px; border-radius: 999px; margin-top: 6px;
-      border: 1px solid #f59e0b;
+      font-size: 0.72rem; font-weight: 700; background: #fef3c7;
+      color: #92400e; padding: 2px 8px; border-radius: 999px; border: 1px solid #f59e0b;
     }
+    .card-cta-btn {
+      width: 100%; background: #0f766e; color: #ffffff; border: none;
+      padding: 11px 16px; border-radius: 12px; font-weight: 700;
+      font-size: 0.94rem; cursor: pointer; text-align: center; margin-top: 4px;
+    }
+    .card-cta-btn:hover { background: #115e59; }
 
     /* Course Dashboard */
     .course-dashboard {
@@ -405,87 +409,93 @@
 
       <div class="grid-app">
         <div class="app-card" onclick="openCourseDashboard('ncc')">
-          <div class="icon-circle">🎖️</div>
-          <div>
-            <h3>NCC A, B, C</h3>
-            <div class="course-sub">Certificate Exam (100-Q Quiz)</div>
-            <span class="badge-status badge-live">LIVE</span>
-            <div class="price-container">
-              <span class="original-price">MRP ₹249</span>
-              <span class="badge-price">₹49</span>
-              <div class="offer-tag">प्रथम 5 छात्र: ₹11 (96% OFF)</div>
-            </div>
+          <div class="card-top-row">
+            <span class="cat-pill">🎖️ NCC Special</span>
+            <span class="badge-status badge-live">• Live</span>
           </div>
+          <h3>NCC (A, B & C Certificate)</h3>
+          <p class="course-syllabus">ड्रिल, वेपन ट्रेनिंग, मैप रीडिंग, फील्ड क्राफ्ट और स्पेशल सिलेबस के महत्वपूर्ण नोट्स व 100-Q क्विज़।</p>
+          <div class="price-row">
+            <span class="original-price">MRP ₹249</span>
+            <span class="badge-price">₹49</span>
+            <span class="offer-tag">प्रथम 5 छात्र: ₹11 (96% OFF)</span>
+          </div>
+          <button class="card-cta-btn">Start Quiz / View Notes</button>
         </div>
 
         <div class="app-card" onclick="openCourseDashboard('bihar')">
-          <div class="icon-circle">🗺️</div>
-          <div>
-            <h3>बिहार स्पेशल</h3>
-            <div class="course-sub">Bihar Special GK (100-Q Quiz)</div>
-            <span class="badge-status badge-live">LIVE</span>
-            <div class="price-container">
-              <span class="original-price">MRP ₹199</span>
-              <span class="badge-price">₹49</span>
-              <div class="offer-tag">75% OFF</div>
-            </div>
+          <div class="card-top-row">
+            <span class="cat-pill orange">🗺️ State GK</span>
+            <span class="badge-status badge-live">• Live</span>
           </div>
+          <h3>Bihar Special (बिहार स्पेशल)</h3>
+          <p class="course-syllabus">बिहार का इतिहास, भूगोल, जनगणना, राजव्यवस्था और करेंट अफेयर्स के परीक्षा-उपयोगी वन-लाइनर्स व क्विज़।</p>
+          <div class="price-row">
+            <span class="original-price">MRP ₹199</span>
+            <span class="badge-price">₹49</span>
+            <span class="offer-tag">75% OFF</span>
+          </div>
+          <button class="card-cta-btn">Start Quiz / View Notes</button>
         </div>
 
         <div class="app-card" onclick="openCourseDashboard('ugc')">
-          <div class="icon-circle">📚</div>
-          <div>
-            <h3>UGC NET JRF</h3>
-            <div class="course-sub">Paper 1 & Paper 2 (100-Q/Topic)</div>
-            <span class="badge-status badge-live">LIVE</span>
-            <div class="price-container">
-              <span class="original-price">MRP ₹499</span>
-              <span class="badge-price">₹199</span>
-              <div class="offer-tag">60% OFF</div>
-            </div>
+          <div class="card-top-row">
+            <span class="cat-pill">📚 NET / JRF</span>
+            <span class="badge-status badge-live">• Live</span>
           </div>
+          <h3>UGC NET JRF (Paper 1 & 2)</h3>
+          <p class="course-syllabus">टीचिंग व रिसर्च एप्टीट्यूड, कॉम्प्रिहेंशन, ICT, हायर एजुकेशन और इतिहास (Paper 2) के 100-Q प्रैक्टिस सेट।</p>
+          <div class="price-row">
+            <span class="original-price">MRP ₹499</span>
+            <span class="badge-price">₹199</span>
+            <span class="offer-tag">60% OFF</span>
+          </div>
+          <button class="card-cta-btn">Start Quiz / View Notes</button>
         </div>
 
         <div class="app-card" onclick="openCourseDashboard('science')">
-          <div class="icon-circle">🔬</div>
-          <div>
-            <h3>सामान्य विज्ञान</h3>
-            <div class="course-sub">3 Subjects • 100-Q Each</div>
-            <span class="badge-status badge-live">LIVE</span>
-            <div class="price-container">
-              <span class="original-price">MRP ₹199</span>
-              <span class="badge-price">₹99</span>
-              <div class="offer-tag">50% OFF</div>
-            </div>
+          <div class="card-top-row">
+            <span class="cat-pill orange">🔬 General Science</span>
+            <span class="badge-status badge-live">• Live</span>
           </div>
+          <h3>सामान्य विज्ञान (General Science)</h3>
+          <p class="course-syllabus">भौतिकी (Physics), रसायन विज्ञान (Chemistry) और जीव विज्ञान (Biology) के 100-100 प्रश्नों के टॉपिक-वाइज़ क्विज़।</p>
+          <div class="price-row">
+            <span class="original-price">MRP ₹199</span>
+            <span class="badge-price">₹99</span>
+            <span class="offer-tag">50% OFF</span>
+          </div>
+          <button class="card-cta-btn">Start Quiz / View Notes</button>
         </div>
 
         <div class="app-card" onclick="openCourseDashboard('social')">
-          <div class="icon-circle">🌍</div>
-          <div>
-            <h3>सामाजिक अध्ययन</h3>
-            <div class="course-sub">5 Topics + EVS • 100-Q Each</div>
-            <span class="badge-status badge-live">LIVE</span>
-            <div class="price-container">
-              <span class="original-price">MRP ₹199</span>
-              <span class="badge-price">₹99</span>
-              <div class="offer-tag">50% OFF</div>
-            </div>
+          <div class="card-top-row">
+            <span class="cat-pill">🌍 Social Studies</span>
+            <span class="badge-status badge-live">• Live</span>
           </div>
+          <h3>सामाजिक अध्ययन (SST & EVS)</h3>
+          <p class="course-syllabus">इतिहास, भूगोल, संविधान, अर्थशास्त्र और पर्यावरण अध्ययन (EVS) के संपूर्ण नोट्स व 100-Q मॉक टेस्ट।</p>
+          <div class="price-row">
+            <span class="original-price">MRP ₹199</span>
+            <span class="badge-price">₹99</span>
+            <span class="offer-tag">50% OFF</span>
+          </div>
+          <button class="card-cta-btn">Start Quiz / View Notes</button>
         </div>
 
         <div class="app-card" onclick="openCourseDashboard('aedo')">
-          <div class="icon-circle">🏛️</div>
-          <div>
-            <h3>BPSC AEDO</h3>
-            <div class="course-sub">Complete Batch (100-Q Quiz)</div>
-            <span class="badge-status badge-live">LIVE</span>
-            <div class="price-container">
-              <span class="original-price">MRP ₹499</span>
-              <span class="badge-price">₹199</span>
-              <div class="offer-tag">60% OFF</div>
-            </div>
+          <div class="card-top-row">
+            <span class="cat-pill orange">🏛️ BPSC Batch</span>
+            <span class="badge-status badge-live">• Live</span>
           </div>
+          <h3>BPSC AEDO</h3>
+          <p class="course-syllabus">सामान्य अध्ययन, बिहार स्पेशल, पंचायती राज व्यवस्था और करेंट अफेयर्स पर आधारित संपूर्ण परीक्षा तैयारी।</p>
+          <div class="price-row">
+            <span class="original-price">MRP ₹499</span>
+            <span class="badge-price">₹199</span>
+            <span class="offer-tag">60% OFF</span>
+          </div>
+          <button class="card-cta-btn">Start Quiz / View Notes</button>
         </div>
       </div>
 
@@ -496,51 +506,57 @@
 
       <div class="grid-app">
         <div class="app-card" onclick="showLockedAlert('बिहार STET')">
-          <div class="icon-circle">📝</div>
-          <div>
-            <h3>बिहार STET</h3>
-            <span class="badge-status badge-soon">COMING SOON</span>
+          <div class="card-top-row">
+            <span class="cat-pill">📝 Teaching</span>
+            <span class="badge-status badge-soon">• Coming Soon</span>
           </div>
+          <h3>बिहार STET</h3>
+          <p class="course-syllabus">पेपर-1 और पेपर-2 के विषयवार नोट्स व प्रैक्टिस सेट जल्द आ रहे हैं।</p>
         </div>
 
         <div class="app-card" onclick="showLockedAlert('BPSC TRE')">
-          <div class="icon-circle">👨‍🏫</div>
-          <div>
-            <h3>BPSC TRE</h3>
-            <span class="badge-status badge-soon">COMING SOON</span>
+          <div class="card-top-row">
+            <span class="cat-pill orange">👨‍🏫 Teacher</span>
+            <span class="badge-status badge-soon">• Coming Soon</span>
           </div>
+          <h3>BPSC TRE</h3>
+          <p class="course-syllabus">प्राथमिक, माध्यमिक और उच्च माध्यमिक शिक्षक भर्ती परीक्षा की संपूर्ण तैयारी।</p>
         </div>
 
         <div class="app-card" onclick="showLockedAlert('बिहार दरोगा / पुलिस')">
-          <div class="icon-circle">👮‍♂️</div>
-          <div>
-            <h3>बिहार दरोगा</h3>
-            <span class="badge-status badge-soon">COMING SOON</span>
+          <div class="card-top-row">
+            <span class="cat-pill">👮‍♂️ Police / SI</span>
+            <span class="badge-status badge-soon">• Coming Soon</span>
           </div>
+          <h3>बिहार दरोगा</h3>
+          <p class="course-syllabus">प्रारंभिक और मुख्य परीक्षा के लिए जीएस व करेंट अफेयर्स मॉक टेस्ट।</p>
         </div>
 
         <div class="app-card" onclick="showLockedAlert('CTET')">
-          <div class="icon-circle">🍎</div>
-          <div>
-            <h3>CTET</h3>
-            <span class="badge-status badge-soon">COMING SOON</span>
+          <div class="card-top-row">
+            <span class="cat-pill orange">🍎 Central TET</span>
+            <span class="badge-status badge-soon">• Coming Soon</span>
           </div>
+          <h3>CTET</h3>
+          <p class="course-syllabus">बाल विकास, शिक्षाशास्त्र और एनसीईआरटी आधारित नोट्स व क्विज़।</p>
         </div>
 
         <div class="app-card" onclick="showLockedAlert('UP D.El.Ed')">
-          <div class="icon-circle">📘</div>
-          <div>
-            <h3>UP D.El.Ed</h3>
-            <span class="badge-status badge-soon">COMING SOON</span>
+          <div class="card-top-row">
+            <span class="cat-pill">📘 Diploma</span>
+            <span class="badge-status badge-soon">• Coming Soon</span>
           </div>
+          <h3>UP D.El.Ed</h3>
+          <p class="course-syllabus">सेमेस्टर वाइज़ स्टडी नोट्स और महत्वपूर्ण प्रश्नोत्तर।</p>
         </div>
 
         <div class="app-card" onclick="showLockedAlert('बिहार D.El.Ed')">
-          <div class="icon-circle">📗</div>
-          <div>
-            <h3>बिहार D.El.Ed</h3>
-            <span class="badge-status badge-soon">COMING SOON</span>
+          <div class="card-top-row">
+            <span class="cat-pill orange">📗 Entrance</span>
+            <span class="badge-status badge-soon">• Coming Soon</span>
           </div>
+          <h3>बिहार D.El.Ed</h3>
+          <p class="course-syllabus">संयुक्त प्रवेश परीक्षा के लिए संपूर्ण विषयवार अभ्यास सेट।</p>
         </div>
       </div>
 
