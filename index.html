@@ -121,7 +121,7 @@
       border-radius: 999px; cursor: pointer;
     }
 
-    /* Courses Grid (1-Column Left-Aligned Card) */
+    /* Courses Grid */
     .grid-app { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 24px; }
     .app-card {
       background: #ffffff; border-radius: 20px; padding: 18px; text-align: left;
@@ -216,7 +216,7 @@
     .demo-access-box h4 { color: #92400e; font-size: 1rem; font-weight: 800; }
     .demo-access-box p { font-size: 0.84rem; color: #78350f; margin: 6px 0 12px 0; }
 
-    /* NCC Certificate Showcase inside Demo (with X close button) */
+    /* NCC Certificate Showcase inside Demo */
     .ncc-cert-box {
       display: none; position: relative;
       background: #f8fafc; border: 1.5px solid #cbd5e1;
@@ -616,7 +616,7 @@
     <div id="quizEngine" class="quiz-engine">
       <div class="back-btn" onclick="exitQuiz()">← Dashboard पर वापस जाएँ</div>
 
-      <!-- NCC 'C' Certificate Banner (with X button to hide) -->
+      <!-- NCC 'C' Certificate Banner -->
       <div id="nccCertBox" class="ncc-cert-box">
         <button class="ncc-close-x" onclick="document.getElementById('nccCertBox').style.display='none'" title="हटाएं">✕</button>
         <div class="ncc-cert-badge">🎖️ Verified NCC 'C' Certificate Mentor (Rank: SUO)</div>
@@ -724,7 +724,7 @@
   </div>
 
   <!-- External Questions File -->
-  <script src="questions.js"></script>
+  <script src="questions.js?v=2"></script>
 
   <!-- Lightweight Quiz & Dashboard Script -->
   <script>
@@ -861,6 +861,11 @@
     }
 
     function start100QuestionDemo() {
+      if (typeof setQuestionBanks === "undefined") {
+        alert("सवाल लोड हो रहे हैं, कृपया 10 सेकंड बाद पेज को रीफ़्रेश करें।");
+        return;
+      }
+
       if (activeCourseId === "ncc") {
         if (selectedSubSection && selectedSubSection.includes("'A'")) currentExamKey = "ncc_A";
         else if (selectedSubSection && selectedSubSection.includes("'B'")) currentExamKey = "ncc_B";
