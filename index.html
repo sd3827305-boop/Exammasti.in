@@ -401,7 +401,18 @@
       <div class="banner-tag">Smart Exam Preparation • Notes • PDFs • Mock Quizzes</div>
       <a href="#coursesWrapper" class="hero-btn">Live Courses देखें ↓</a>
     </div>
-
+<!-- Big & Attractive App Install Banner -->
+<div id="installAppBox" style="display:none; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #f59e0b; border-radius: 20px; padding: 18px; margin-bottom: 22px; text-align: center; box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.25);">
+  <div style="font-size: 1.15rem; font-weight: 800; color: #92400e; margin-bottom: 6px;">
+    📲 Exammasti Official App Install Karein!
+  </div>
+  <p style="font-size: 0.86rem; color: #78350f; margin-bottom: 14px; font-weight: 600;">
+    ⚡ Fast Loading • 📚 Free Notes & Quiz • 🔔 Exam Alerts
+  </p>
+  <button id="installAppBtn" style="width: 100%; max-width: 280px; background: linear-gradient(90deg, #ea580c, #dc2626); color: #ffffff; border: none; padding: 13px 20px; border-radius: 999px; font-size: 1rem; font-weight: 800; cursor: pointer; box-shadow: 0 6px 15px rgba(234, 88, 12, 0.4);">
+    ⬇️ Abhi App Install Karein (Free)
+  </button>
+</div>
     <!-- Courses Section -->
     <div id="coursesWrapper">
       <div class="section-head">
@@ -1238,6 +1249,29 @@
   <script>
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("service-worker.js");
+  }
+
+  let deferredPrompt;
+  const installBox = document.getElementById("installAppBox");
+  const installBtn = document.getElementById("installAppBtn");
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBox) installBox.style.display = "block";
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === "accepted") {
+          if (installBox) installBox.style.display = "none";
+        }
+        deferredPrompt = null;
+      }
+    });
   }
 </script>
 </body>
