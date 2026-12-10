@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Exammasti.in — Study Notes, PDFs & Quizzes</title>
   <link rel="icon" type="image/png" href="logo.png" />
-
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0f766e" />
   <!-- WhatsApp शेयरिंग प्रिव्यू (Open Graph) -->
   <meta property="og:title" content="ExamMasti.in - Study Notes, PDFs & Quiz" />
   <meta property="og:description" content="NCC, Bihar STET, UGC-NET, 11th-12th Arts, B.Ed, Diploma और BPSC परीक्षाओं की तैयारी के लिए मुफ्त क्विज़ और नोट्स।" />
@@ -1234,5 +1235,10 @@
       });
     })();
   </script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+  }
+</script>
 </body>
 </html>
