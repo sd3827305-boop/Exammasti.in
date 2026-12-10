@@ -306,7 +306,7 @@
       display: block; font-weight: 700; font-size: 0.84rem;
       color: #334155; margin-top: 12px; margin-bottom: 4px;
     }
-    .popup input {
+    .popup input, .popup select {
       width: 100%; padding: 11px 14px; border-radius: 12px;
       border: 1.5px solid #cbd5e1; font-size: 0.95rem; background: #f8fafc;
     }
@@ -785,6 +785,21 @@
         <label for="pMob">मोबाइल नंबर (10-Digit Mobile) *</label>
         <input type="tel" id="pMob" required maxlength="10" pattern="[6-9][0-9]{9}" title="कृपया 6, 7, 8 या 9 से शुरू होने वाला 10 अंकों का सही मोबाइल नंबर दर्ज करें" placeholder="0000000000" />
 
+        <label for="pExam">परीक्षा चुनें (Select Exam) *</label>
+        <select id="pExam" required>
+          <option value="">-- अपनी परीक्षा चुनें --</option>
+          <option value="NCC (A, B & C)">NCC (A, B & C Certificate)</option>
+          <option value="Bihar Special">Bihar Special</option>
+          <option value="UGC NET JRF">UGC NET JRF</option>
+          <option value="General Science">सामान्य विज्ञान (General Science)</option>
+          <option value="Social Studies">सामाजिक अध्ययन (SST & EVS)</option>
+          <option value="BPSC AEDO Prelims">BPSC AEDO Prelims</option>
+          <option value="11th & 12th Arts">11th & 12th Arts (Bihar Board)</option>
+          <option value="Bihar Diploma">Bihar Diploma (Polytechnic)</option>
+          <option value="Bihar B.Ed CET">Bihar B.Ed CET</option>
+          <option value="UP B.Ed JEE">UP B.Ed JEE</option>
+        </select>
+
         <div class="popup-btns">
           <button type="submit" class="btn-action">Login / Register</button>
           <button type="button" class="btn-action btn-cancel" onclick="hideOverlay()">Cancel</button>
@@ -794,7 +809,7 @@
   </div>
 
   <!-- External Questions File -->
-  <script src="questions.js?v=4"></script>
+  <script src="questions.js?v=5"></script>
 
   <!-- Lightweight Quiz & Dashboard Script -->
   <script>
@@ -887,7 +902,7 @@
 
     function openLoginModal() {
       pendingAction = null;
-      document.getElementById("popupSubtitle").textContent = "Exammasti.in पर अपना अकाउंट लॉगिन या रजिस्टर करने के लिए नाम और मोबाइल नंबर दर्ज करें।";
+      document.getElementById("popupSubtitle").textContent = "Exammasti.in पर अपना अकाउंट लॉगिन या रजिस्टर करने के लिए विवरण दर्ज करें।";
       document.getElementById("regOverlay").style.display = "flex";
     }
 
@@ -965,11 +980,17 @@
 
     document.getElementById("popupForm").addEventListener("submit", function(e) {
       e.preventDefault();
-      const name = document.getElementById("pName").value.trim(), mobile = document.getElementById("pMob").value.trim();
-      if (!name || !/^[6-9][0-9]{9}$/.test(mobile)) { alert("कृपया सही नाम और 10 अंकों का मोबाइल नंबर दर्ज करें।"); return; }
-      localStorage.setItem(STORE_KEY, JSON.stringify({ name, mobile, expiry: Date.now() + 31536000000 }));
+      const name = document.getElementById("pName").value.trim();
+      const mobile = document.getElementById("pMob").value.trim();
+      const exam = document.getElementById("pExam").value;
+
+      if (!name || !/^[6-9][0-9]{9}$/.test(mobile) || !exam) {
+        alert("कृपया सही नाम, 10 अंकों का मोबाइल नंबर दर्ज करें और अपनी परीक्षा चुनें।");
+        return;
+      }
+      localStorage.setItem(STORE_KEY, JSON.stringify({ name, mobile, exam, expiry: Date.now() + 31536000000 }));
       fetch('https://script.google.com/macros/s/AKfycbxrqS3wvINrJSoaMDGmntKWcU-zXpyMMMZLTNf7MzfH9U3FbaqS15_cilMD9_6Rr5I6ZQ/exec', {
-        method: 'POST', mode: 'no-cors', body: JSON.stringify({ name, mobile, exam: 'Website Registration' })
+        method: 'POST', mode: 'no-cors', body: JSON.stringify({ name, mobile, exam })
       });
       initApp(); hideOverlay();
       if (pendingAction && pendingAction.type === "demo") start100QuestionDemo();
