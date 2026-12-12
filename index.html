@@ -1030,20 +1030,30 @@
         currentExamKey = "aedo";
         let setNum = (selectedSubSection && selectedSubSection.match(/\d+/)) ? "set" + selectedSubSection.match(/\d+/)[0] : "set1";
         engineQuestions = (setQuestionBanks.aedo[setNum] && setQuestionBanks.aedo[setNum].length > 0) ? setQuestionBanks.aedo[setNum] : setQuestionBanks.aedo.set1;
-      } else if (activeCourseId === "class11_12") {
-        currentExamKey = "class11_12";
-        const sub = (selectedSubSection || "").toLowerCase();
-        if (sub.includes("history")) engineQuestions = topicQuestionBanks.arts_history;
-        else if (sub.includes("geography")) engineQuestions = topicQuestionBanks.arts_geography;
-        else if (sub.includes("political")) engineQuestions = topicQuestionBanks.arts_polity;
-        else if (sub.includes("economics")) engineQuestions = topicQuestionBanks.arts_economics;
-        else if (sub.includes("sociology")) engineQuestions = topicQuestionBanks.arts_sociology;
-        else if (sub.includes("psychology")) engineQuestions = topicQuestionBanks.arts_psychology;
-        else if (sub.includes("philosophy")) engineQuestions = topicQuestionBanks.arts_philosophy;
-        else if (sub.includes("home science")) engineQuestions = topicQuestionBanks.arts_homescience;
-        else if (sub.includes("hindi")) engineQuestions = topicQuestionBanks.arts_hindi;
-        else engineQuestions = topicQuestionBanks.arts_english;
-      } else {
+        } else if (activeCourseId === "class11_12") {
+    const sub = (selectedSubsection || "").toLowerCase();
+    let artKey = "english";
+    if (sub.includes("history")) artKey = "history";
+    else if (sub.includes("geography")) artKey = "geography";
+    else if (sub.includes("political")) artKey = "pol_science";
+    else if (sub.includes("economics")) artKey = "economics";
+    else if (sub.includes("sociology")) artKey = "sociology";
+    else if (sub.includes("psychology")) artKey = "psychology";
+    else if (sub.includes("philosophy")) artKey = "philosophy";
+    else if (sub.includes("home science")) artKey = "home_science";
+    else if (sub.includes("hindi")) artKey = "hindi";
+
+    currentExamKey = artKey;
+    const bank = setQuestionBanks[artKey] || {};
+    engineQuestions = [
+      ...(bank.set1 || []),
+      ...(bank.set2 || []),
+      ...(bank.set3 || []),
+      ...(bank.set4 || []),
+      ...(bank.set5 || [])
+    ];
+  } else {
+        
         currentExamKey = activeCourseId;
         const pool = (activeCourseId === "ugc" && selectedSubSection && selectedSubSection.includes("Paper 2")) ? topicQuestionBanks.ugc_p2 : (topicQuestionBanks[activeCourseId] || topicQuestionBanks.bihar);
         engineQuestions = pool;
