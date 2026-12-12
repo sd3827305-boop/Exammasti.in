@@ -514,7 +514,7 @@
           <button class="card-cta-btn">Start Quiz / View Notes</button>
         </div>
 
-        <div class="app-card" onclick="openCourseDashboard('class11_12')">
+        <div class="app-card" onclick="openCourseDashboard('arts')">
           <div class="card-top-row">
             <span class="cat-pill">🎒 Board Exam</span>
             <span class="badge-status badge-live">• Live</span>
@@ -859,7 +859,7 @@
       science: { title: "सामान्य विज्ञान (General Science)", price: "₹99 (50% OFF)", sections: ["भौतिकी (Physics)", "रसायन विज्ञान (Chemistry)", "जीव विज्ञान (Biology)"] },
       social: { title: "सामाजिक अध्ययन (Social Studies)", price: "₹99 (50% OFF)", sections: ["इतिहास (History)", "भूगोल (Geography)", "संविधान (Polity)", "अर्थशास्त्र (Economics)", "पर्यावरण अध्ययन (EVS)"] },
       aedo: { title: "BPSC AEDO Prelims", price: "₹199 (60% OFF)", sections: ["Set 1 (10 Qs)", "Set 2 (10 Qs)", "Set 3 (10 Qs)", "Set 4 (10 Qs)", "Set 5 (10 Qs)", "Set 6 (10 Qs)", "Set 7 (10 Qs)", "Set 8 (10 Qs)", "Set 9 (10 Qs)", "Set 10 (10 Qs)"] },
-      class11_12: {
+      arts: {
         title: "11th & 12th Arts (Bihar Board)",
         price: "₹49 (75% OFF)",
         sections: [
@@ -1030,7 +1030,7 @@
         currentExamKey = "aedo";
         let setNum = (selectedSubSection && selectedSubSection.match(/\d+/)) ? "set" + selectedSubSection.match(/\d+/)[0] : "set1";
         engineQuestions = (setQuestionBanks.aedo[setNum] && setQuestionBanks.aedo[setNum].length > 0) ? setQuestionBanks.aedo[setNum] : setQuestionBanks.aedo.set1;
-        } else if (activeCourseId === "class11_12") {
+        } else if (activeCourseId === "arts") {
     const sub = (selectedSubsection || "").toLowerCase();
     let artKey = "english";
     if (sub.includes("history")) artKey = "history";
