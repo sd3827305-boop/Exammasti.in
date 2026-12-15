@@ -222,7 +222,7 @@
       font-size: 0.95rem;
     }
 
-    /* Status Box */
+    /* Status & Quiz Box */
     #status-box {
       display: none;
       margin-bottom: 20px;
@@ -232,6 +232,70 @@
       border-radius: 12px;
       color: #1e3a8a;
       font-weight: 500;
+    }
+
+    #quiz-runner {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-q {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .quiz-opt-btn:hover {
+      background: #e0e7ff;
+      border-color: #93c5fd;
+    }
+
+    .quiz-opt-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+      font-weight: 700;
     }
 
     /* Footer */
@@ -370,6 +434,26 @@
 
     <div id="status-box"></div>
 
+    <!-- Interactive Quiz Runner -->
+    <section id="quiz-runner">
+      <div class="quiz-header">
+        <div>
+          <strong id="quiz-title">100-प्रश्न डेमो क्विज़</strong>
+          <span id="quiz-progress" style="margin-left: 10px; color: var(--muted); font-size: 0.9rem;"></span>
+        </div>
+        <div>
+          <strong>स्कोर: <span id="quiz-score">0</span></strong>
+          <button type="button" class="btn btn-mix" style="margin-left: 10px;" onclick="closeQuiz()">बंद करें</button>
+        </div>
+      </div>
+      <div class="quiz-q" id="quiz-question-text"></div>
+      <div class="quiz-options" id="quiz-options-box"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <span id="quiz-feedback" style="font-size: 0.9rem; font-weight: 600;"></span>
+        <button type="button" class="btn btn-quiz" id="next-q-btn" onclick="nextQuestion()">अगला प्रश्न</button>
+      </div>
+    </section>
+
     <!-- Courses Section -->
     <div class="grid">
       <!-- NCC Certificate Card -->
@@ -478,7 +562,29 @@
     const UPDATED_PDF_URL =
       "https://drive.google.com/file/d/1075cd6q7Zu6wYPOQlF4TOI6PqtBRbFM-/view?usp=drivesdk";
 
+    const FALLBACK_QUESTIONS = [
+      {
+        q: "NCC के 'एकता और अनुशासन' (Unity and Discipline) आदर्श वाक्य को कब अपनाया गया था?",
+        options: ["1947", "1957", "1965", "1971"],
+        answer: 1
+      },
+      {
+        q: "हड़प्पा सभ्यता का प्रमुख बंदरगाह स्थल (Port City) कौन-सा था?",
+        options: ["कालीबंगा", "लोथल", "धोलावीरा", "राखीगढ़ी"],
+        answer: 1
+      },
+      {
+        q: "भारत के संविधान में मौलिक अधिकार किस भाग में दिए गए हैं?",
+        options: ["भाग II", "भाग III", "भाग IV", "भाग V"],
+        answer: 1
+      }
+    ];
+
     let selectedAccessMode = "free";
+    let activeQuestions = [];
+    let currentQIndex = 0;
+    let quizScore = 0;
+    let answeredCurrent = false;
 
     function setAccessMode(mode) {
       selectedAccessMode = mode;
@@ -513,12 +619,100 @@
       document.getElementById(modalId).style.display = "none";
     }
 
-    function start100QuestionDemo() {
-      if (typeof window.questions !== "undefined" && Array.isArray(window.questions)) {
-        showStatus("100-प्रश्न डेमो क्विज़ शुरू हो गई है (कुल उपलब्ध प्रश्न: " + window.questions.length + ")।");
-      } else {
-        showStatus("100-प्रश्न डेमो क्विज़ सक्रिय है। अपने प्रश्न लोड करने के लिए questions.js फ़ाइल को उसी फ़ोल्डर में रखें।");
+    function normalizeQuestions(list, shuffle) {
+      const copy = list.slice(0, 100);
+      if (shuffle) {
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
       }
+      return copy;
+    }
+
+    function start100QuestionDemo(modeType) {
+      const sourceList =
+        typeof window.questions !== "undefined" &&
+        Array.isArray(window.questions) &&
+        window.questions.length > 0
+          ? window.questions
+          : FALLBACK_QUESTIONS;
+
+      activeQuestions = normalizeQuestions(sourceList, modeType === "mix");
+      currentQIndex = 0;
+      quizScore = 0;
+      document.getElementById("quiz-score").textContent = quizScore;
+      document.getElementById("quiz-title").textContent =
+        modeType === "mix" ? "मिक्स प्रैक्टिस क्विज़" : "100-प्रश्न डेमो क्विज़";
+      document.getElementById("quiz-runner").style.display = "block";
+      renderQuestion();
+      showStatus(
+        (modeType === "mix" ? "मिक्स प्रैक्टिस क्विज़" : "100-प्रश्न डेमो क्विज़") +
+          " शुरू हो गई है (कुल प्रश्न: " +
+          activeQuestions.length +
+          ")।"
+      );
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const item = activeQuestions[currentQIndex];
+      document.getElementById("quiz-progress").textContent =
+        "प्रश्न " + (currentQIndex + 1) + " / " + activeQuestions.length;
+      document.getElementById("quiz-question-text").textContent = item.q;
+      document.getElementById("quiz-feedback").textContent = "";
+
+      const optionsBox = document.getElementById("quiz-options-box");
+      optionsBox.innerHTML = "";
+
+      item.options.forEach(function (opt, idx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt-btn";
+        btn.textContent = opt;
+        btn.onclick = function () {
+          selectOption(idx, btn);
+        };
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function selectOption(chosenIdx, btnEl) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const item = activeQuestions[currentQIndex];
+      const allBtns = document.querySelectorAll(".quiz-opt-btn");
+
+      if (chosenIdx === item.answer) {
+        btnEl.classList.add("correct");
+        quizScore += 1;
+        document.getElementById("quiz-score").textContent = quizScore;
+        document.getElementById("quiz-feedback").textContent = "सही उत्तर!";
+      } else {
+        btnEl.classList.add("wrong");
+        if (allBtns[item.answer]) {
+          allBtns[item.answer].classList.add("correct");
+        }
+        document.getElementById("quiz-feedback").textContent =
+          "गलत उत्तर — सही विकल्प हरे रंग में दिखाया गया है।";
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQIndex + 1 < activeQuestions.length) {
+        currentQIndex += 1;
+        renderQuestion();
+      } else {
+        document.getElementById("quiz-feedback").textContent =
+          "क्विज़ समाप्त! आपका कुल स्कोर: " +
+          quizScore +
+          " / " +
+          activeQuestions.length;
+      }
+    }
+
+    function closeQuiz() {
+      document.getElementById("quiz-runner").style.display = "none";
     }
 
     function executeCourseAction(optType) {
@@ -532,7 +726,7 @@
         return;
       }
       if (optType === "quiz" || optType === "mix") {
-        start100QuestionDemo();
+        start100QuestionDemo(optType);
         return;
       }
       alert("यह PDF/Notes सेक्शन Paid Course में उपलब्ध है।");
