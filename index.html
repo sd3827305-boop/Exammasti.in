@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exammasti.in — NCC Drill One-Liner & Exam Prep</title>
+  <title>Exammasti.in — Online Exam Prep, Notes & Quizzes</title>
   <style>
     :root {
-      --bg: #f6f8fb;
+      --bg: #f8fafc;
       --card: #ffffff;
-      --primary: #1a4b8c;
-      --primary-dark: #103261;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
       --accent: #0f766e;
-      --text: #1e293b;
-      --muted: #64748b;
+      --gold: #d97706;
+      --text: #0f172a;
+      --muted: #475569;
       --border: #e2e8f0;
     }
 
@@ -27,59 +28,75 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 20px;
+      padding-bottom: 90px;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 1020px;
       margin: 0 auto;
+      padding: 18px;
     }
 
+    /* Header */
     header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: linear-gradient(135deg, #1e3a8a, #0f172a);
       color: #fff;
-      padding: 24px;
-      border-radius: 14px;
+      padding: 26px 22px;
+      border-radius: 16px;
       margin-bottom: 20px;
-      box-shadow: 0 8px 24px rgba(16, 50, 97, 0.14);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
     }
 
     header h1 {
-      font-size: 1.6rem;
+      font-size: 1.75rem;
+      letter-spacing: 0.3px;
       margin-bottom: 6px;
     }
 
     header p {
-      color: #dbeafe;
-      font-size: 0.95rem;
+      color: #cbd5e1;
+      font-size: 0.96rem;
     }
 
-    .mode-bar {
+    .shayari-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 4px solid #f59e0b;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: #fef3c7;
+    }
+
+    /* Mode & Pass Bar */
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-      background: var(--card);
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 14px;
+      margin-bottom: 20px;
     }
 
-    .mode-buttons {
+    .mode-group {
       display: flex;
+      align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .mode-btn {
       padding: 8px 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: #f8fafc;
+      background: #f1f5f9;
       color: var(--text);
-      cursor: pointer;
       font-weight: 600;
+      cursor: pointer;
       font-size: 0.9rem;
     }
 
@@ -89,45 +106,98 @@
       border-color: var(--primary);
     }
 
+    .pass-banner {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 1px solid #f59e0b;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pass-banner h3 {
+      color: #92400e;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .pass-banner p {
+      color: #78350f;
+      font-size: 0.92rem;
+    }
+
+    /* Course Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
-      margin-bottom: 18px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+      width: fit-content;
     }
 
     .card h2 {
-      font-size: 1.2rem;
-      color: var(--primary-dark);
+      font-size: 1.15rem;
       margin-bottom: 8px;
+      color: var(--primary-hover);
     }
 
-    .card p.desc {
+    .card p {
       color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 16px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .price-tag {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1rem;
+      margin-bottom: 14px;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .btn {
-      padding: 10px 16px;
-      border-radius: 9px;
+      padding: 9px 14px;
+      border-radius: 8px;
       border: none;
-      cursor: pointer;
       font-weight: 600;
-      font-size: 0.92rem;
-      transition: transform 0.08s ease, opacity 0.15s ease;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
     }
 
-    .btn:active {
-      transform: scale(0.98);
+    .btn:hover {
+      opacity: 0.92;
     }
 
     .btn-pdf {
@@ -145,97 +215,320 @@
       color: #fff;
     }
 
+    .btn-pass {
+      background: #b45309;
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+    }
+
+    /* Status Box */
     #status-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #f1f5f9;
-      font-size: 0.9rem;
-      color: var(--text);
       display: none;
+      margin-bottom: 20px;
+      padding: 14px 16px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      color: #1e3a8a;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px 10px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer button {
+      background: none;
+      border: none;
+      color: var(--primary);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #fff;
+      max-width: 460px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 {
+      margin-bottom: 10px;
+      color: var(--primary-hover);
+    }
+
+    .modal-box p,
+    .modal-box li {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .modal-box ul {
+      padding-left: 18px;
+      margin-bottom: 14px;
+    }
+
+    .modal-wa-btn {
+      display: block;
+      text-align: center;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .modal-close {
+      margin-top: 8px;
+      width: 100%;
+      padding: 10px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #16a34a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+      z-index: 900;
+    }
+
+    .whatsapp-float:hover {
+      background: #15803d;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Exammasti.in — अध्ययन पोर्टल</h1>
-      <p>NCC ड्रिल वन-लाइनर नोट्स, प्रैक्टिस क्विज़ और चैप्टर-वाइज़ स्टडी मटीरियल</p>
+      <h1>Exammasti.in</h1>
+      <p>प्रतियोगी परीक्षाओं, NCC सर्टिफिकेट और 11th–12th Arts की सटीक तैयारी का मंच</p>
+      <div class="shayari-banner">
+        "मेहनत इतनी खामोशी से करो कि सफलता शोर मचा दे — हर कदम लक्ष्य की ओर!"
+      </div>
     </header>
 
-    <div class="mode-bar">
-      <span><strong>एक्सेस मोड:</strong> <span id="current-mode-label">Free / Demo</span></span>
-      <div class="mode-buttons">
-        <button type="button" class="mode-btn active" id="btn-mode-free" onclick="setAccessMode('free')">Free / Demo</button>
-        <button type="button" class="mode-btn" id="btn-mode-paid" onclick="setAccessMode('paid')">Paid Course</button>
+    <!-- Access Mode Bar -->
+    <div class="top-bar">
+      <div>
+        <strong>वर्तमान मोड:</strong> <span id="mode-text">Free / Demo</span>
+      </div>
+      <div class="mode-group">
+        <button type="button" class="mode-btn active" id="btn-free" onclick="setAccessMode('free')">Free / Demo</button>
+        <button type="button" class="mode-btn" id="btn-paid" onclick="setAccessMode('paid')">Paid Course (₹49)</button>
       </div>
     </div>
 
-    <section class="card">
-      <h2>NCC ड्रिल (Drill) — महत्वपूर्ण वन-लाइनर (One-Liner)</h2>
-      <p class="desc">
-        परीक्षा की तेज़ तैयारी के लिए NCC ड्रिल के मुख्य वन-लाइनर प्रश्न-उत्तर PDF खोलें या डेमो क्विज़ शुरू करें।
-      </p>
+    <!-- ₹199 All-Access Pass -->
+    <div class="pass-banner">
+      <div>
+        <h3>ऑल-एक्सेस पास (All-Access Pass) — मात्र ₹199</h3>
+        <p>सभी विषयों के PDF नोट्स, वन-लाइनर और 100-प्रश्न प्रैक्टिस सेट एक ही पास में अनलॉक करें।</p>
+      </div>
+      <button type="button" class="btn btn-pass" onclick="openPaymentModal('All-Access Pass (₹199)')">
+        ₹199 पास लें
+      </button>
+    </div>
 
-      <div class="actions">
-        <button type="button" class="btn btn-pdf" onclick="executeCourseAction('pdf')">
-          PDF नोट्स खोलें
-        </button>
-        <button type="button" class="btn btn-quiz" onclick="executeCourseAction('quiz')">
-          100-प्रश्न डेमो क्विज़
-        </button>
-        <button type="button" class="btn btn-mix" onclick="executeCourseAction('mix')">
-          मिक्स प्रैक्टिस सेट
-        </button>
+    <div id="status-box"></div>
+
+    <!-- Courses Section -->
+    <div class="grid">
+      <!-- NCC Certificate Card -->
+      <div class="card">
+        <div>
+          <span class="badge">NCC A / B / C Certificate</span>
+          <h2>NCC स्पेशल नोट्स (ABC One-Liner PDF)</h2>
+          <p>NCC ड्रिल, वेपन ट्रेनिंग और महत्वपूर्ण वन-लाइनर प्रश्नों का पूरा संकलन।</p>
+          <div class="price-tag">फ्लैट फ़ीस: ₹49 (PDF नोट्स अभी नि:शुल्क उपलब्ध)</div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-pdf" onclick="executeCourseAction('pdf')">PDF खोलें</button>
+          <button type="button" class="btn btn-quiz" onclick="executeCourseAction('quiz')">100-प्रश्न डेमो</button>
+          <button type="button" class="btn btn-mix" onclick="executeCourseAction('mix')">मिक्स क्विज़</button>
+        </div>
       </div>
 
-      <div id="status-box"></div>
-    </section>
+      <!-- 11th-12th Arts Card -->
+      <div class="card">
+        <div>
+          <span class="badge">बोर्ड परीक्षा विशेष</span>
+          <h2>11th – 12th Arts (इतिहास, भूगोल, राजनीति विज्ञान, समाजशास्त्र)</h2>
+          <p>NCERT आधारित अध्यायवार वन-लाइनर नोट्स और वस्तुनिष्ठ प्रश्न अभ्यास।</p>
+          <div class="price-tag">फ्लैट फ़ीस: ₹49 प्रति विषय</div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-quiz" onclick="executeCourseAction('quiz')">100-प्रश्न डेमो</button>
+          <button type="button" class="btn btn-mix" onclick="executeCourseAction('mix')">मिक्स प्रैक्टिस</button>
+          <button type="button" class="btn btn-pdf" onclick="openPaymentModal('11th-12th Arts Course (₹49)')">₹49 में अनलॉक करें</button>
+        </div>
+      </div>
+
+      <!-- Competitive Exams Card -->
+      <div class="card">
+        <div>
+          <span class="badge">शिक्षक एवं प्रतियोगी परीक्षा</span>
+          <h2>BPSC TRE / Bihar STET / UGC-NET (History & Physical Ed.)</h2>
+          <p>विगत वर्षों के प्रश्न पत्र, यूनिट-वाइज़ थ्योरी और 100-प्रश्न मॉक टेस्ट।</p>
+          <div class="price-tag">फ्लैट फ़ीस: ₹49 प्रति कोर्स</div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-quiz" onclick="executeCourseAction('quiz')">100-प्रश्न डेमो</button>
+          <button type="button" class="btn btn-mix" onclick="executeCourseAction('mix')">मिक्स प्रैक्टिस</button>
+          <button type="button" class="btn btn-pdf" onclick="openPaymentModal('Competitive Exam Pack (₹49)')">₹49 में अनलॉक करें</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2026 Exammasti.in — सर्वाधिकार सुरक्षित | WhatsApp Support: +91 92340 04561 |
+        <button type="button" onclick="openTermsModal()">Terms & Refund Policy</button>
+      </p>
+    </footer>
   </div>
 
-  <!-- यदि आप questions.js का उपयोग करते हैं, तो नीचे की लाइन अनकमेंट (// हटाकर) कर दें -->
-  <!-- <script src="questions.js"></script> -->
+  <!-- Payment Modal -->
+  <div class="modal-backdrop" id="payment-modal">
+    <div class="modal-box">
+      <h3 id="payment-title">कोर्स एक्सेस अनलॉक करें</h3>
+      <p>चुना गया प्लान: <strong id="selected-plan-name">₹49 फ्लैट प्लान</strong></p>
+      <ul>
+        <li>सिंगल कोर्स / नोट्स पैक: <strong>₹49</strong></li>
+        <li>ऑल-एक्सेस पास (सभी कोर्स + PDF): <strong>₹199</strong></li>
+      </ul>
+      <p>पेमेंट या तुरंत एक्सेस के लिए नीचे दिए गए बटन से सीधे Exammasti WhatsApp (+91 9234004561) पर मैसेज भेजें:</p>
+      <a
+        id="modal-wa-link"
+        class="modal-wa-btn"
+        href="https://wa.me/919234004561?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Exammasti.in%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%95%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%B8%2FPDF%20%E0%A4%85%E0%A4%A8%E0%A4%B2%E0%A5%89%E0%A4%95%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp पर मैसेज भेजें (9234004561)
+      </a>
+      <button type="button" class="modal-close" onclick="closeModal('payment-modal')">बंद करें</button>
+    </div>
+  </div>
+
+  <!-- Terms & Refund Modal -->
+  <div class="modal-backdrop" id="terms-modal">
+    <div class="modal-box">
+      <h3>Terms & Refund Policy — Exammasti.in</h3>
+      <ul>
+        <li>सभी डिजिटल PDF नोट्स और ऑनलाइन क्विज़ व्यक्तिगत अध्ययन के लिए हैं।</li>
+        <li>डिजिटल सामग्री एक बार अनलॉक या डिलीवर हो जाने के बाद रिफंड लागू नहीं होगा।</li>
+        <li>किसी भी तकनीकी समस्या या लिंक न खुलने की स्थिति में WhatsApp (+91 9234004561) पर संपर्क करें।</li>
+      </ul>
+      <button type="button" class="modal-close" onclick="closeModal('terms-modal')">ठीक है</button>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/919234004561?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Exammasti.in%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%95%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%B8%2FPDF%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    WhatsApp सहायता
+  </a>
+
+  <script src="questions.js"></script>
 
   <script>
-    const NCC_DRILL_PDF_URL =
-      "https://drive.google.com/file/d/1qXXfRf8s4rzKVUPAw6Y_l_nGSpGjfIAK/view?usp=drivesdk";
+    const WHATSAPP_NUMBER = "919234004561";
+    const UPDATED_PDF_URL =
+      "https://drive.google.com/file/d/1075cd6q7Zu6wYPOQlF4TOI6PqtBRbFM-/view?usp=drivesdk";
 
     let selectedAccessMode = "free";
 
     function setAccessMode(mode) {
       selectedAccessMode = mode;
-      document.getElementById("current-mode-label").textContent =
-        mode === "paid" ? "Paid Course" : "Free / Demo";
-      document.getElementById("btn-mode-free").classList.toggle("active", mode === "free");
-      document.getElementById("btn-mode-paid").classList.toggle("active", mode === "paid");
+      document.getElementById("mode-text").textContent =
+        mode === "paid" ? "Paid Course (₹49)" : "Free / Demo";
+      document.getElementById("btn-free").classList.toggle("active", mode === "free");
+      document.getElementById("btn-paid").classList.toggle("active", mode === "paid");
     }
 
-    function showStatus(message) {
+    function showStatus(msg) {
       const box = document.getElementById("status-box");
       box.style.display = "block";
-      box.textContent = message;
+      box.textContent = msg;
     }
 
-    function openPaymentModal() {
-      showStatus("यह सुविधा Paid Course के लिए है। कृपया पेमेंट/कोर्स एक्सेस विकल्प चुनें।");
+    function openPaymentModal(planName) {
+      const plan = planName || "₹49 फ्लैट प्लान";
+      document.getElementById("selected-plan-name").textContent = plan;
+      const waText = encodeURIComponent(
+        "नमस्ते Exammasti.in, मुझे " + plan + " अनलॉक करना है।"
+      );
+      document.getElementById("modal-wa-link").href =
+        "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + waText;
+      document.getElementById("payment-modal").style.display = "flex";
+    }
+
+    function openTermsModal() {
+      document.getElementById("terms-modal").style.display = "flex";
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = "none";
     }
 
     function start100QuestionDemo() {
       if (typeof window.questions !== "undefined" && Array.isArray(window.questions)) {
-        showStatus("100-प्रश्न डेमो लोड हो रहा है (कुल प्रश्न: " + window.questions.length + ")।");
+        showStatus("100-प्रश्न डेमो क्विज़ शुरू हो गई है (कुल उपलब्ध प्रश्न: " + window.questions.length + ")।");
       } else {
-        showStatus("100-प्रश्न डेमो मोड सक्रिय है। प्रश्न बैंक जोड़ने के लिए questions.js लिंक करें।");
+        showStatus("100-प्रश्न डेमो क्विज़ सक्रिय है। अपने प्रश्न लोड करने के लिए questions.js फ़ाइल को उसी फ़ोल्डर में रखें।");
       }
     }
 
     function executeCourseAction(optType) {
       if (optType === "pdf") {
-        window.open(NCC_DRILL_PDF_URL, "_blank", "noopener,noreferrer");
-        showStatus("NCC Drill One-Liner PDF नए टैब में खोली जा रही है।");
+        window.open(UPDATED_PDF_URL, "_blank", "noopener,noreferrer");
+        showStatus("आपकी नई PDF फ़ाइल नए टैब में खोली जा रही है।");
         return;
       }
       if (selectedAccessMode === "paid") {
-        openPaymentModal();
+        openPaymentModal("Paid Course Access (₹49)");
         return;
       }
       if (optType === "quiz" || optType === "mix") {
