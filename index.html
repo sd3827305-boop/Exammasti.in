@@ -80,7 +80,7 @@
     .banner {
       background: linear-gradient(135deg, #115e59 0%, #0f766e 60%, #0d9488 100%);
       color: #ffffff; padding: 26px 18px; border-radius: 22px; text-align: center;
-      margin-bottom: 24px; box-shadow: 0 12px 24px -6px rgba(15, 118, 110, 0.35);
+      margin-bottom: 16px; box-shadow: 0 12px 24px -6px rgba(15, 118, 110, 0.35);
       position: relative; overflow: hidden;
     }
     .banner-pill {
@@ -96,11 +96,47 @@
     .banner-tag {
       font-size: 0.85rem; color: #ccfbf1; margin-bottom: 16px; font-weight: 500;
     }
+    .hero-actions-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    }
     .hero-btn {
       display: inline-block; background: #ea580c; color: #ffffff;
-      border: none; padding: 11px 22px; border-radius: 999px;
-      font-weight: 800; font-size: 0.95rem; cursor: pointer;
+      border: none; padding: 11px 20px; border-radius: 999px;
+      font-weight: 800; font-size: 0.92rem; cursor: pointer;
       text-decoration: none; box-shadow: 0 6px 14px rgba(234, 88, 12, 0.35);
+    }
+    .hero-pass-btn {
+      display: inline-block; background: #fbbf24; color: #78350f;
+      border: 2px solid #ffffff; padding: 9px 18px; border-radius: 999px;
+      font-weight: 900; font-size: 0.9rem; cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Front Compact Side-by-Side All-Access Strip */
+    .front-pass-strip {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b; border-radius: 18px; padding: 12px 14px;
+      margin-bottom: 20px; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.16);
+    }
+    .front-pass-info { flex: 1; min-width: 195px; }
+    .front-pass-title {
+      font-size: 0.95rem; font-weight: 900; color: #92400e;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .front-off-pill {
+      background: #dc2626; color: #ffffff; font-size: 0.68rem;
+      font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    }
+    .front-pass-sub {
+      font-size: 0.78rem; color: #78350f; font-weight: 700; margin-top: 2px;
+    }
+    .front-pass-cta {
+      background: linear-gradient(90deg, #d97706, #b45309);
+      color: #ffffff; border: none; padding: 10px 15px; border-radius: 12px;
+      font-weight: 800; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(180, 83, 9, 0.28);
     }
 
     /* Section Headers */
@@ -229,7 +265,14 @@
     .cat-card:hover, .cat-card.active {
       background: #f0fdfa; border-color: #0f766e; transform: translateY(-2px);
     }
+    .cat-card.combo-card {
+      background: #eff6ff; border: 2px solid #2563eb;
+    }
+    .cat-card.combo-card:hover, .cat-card.combo-card.active {
+      background: #dbeafe; border-color: #1d4ed8;
+    }
     .cat-card h4 { color: #0f766e; font-size: 0.94rem; font-weight: 800; margin-bottom: 3px; }
+    .cat-card.combo-card h4 { color: #1e3a8a; }
     .cat-card p { font-size: 0.74rem; color: #64748b; }
 
     .sub-options {
@@ -417,6 +460,7 @@
   <div id="mobileMenu" class="mobile-menu">
     <a href="#" onclick="document.getElementById('mobileMenu').classList.remove('show')">🏠 Home</a>
     <a href="#coursesWrapper" onclick="document.getElementById('mobileMenu').classList.remove('show')">📚 Live Courses</a>
+    <button onclick="document.getElementById('mobileMenu').classList.remove('show'); triggerDirectAllAccess();">👑 All-Access Pass (₹149 • 81% OFF)</button>
     <a href="https://whatsapp.com/channel/0029VbEfcF4It5rqiMbiV93E" target="_blank">📢 WhatsApp Channel</a>
     <button onclick="shareWebsite()">🔗 Share Website</button>
     <button id="menuLoginBtn" onclick="document.getElementById('mobileMenu').classList.remove('show'); openLoginModal();">👤 Login / Register</button>
@@ -429,7 +473,24 @@
       <div class="banner-pill">🎯 TARGET YOUR EXAM WITH CONFIDENCE</div>
       <div class="quote">"कोशिश तो सबकी जारी है, पर अब तेरी बारी है!"</div>
       <div class="banner-tag">Smart Exam Preparation • Notes • PDFs • Study Material</div>
-      <a href="#coursesWrapper" class="hero-btn">Live Courses देखें ↓</a>
+      <div class="hero-actions-row">
+        <a href="#coursesWrapper" class="hero-btn">Live Courses देखें ↓</a>
+        <button type="button" class="hero-pass-btn" onclick="triggerDirectAllAccess()">👑 All-Access ₹149 (81% OFF)</button>
+      </div>
+    </div>
+
+    <!-- Front Dedicated Side Button Strip for All-Access Pass -->
+    <div class="front-pass-strip">
+      <div class="front-pass-info">
+        <div class="front-pass-title">
+          <span>👑 All-Access Pass</span>
+          <span class="front-off-pill">81% MEGA DISCOUNT</span>
+        </div>
+        <div class="front-pass-sub">
+          <span style="text-decoration:line-through; color:#94a3b8;">₹784</span> मात्र <strong>₹149</strong> में सभी 16 कोर्सेज (1 साल वैलिडिटी)
+        </div>
+      </div>
+      <button type="button" class="front-pass-cta" onclick="triggerDirectAllAccess()">अभी लें ₹149 →</button>
     </div>
 
     <!-- Big & Attractive App Install Banner -->
@@ -462,7 +523,7 @@
             <span class="badge-status badge-live">• Live</span>
           </div>
           <h3>NCC (A, B & C Certificate)</h3>
-          <p class="course-syllabus">A, B, C अलग कोर्स व ₹99 Combo • +2 अंक / -0.50 माइनस मार्किंग • 175 प्रश्न (A/B: 3 घंटे, C: 2 घंटे)।</p>
+          <p class="course-syllabus">A, B, C अलग कोर्स (₹49) व All Combo (₹99) • +2 अंक प्रति प्रश्न • NCC 'A' बिना माइनस मार्किंग (3 घंटे), NCC 'B' (3 घंटे) व 'C' (2 घंटे) में -0.50 माइनस मार्किंग।</p>
           <button class="card-cta-btn">Open Course</button>
         </div>
 
@@ -667,7 +728,7 @@
           </span>
         </div>
         <div style="font-size:0.8rem; color:#7c2d12; font-weight:700;">
-          सभी 16 कोर्सेज का संपूर्ण एक्सेस केवल ₹149 में • NCC A/B/C तीनों का कॉम्बो केवल ₹99 में!
+          सभी 16 कोर्सेज का संपूर्ण एक्सेस केवल ₹149 में • NCC All Combo (A, B & C) केवल ₹99 में!
         </div>
       </div>
 
@@ -694,7 +755,7 @@
           <span>⚡ All Mix Quiz</span> <span>→</span>
         </button>
         <button id="nccComboBtn" class="option-pill combo-pill" style="display:none;" onclick="triggerOptionAction('ncc_combo')">
-          <span>🎖️ NCC A + B + C Complete Combo (₹99 — ₹48 की बचत)</span> <span>→</span>
+          <span>🎖️ NCC All Combo Course (A, B & C Certificate — ₹99 • ₹48 की बचत)</span> <span>→</span>
         </button>
         <button id="allAccessBtn" class="option-pill pass-pill" style="display:none;" onclick="triggerOptionAction('all_access')">
           <span>👑 All-Access Pass (सभी 16 कोर्सेज — ₹149 • 81% OFF)</span> <span>→</span>
@@ -703,7 +764,7 @@
     </div>
   </div>
 
-  <!-- Interactive Quiz Modal (No Close button; Previous/Next + Bookmark + NCC 2 Marks & -0.50 Negative + Wrong-Answer Result Review) -->
+  <!-- Interactive Quiz Modal -->
   <div id="quizModalOverlay" class="quiz-modal-overlay">
     <div class="quiz-modal-box">
       <div class="quiz-top-bar">
@@ -828,10 +889,11 @@
         <label for="pExam">परीक्षा चुनें (Select Exam) *</label>
         <select id="pExam" required>
           <option value="">-- अपनी परीक्षा चुनें --</option>
-          <option value="NCC A Certificate">NCC 'A' Certificate</option>
-          <option value="NCC B Certificate">NCC 'B' Certificate</option>
-          <option value="NCC C Certificate">NCC 'C' Certificate</option>
-          <option value="NCC A+B+C Combo">NCC A + B + C Combo (₹99)</option>
+          <option value="NCC A Certificate">NCC 'A' Certificate (₹49)</option>
+          <option value="NCC B Certificate">NCC 'B' Certificate (₹49)</option>
+          <option value="NCC C Certificate">NCC 'C' Certificate (₹49)</option>
+          <option value="NCC All Combo A+B+C">NCC All Combo — A, B & C Certificate (₹99)</option>
+          <option value="All-Access Pass (16 Courses)">All-Access Pass — सभी 16 कोर्सेज (₹149)</option>
           <option value="Bihar Special">Bihar Special</option>
           <option value="UGC NET JRF">UGC NET JRF</option>
           <option value="General Science">सामान्य विज्ञान (General Science)</option>
@@ -879,7 +941,7 @@
     // Quiz State
     let quizQueue = [];
     let quizIdx = 0;
-    let userAnswers = []; // stores chosen option index or null
+    let userAnswers = [];
     let bookmarks = loadBookmarks();
     let isResultShown = false;
     let activeScoring = { pos: 1, neg: 0, patternText: "" };
@@ -898,14 +960,32 @@
       if (el) el.innerHTML = `<span style="color:#fff;font-weight:800;font-size:14px;">EM</span>`;
     }
 
-    // ONLY NCC has 2 marks per question, -0.50 negative marking, and 175-Q / 3h (A,B) or 175-Q / 2h (C) exam spec.
+    // ONLY NCC has 2 marks per question:
+    // - NCC 'A': +2 marks, NO negative marking (0), 175 questions, 3 hours
+    // - NCC 'B': +2 marks, -0.50 negative marking, 175 questions, 3 hours
+    // - NCC 'C': +2 marks, -0.50 negative marking, 175 questions, 2 hours
     // All other courses remain at +1 mark per question and 0 negative marking.
     function getScoringSpec(courseId, subSec) {
       if (courseId === "ncc") {
-        const patternText = (subSec === "NCC 'C'")
-          ? "NCC 'C': +2 अंक, -0.50 माइनस मार्किंग (परीक्षा पैटर्न: 175 प्रश्न, 2 घंटे)"
-          : "NCC: +2 अंक, -0.50 माइनस मार्किंग (परीक्षा पैटर्न: 175 प्रश्न, 3 घंटे)";
-        return { pos: 2, neg: 0.50, patternText };
+        if (subSec === "NCC 'A'") {
+          return {
+            pos: 2,
+            neg: 0,
+            patternText: "NCC 'A': +2 अंक, कोई माइनस मार्किंग नहीं (परीक्षा पैटर्न: 175 प्रश्न, 3 घंटे)"
+          };
+        }
+        if (subSec === "NCC 'C'") {
+          return {
+            pos: 2,
+            neg: 0.50,
+            patternText: "NCC 'C': +2 अंक, -0.50 माइनस मार्किंग (परीक्षा पैटर्न: 175 प्रश्न, 2 घंटे)"
+          };
+        }
+        return {
+          pos: 2,
+          neg: 0.50,
+          patternText: "NCC 'B': +2 अंक, -0.50 माइनस मार्किंग (परीक्षा पैटर्न: 175 प्रश्न, 3 घंटे)"
+        };
       }
       return { pos: 1, neg: 0, patternText: "प्रति प्रश्न +1 अंक" };
     }
@@ -917,7 +997,7 @@
     const courseConfig = {
       ncc: {
         title: "NCC A, B, C Certificate",
-        price: "₹49 (प्रत्येक सर्टिफिकेट) • ₹99 Combo",
+        price: "₹49 (अलग-अलग) • ₹99 All Combo",
         pdfLabel: "📄 Chapter-Wise One-Liner PDF (NCC A, B & C)",
         pdfUrl: NCC_ONLY_PDF_URL,
         sections: ["NCC 'A'", "NCC 'B'", "NCC 'C'"]
@@ -1086,6 +1166,19 @@
       }
     }
 
+    // Direct Front Button handler for All-Access Pass (₹149 — 81% OFF)
+    function triggerDirectAllAccess() {
+      const u = readUser();
+      if (!u || !u.name) {
+        pendingAction = { type: "direct_all_access" };
+        document.getElementById("popupSubtitle").textContent = "All-Access Pass (सभी 16 कोर्सेज — ₹149 • 81% OFF) लेने के लिए रजिस्टर करें।";
+        document.getElementById("regOverlay").style.display = "flex";
+      } else {
+        const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे 81% डिस्काउंट वाला ₹149 All-Access Pass (सभी 16 कोर्सेज) लेना है।");
+        window.open("https://wa.me/" + EXAMMASTI_WHATSAPP + "?text=" + msg, "_blank", "noopener,noreferrer");
+      }
+    }
+
     function openCourseDashboard(cId) {
       activeCourseId = cId;
       selectedSubSection = null;
@@ -1099,7 +1192,7 @@
       document.getElementById("coursePdfLabel").textContent = cfg.pdfLabel || "📄 Chapter-Wise PDF";
 
       document.getElementById("paidCardSubtext").textContent = (cId === "ncc")
-        ? "₹49 अलग / ₹99 Combo / ₹149 All-Access"
+        ? "₹49 अलग / ₹99 All Combo / ₹149 All-Access"
         : "₹49 कोर्स / ₹149 All-Access (81% OFF)";
 
       document.getElementById("modeCardFree").classList.remove("active");
@@ -1149,17 +1242,20 @@
       const subCont = document.getElementById("subSectionsContainer");
       let headingText = isPaid ? "Paid बैच / विषय चुनें (₹49):" : "Free बैच / विषय चुनें:";
       if (activeCourseId === "ncc" && isPaid) {
-        headingText = "NCC अलग-अलग सर्टिफिकेट चुनें (प्रत्येक ₹49) या नीचे ₹99 Combo लें:";
+        headingText = "NCC अलग-अलग सर्टिफिकेट (₹49) या NCC All Combo (₹99) चुनें:";
       }
       subCont.innerHTML = `<h4 style="color: #0f766e; font-size: 0.95rem;">${headingText}</h4>`;
       const grid = document.createElement("div");
       grid.className = "category-grid";
+
       sectionList.forEach(secName => {
         const card = document.createElement("div");
         card.className = "cat-card";
         let subDesc = isPaid ? "Paid (₹49)" : "Free";
         if (activeCourseId === "ncc") {
-          const examSpec = (secName === "NCC 'C'") ? "175 Q • 2h • -0.50" : "175 Q • 3h • -0.50";
+          let examSpec = "175 Q • 3h • -0.50";
+          if (secName === "NCC 'A'") examSpec = "175 Q • 3h • No Negative";
+          else if (secName === "NCC 'C'") examSpec = "175 Q • 2h • -0.50";
           subDesc = isPaid ? `अलग कोर्स: ₹49 (${examSpec})` : `Free (${examSpec})`;
         }
         card.innerHTML = `<h4>${secName}</h4><p>${subDesc}</p>`;
@@ -1172,6 +1268,20 @@
         };
         grid.appendChild(card);
       });
+
+      // Add dedicated 4th card in NCC Paid mode: "NCC All Combo Course (A, B & C) — ₹99"
+      if (activeCourseId === "ncc" && isPaid) {
+        const comboCard = document.createElement("div");
+        comboCard.className = "cat-card combo-card";
+        comboCard.innerHTML = `<h4>🎖️ NCC All Combo (A, B & C)</h4><p>तीनों सर्टिफिकेट एक साथ • ₹99 (₹48 बचत)</p>`;
+        comboCard.onclick = () => {
+          grid.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
+          comboCard.classList.add("active");
+          triggerOptionAction("ncc_combo");
+        };
+        grid.appendChild(comboCard);
+      }
+
       subCont.appendChild(grid);
     }
 
@@ -1209,8 +1319,9 @@
       });
       initApp();
       hideOverlay();
-      if (pendingAction && pendingAction.type === "option") {
-        executeCourseAction(pendingAction.optType);
+      if (pendingAction) {
+        if (pendingAction.type === "option") executeCourseAction(pendingAction.optType);
+        else if (pendingAction.type === "direct_all_access") triggerDirectAllAccess();
       }
       pendingAction = null;
     });
@@ -1491,12 +1602,12 @@
         return;
       }
       if (optType === "ncc_combo") {
-        const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे NCC A + B + C तीनों का Combo कोर्स (₹99) लेना है।");
+        const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे NCC All Combo Course (A, B & C Certificate) ₹99 में लेना है।");
         window.open("https://wa.me/" + EXAMMASTI_WHATSAPP + "?text=" + msg, "_blank", "noopener,noreferrer");
         return;
       }
       if (optType === "all_access") {
-        const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे 81% डिस्काउंट वाला ₹149 All-Access Pass लेना है।");
+        const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे 81% डिस्काउंट वाला ₹149 All-Access Pass (सभी 16 कोर्सेज) लेना है।");
         window.open("https://wa.me/" + EXAMMASTI_WHATSAPP + "?text=" + msg, "_blank", "noopener,noreferrer");
         return;
       }
