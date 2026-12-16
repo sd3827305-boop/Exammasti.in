@@ -1,3 +1,6 @@
+// Exammasti.in — Quiz Question Bank (questions.js)
+// Compatible with examConfig / setQuestionBanks / topicQuestionBanks & index.html Quiz Engine
+
 // 1. Exam Rules (2026 Pattern)
 const examConfig = {
   ncc_A: { label: "NCC 'A' Certificate", pos: 2, neg: 0, minsPerSet: 10 },
@@ -209,9 +212,10 @@ const setQuestionBanks = {
       { q: "‘भारत का मैनचेस्टर’ किस शहर को कहा जाता है?", ops: ["मुंबई", "अहमदाबाद", "कानपुर", "कोयंबटूर"], ans: 1, exp: "सूती वस्त्र उद्योग के कारण अहमदाबाद को भारत का मैनचेस्टर कहा जाता है।" },
       { q: "भारत का सबसे बड़ा लौह-इस्पात कारखाना (सार्वजनिक क्षेत्र) कौन-सा है?", ops: ["जमशेदपुर", "भिलाई", "बोकारो", "राउरकेला"], ans: 1, exp: "छत्तीसगढ़ स्थित भिलाई इस्पात संयंत्र प्रमुख सार्वजनिक क्षेत्र का कारखाना है।" }
     ],
-        set6: [], set7: [], set8: [], set9: [], set10: []
+    set6: [], set7: [], set8: [], set9: [], set10: []
   },
-    // 3. राजनीति विज्ञान (Political Science) - 5 Sets (50 Questions)
+
+  // 3. राजनीति विज्ञान (Political Science) - 5 Sets (50 Questions)
   pol_science: {
     set1: [
       { q: "भारतीय संविधान को बनने में कुल कितना समय लगा था?", ops: ["2 वर्ष 11 माह 18 दिन", "2 वर्ष 10 माह 12 दिन", "3 वर्ष 1 माह 5 दिन", "1 वर्ष 11 माह 18 दिन"], ans: 0, exp: "संविधान निर्माण में 2 वर्ष 11 माह 18 दिन लगे थे।" },
@@ -275,7 +279,8 @@ const setQuestionBanks = {
     ],
     set6: [], set7: [], set8: [], set9: [], set10: []
   },
-    // 4. अर्थशास्त्र (Economics) - 5 Sets (50 Questions)
+
+  // 4. अर्थशास्त्र (Economics) - 5 Sets (50 Questions)
   economics: {
     set1: [
       { q: "अर्थशास्त्र का जनक (Father of Economics) किसे कहा जाता है?", ops: ["मार्शल", "एडम स्मिथ", "रॉबिन्स", "कीन्स"], ans: 1, exp: "एडम स्मिथ को आधुनिक अर्थशास्त्र का जनक माना जाता है।" },
@@ -339,7 +344,8 @@ const setQuestionBanks = {
     ],
     set6: [], set7: [], set8: [], set9: [], set10: []
   },
-    // 5. समाजशास्त्र (Sociology) - 5 Sets (50 Questions)
+
+  // 5. समाजशास्त्र (Sociology) - 5 Sets (50 Questions)
   sociology: {
     set1: [
       { q: "समाजशास्त्र (Sociology) के जनक किसे कहा जाता है?", ops: ["कार्ल मार्क्स", "अगस्त कॉम्टे", "इमाइल दुर्खीम", "मैक्स वेबर"], ans: 1, exp: "अगस्त कॉम्टे ने 1838 में 'सोशियोलॉजी' शब्द गढ़ा।" },
@@ -403,7 +409,8 @@ const setQuestionBanks = {
     ],
     set6: [], set7: [], set8: [], set9: [], set10: []
   },
-    // 6. मनोविज्ञान (Psychology) - 5 Sets (50 Questions)
+
+  // 6. मनोविज्ञान (Psychology) - 5 Sets (50 Questions)
   psychology: {
     set1: [
       { q: "विश्व की पहली मनोविज्ञान प्रयोगशाला 1879 में किसने स्थापित की थी?", ops: ["सिगमंड फ्रायड", "विलियम वुंट (Wilhelm Wundt)", "बी.एफ. स्किनर", "इवान पावलोव"], ans: 1, exp: "विलियम वुंट ने जर्मनी के लीपज़िग विश्वविद्यालय में पहली प्रयोगशाला स्थापित की।" },
@@ -467,7 +474,8 @@ const setQuestionBanks = {
     ],
     set6: [], set7: [], set8: [], set9: [], set10: []
   },
-         // 7. दर्शनशास्त्र (Philosophy) - 5 Sets (50 Questions)
+
+  // 7. दर्शनशास्त्र (Philosophy) - 5 Sets (50 Questions)
   philosophy: {
     set1: [
       { q: "भारतीय दर्शन में कुल कितने आस्तिक (वैदिक) दर्शन हैं?", ops: ["चार", "पाँच", "छह (षड्दर्शन)", "आठ"], ans: 2, exp: "सांख्य, योग, न्याय, वैशेषिक, मीमांसा और वेदांत — ये 6 आस्तिक दर्शन हैं।" },
@@ -531,7 +539,8 @@ const setQuestionBanks = {
     ],
     set6: [], set7: [], set8: [], set9: [], set10: []
   },
-        // 8. गृह विज्ञान (Home Science) - 5 Sets (50 Questions)
+
+  // 8. गृह विज्ञान (Home Science) - 5 Sets (50 Questions)
   home_science: {
     set1: [
       { q: "शरीर की वृद्धि और ऊतकों की मरम्मत के लिए सबसे आवश्यक पोषक तत्व कौन-सा है?", ops: ["वसा", "प्रोटीन", "कार्बोहाइड्रेट", "खनिज लवण"], ans: 1, exp: "प्रोटीन को शरीर निर्माणक (Body-building) पोषक तत्व कहा जाता है।" },
@@ -595,7 +604,8 @@ const setQuestionBanks = {
     ],
     set6: [], set7: [], set8: [], set9: [], set10: []
   },
-        // 9. हिंदी (Hindi) - 5 Sets (50 Questions)
+
+  // 9. हिंदी (Hindi) - 5 Sets (50 Questions)
   hindi: {
     set1: [
       { q: "‘नमक का दारोगा’ कहानी के लेखक कौन हैं?", ops: ["जयशंकर प्रसाद", "मुंशी प्रेमचंद", "महादेवी वर्मा", "हजारी प्रसाद द्विवेदी"], ans: 1, exp: "प्रेमचंद की इस प्रसिद्ध कहानी के मुख्य पात्र वंशीधर और पंडित अलोपीदीन हैं।" },
@@ -659,7 +669,8 @@ const setQuestionBanks = {
     ],
     set6: [], set7: [], set8: [], set9: [], set10: []
   },
-         // 10. अंग्रेज़ी (English) - 5 Sets (50 Questions)
+
+  // 10. अंग्रेज़ी (English) - 5 Sets (50 Questions)
   english: {
     set1: [
       { q: "Choose the correct article: He is ______ honest man.", ops: ["a", "an", "the", "no article"], ans: 1, exp: "'Honest' begins with a vowel sound ('o'), so 'an' is used." },
@@ -725,7 +736,7 @@ const setQuestionBanks = {
   }
 };
 
-// 3. बाकी कोर्सेज के Question Banks (पूरी तरह सुरक्षित)
+// 3. Topic-wise Question Banks
 const topicQuestionBanks = {
   ugc_p1: [
     { q: "शिक्षण के तीन मुख्य स्तर कौन-से हैं?", ops: ["स्मृति, अवबोध और चिंतन स्तर", "प्राथमिक, माध्यमिक और उच्च", "लिखित, मौखिक और प्रयोगात्मक", "सरल, मध्यम और कठिन"], ans: 0, exp: "शिक्षण के तीन स्तर हैं: स्मृति, अवबोध और चिंतन स्तर।" },
@@ -750,4 +761,62 @@ const topicQuestionBanks = {
     { q: "भारतीय संविधान कब लागू हुआ था?", ops: ["15 अगस्त 1947", "26 नवंबर 1949", "26 जनवरी 1950", "26 जनवरी 1952"], ans: 2, exp: "भारतीय संविधान 26 जनवरी 1950 को लागू हुआ था।" }
   ]
 };
-      
+
+// 4. Bridge for index.html Quiz Engine (window.EXAMMASTI_QUESTIONS)
+(function buildExammastiQuestionsBridge() {
+  const mapped = {};
+
+  function normalizeList(list) {
+    if (!Array.isArray(list)) return [];
+    return list.map(item => ({
+      q: item.q,
+      opts: Array.isArray(item.ops) ? item.ops : (Array.isArray(item.opts) ? item.opts : []),
+      ans: item.ans,
+      exp: item.exp || ""
+    }));
+  }
+
+  for (const [topicKey, list] of Object.entries(topicQuestionBanks)) {
+    mapped[topicKey] = normalizeList(list);
+  }
+
+  for (const [bankKey, setsObj] of Object.entries(setQuestionBanks)) {
+    const combined = [];
+    if (setsObj && typeof setsObj === "object") {
+      for (const setArr of Object.values(setsObj)) {
+        if (Array.isArray(setArr) && setArr.length > 0) {
+          combined.push(...normalizeList(setArr));
+        }
+      }
+    }
+    mapped[bankKey] = combined;
+  }
+
+  // Helpful aliases for course IDs used in Exammasti.in
+  mapped.ncc = [
+    ...(mapped.ncc_A || []),
+    ...(mapped.ncc_B || []),
+    ...(mapped.ncc_C || [])
+  ];
+  mapped.ugc = [
+    ...(mapped.ugc_p1 || []),
+    ...(mapped.ugc_p2 || [])
+  ];
+  mapped.arts = [
+    ...(mapped.history || []),
+    ...(mapped.geography || []),
+    ...(mapped.pol_science || []),
+    ...(mapped.economics || []),
+    ...(mapped.sociology || []),
+    ...(mapped.psychology || []),
+    ...(mapped.philosophy || []),
+    ...(mapped.home_science || []),
+    ...(mapped.hindi || []),
+    ...(mapped.english || [])
+  ];
+
+  window.EXAMMASTI_EXAM_CONFIG = examConfig;
+  window.EXAMMASTI_SET_BANKS = setQuestionBanks;
+  window.EXAMMASTI_TOPIC_BANKS = topicQuestionBanks;
+  window.EXAMMASTI_QUESTIONS = mapped;
+})();
