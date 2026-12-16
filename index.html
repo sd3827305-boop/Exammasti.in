@@ -589,6 +589,12 @@
         <button id="courseNotesBtn" class="option-pill" onclick="triggerOptionAction('notes')">
           <span>📖 Study Notes & Material</span> <span>→</span>
         </button>
+        <button id="topicQuizBtn" class="option-pill" onclick="triggerOptionAction('topic_quiz')">
+          <span>🎯 Topic Wise Quiz</span> <span>→</span>
+        </button>
+        <button id="allMixQuizBtn" class="option-pill" onclick="triggerOptionAction('all_mix_quiz')">
+          <span>⚡ All Mix Quiz</span> <span>→</span>
+        </button>
         <button id="allAccessBtn" class="option-pill pass-pill" style="display:none;" onclick="triggerOptionAction('all_access')">
           <span>👑 All-Access Pass (सभी कोर्सेज — ₹199)</span> <span>→</span>
         </button>
@@ -717,7 +723,7 @@
     </div>
   </div>
 
-  <!-- Course-Specific PDF Routing Script (Strictly Isolating NCC PDF to NCC Course) -->
+  <!-- Course-Specific Routing Script (NCC PDF Isolated + Topic Wise Quiz & All Mix Quiz) -->
   <script>
     const NCC_ONLY_PDF_URL = "https://drive.google.com/file/d/1075cd6q7Zu6wYPOQlF4TOI6PqtBRbFM-/view?usp=drivesdk";
     const EXAMMASTI_WHATSAPP = "919234004561";
@@ -741,7 +747,6 @@
     }
 
     // Only 'ncc' has pdfUrl set; all other courses keep their own isolated pdfUrl slot ("")
-    // so NCC PDF can never open inside Physics or any non-NCC course.
     const courseConfig = {
       ncc: {
         title: "NCC A, B, C Certificate",
@@ -1048,11 +1053,20 @@
       }
       if (selectedMode === "paid") {
         const subText = selectedSubSection ? " (" + selectedSubSection + ")" : "";
-        const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे " + cfg.title + subText + " का Paid कोर्स (₹49) लेना है।");
+        const optLabel = optType === "topic_quiz" ? " - Topic Wise Quiz" : (optType === "all_mix_quiz" ? " - All Mix Quiz" : "");
+        const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे " + cfg.title + subText + optLabel + " का Paid कोर्स (₹49) लेना है।");
         window.open("https://wa.me/" + EXAMMASTI_WHATSAPP + "?text=" + msg, "_blank", "noopener,noreferrer");
         return;
       }
-      alert(cfg.title + " की अध्ययन सामग्री जल्द अपडेट की जाएगी।");
+
+      const topicLabel = selectedSubSection ? `${cfg.title} (${selectedSubSection})` : cfg.title;
+      if (optType === "topic_quiz") {
+        alert(`${topicLabel} — Topic Wise Quiz सेक्शन जल्द अपडेट किया जाएगा।`);
+      } else if (optType === "all_mix_quiz") {
+        alert(`${topicLabel} — All Mix Quiz सेक्शन जल्द अपडेट किया जाएगा।`);
+      } else {
+        alert(`${topicLabel} की अध्ययन सामग्री जल्द अपडेट की जाएगी।`);
+      }
     }
 
     initApp();
