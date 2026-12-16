@@ -200,6 +200,27 @@
     .meta-chip.teal { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
     .meta-chip.gold { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
 
+    /* Mega Discount Banner for All-Access Pass (₹149) */
+    .discount-banner {
+      background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 100%);
+      border: 2px solid #ea580c; border-radius: 16px; padding: 14px;
+      margin-bottom: 14px;
+    }
+    .discount-badge-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px; margin-bottom: 6px;
+    }
+    .mega-off-tag {
+      background: #dc2626; color: #ffffff; font-size: 0.74rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .strike-price {
+      text-decoration: line-through; color: #64748b; font-weight: 700; font-size: 0.85rem;
+    }
+    .offer-price-big {
+      color: #b45309; font-size: 1.15rem; font-weight: 900;
+    }
+
     .category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .cat-card {
       background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 14px 10px;
@@ -222,9 +243,13 @@
     }
     .option-pill:hover { background: #ccfbf1; }
     .option-pill.pass-pill {
-      background: #fffbeb; border-color: #f59e0b; color: #92400e;
+      background: #fffbeb; border: 2px solid #f59e0b; color: #92400e;
     }
     .option-pill.pass-pill:hover { background: #fef3c7; }
+    .option-pill.combo-pill {
+      background: #eff6ff; border: 2px solid #2563eb; color: #1e3a8a;
+    }
+    .option-pill.combo-pill:hover { background: #dbeafe; }
 
     /* Buttons & Modal */
     .btn-action {
@@ -437,7 +462,7 @@
             <span class="badge-status badge-live">• Live</span>
           </div>
           <h3>NCC (A, B & C Certificate)</h3>
-          <p class="course-syllabus">ड्रिल, वेपन ट्रेनिंग, मैप रीडिंग, फील्ड क्राफ्ट और स्पेशल सिलेबस के महत्वपूर्ण नोट्स व चैप्टर-वाइज़ पीडीएफ।</p>
+          <p class="course-syllabus">A, B, C अलग कोर्स व ₹99 Combo • +2 अंक / -0.50 माइनस मार्किंग • 175 प्रश्न (A/B: 3 घंटे, C: 2 घंटे)।</p>
           <button class="card-cta-btn">Open Course</button>
         </div>
 
@@ -628,13 +653,27 @@
         <div id="modeCardPaid" class="mode-choice-card paid" onclick="selectCourseAccessMode('paid')">
           <span class="mode-icon">👑</span>
           <h4>Paid Course</h4>
-          <p>₹49 कोर्स / ₹199 All-Access</p>
+          <p id="paidCardSubtext">₹49 कोर्स / ₹149 All-Access</p>
+        </div>
+      </div>
+
+      <!-- Mega All-Access Discount Banner (shown in Paid mode) -->
+      <div id="allAccessDiscountBanner" class="discount-banner" style="display:none;">
+        <div class="discount-badge-row">
+          <span class="mega-off-tag">🔥 81% MEGA DISCOUNT (₹635 की सीधी बचत!)</span>
+          <span>
+            <span class="strike-price">₹784</span>
+            <span class="offer-price-big">₹149 All-Access</span>
+          </span>
+        </div>
+        <div style="font-size:0.8rem; color:#7c2d12; font-weight:700;">
+          सभी 16 कोर्सेज का संपूर्ण एक्सेस केवल ₹149 में • NCC A/B/C तीनों का कॉम्बो केवल ₹99 में!
         </div>
       </div>
 
       <div id="dashMetaRow" class="dash-meta" style="display:none;">
         <span id="dashPriceChip" class="meta-chip gold">Course Fee: ₹49</span>
-        <span class="meta-chip gold">All-Access Pass: ₹199</span>
+        <span id="dashSecondChip" class="meta-chip gold">All-Access Pass: ₹149 (81% OFF)</span>
         <span class="meta-chip teal">Validity: 1 Year</span>
       </div>
 
@@ -654,14 +693,17 @@
         <button id="allMixQuizBtn" class="option-pill" onclick="triggerOptionAction('all_mix_quiz')">
           <span>⚡ All Mix Quiz</span> <span>→</span>
         </button>
+        <button id="nccComboBtn" class="option-pill combo-pill" style="display:none;" onclick="triggerOptionAction('ncc_combo')">
+          <span>🎖️ NCC A + B + C Complete Combo (₹99 — ₹48 की बचत)</span> <span>→</span>
+        </button>
         <button id="allAccessBtn" class="option-pill pass-pill" style="display:none;" onclick="triggerOptionAction('all_access')">
-          <span>👑 All-Access Pass (सभी कोर्सेज — ₹199)</span> <span>→</span>
+          <span>👑 All-Access Pass (सभी 16 कोर्सेज — ₹149 • 81% OFF)</span> <span>→</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Interactive Quiz Modal (No Close button; Previous/Next + Bookmark + 2 Marks/Q + Wrong-Answer Result Review) -->
+  <!-- Interactive Quiz Modal (No Close button; Previous/Next + Bookmark + NCC 2 Marks & -0.50 Negative + Wrong-Answer Result Review) -->
   <div id="quizModalOverlay" class="quiz-modal-overlay">
     <div class="quiz-modal-box">
       <div class="quiz-top-bar">
@@ -786,7 +828,10 @@
         <label for="pExam">परीक्षा चुनें (Select Exam) *</label>
         <select id="pExam" required>
           <option value="">-- अपनी परीक्षा चुनें --</option>
-          <option value="NCC (A, B & C)">NCC (A, B & C Certificate)</option>
+          <option value="NCC A Certificate">NCC 'A' Certificate</option>
+          <option value="NCC B Certificate">NCC 'B' Certificate</option>
+          <option value="NCC C Certificate">NCC 'C' Certificate</option>
+          <option value="NCC A+B+C Combo">NCC A + B + C Combo (₹99)</option>
           <option value="Bihar Special">Bihar Special</option>
           <option value="UGC NET JRF">UGC NET JRF</option>
           <option value="General Science">सामान्य विज्ञान (General Science)</option>
@@ -816,7 +861,6 @@
   <script>
     const NCC_ONLY_PDF_URL = "https://drive.google.com/file/d/1075cd6q7Zu6wYPOQlF4TOI6PqtBRbFM-/view?usp=drivesdk";
     const EXAMMASTI_WHATSAPP = "919234004561";
-    const MARKS_PER_QUESTION = 2;
 
     function openInfoModal(id) { document.getElementById(id).classList.add('show'); }
     function closeInfoModal(id) { document.getElementById(id).classList.remove('show'); }
@@ -838,6 +882,7 @@
     let userAnswers = []; // stores chosen option index or null
     let bookmarks = loadBookmarks();
     let isResultShown = false;
+    let activeScoring = { pos: 1, neg: 0, patternText: "" };
 
     function loadBookmarks() {
       try { return JSON.parse(localStorage.getItem(BOOKMARK_KEY) || "[]"); }
@@ -853,10 +898,26 @@
       if (el) el.innerHTML = `<span style="color:#fff;font-weight:800;font-size:14px;">EM</span>`;
     }
 
+    // ONLY NCC has 2 marks per question, -0.50 negative marking, and 175-Q / 3h (A,B) or 175-Q / 2h (C) exam spec.
+    // All other courses remain at +1 mark per question and 0 negative marking.
+    function getScoringSpec(courseId, subSec) {
+      if (courseId === "ncc") {
+        const patternText = (subSec === "NCC 'C'")
+          ? "NCC 'C': +2 अंक, -0.50 माइनस मार्किंग (परीक्षा पैटर्न: 175 प्रश्न, 2 घंटे)"
+          : "NCC: +2 अंक, -0.50 माइनस मार्किंग (परीक्षा पैटर्न: 175 प्रश्न, 3 घंटे)";
+        return { pos: 2, neg: 0.50, patternText };
+      }
+      return { pos: 1, neg: 0, patternText: "प्रति प्रश्न +1 अंक" };
+    }
+
+    function formatScoreNumber(val) {
+      return Number(val.toFixed(2)).toString();
+    }
+
     const courseConfig = {
       ncc: {
         title: "NCC A, B, C Certificate",
-        price: "₹49",
+        price: "₹49 (प्रत्येक सर्टिफिकेट) • ₹99 Combo",
         pdfLabel: "📄 Chapter-Wise One-Liner PDF (NCC A, B & C)",
         pdfUrl: NCC_ONLY_PDF_URL,
         sections: ["NCC 'A'", "NCC 'B'", "NCC 'C'"]
@@ -1037,11 +1098,18 @@
       document.getElementById("dashPriceChip").textContent = "Course Fee: " + cfg.price;
       document.getElementById("coursePdfLabel").textContent = cfg.pdfLabel || "📄 Chapter-Wise PDF";
 
+      document.getElementById("paidCardSubtext").textContent = (cId === "ncc")
+        ? "₹49 अलग / ₹99 Combo / ₹149 All-Access"
+        : "₹49 कोर्स / ₹149 All-Access (81% OFF)";
+
       document.getElementById("modeCardFree").classList.remove("active");
       document.getElementById("modeCardPaid").classList.remove("active");
+      document.getElementById("allAccessDiscountBanner").style.display = "none";
       document.getElementById("dashMetaRow").style.display = "none";
       document.getElementById("subSectionsContainer").innerHTML = "";
       document.getElementById("optionSelector").style.display = "none";
+      document.getElementById("nccComboBtn").style.display = "none";
+      document.getElementById("allAccessBtn").style.display = "none";
 
       const dash = document.getElementById("courseDashboard");
       dash.style.display = "block";
@@ -1058,8 +1126,10 @@
       document.getElementById("modeCardPaid").classList.toggle("active", mode === "paid");
 
       const isPaid = (mode === "paid");
+      document.getElementById("allAccessDiscountBanner").style.display = isPaid ? "block" : "none";
       document.getElementById("dashMetaRow").style.display = isPaid ? "flex" : "none";
       document.getElementById("allAccessBtn").style.display = isPaid ? "flex" : "none";
+      document.getElementById("nccComboBtn").style.display = (isPaid && activeCourseId === "ncc") ? "flex" : "none";
 
       const subCont = document.getElementById("subSectionsContainer");
       subCont.innerHTML = "";
@@ -1077,18 +1147,27 @@
 
     function renderSubsections(sectionList, isPaid) {
       const subCont = document.getElementById("subSectionsContainer");
-      subCont.innerHTML = `<h4 style="color: #0f766e; font-size: 0.95rem;">${isPaid ? "Paid बैच / विषय चुनें (₹49):" : "Free बैच / विषय चुनें:"}</h4>`;
+      let headingText = isPaid ? "Paid बैच / विषय चुनें (₹49):" : "Free बैच / विषय चुनें:";
+      if (activeCourseId === "ncc" && isPaid) {
+        headingText = "NCC अलग-अलग सर्टिफिकेट चुनें (प्रत्येक ₹49) या नीचे ₹99 Combo लें:";
+      }
+      subCont.innerHTML = `<h4 style="color: #0f766e; font-size: 0.95rem;">${headingText}</h4>`;
       const grid = document.createElement("div");
       grid.className = "category-grid";
       sectionList.forEach(secName => {
         const card = document.createElement("div");
         card.className = "cat-card";
-        card.innerHTML = `<h4>${secName}</h4><p>${isPaid ? "Paid (₹49)" : "Free"}</p>`;
+        let subDesc = isPaid ? "Paid (₹49)" : "Free";
+        if (activeCourseId === "ncc") {
+          const examSpec = (secName === "NCC 'C'") ? "175 Q • 2h • -0.50" : "175 Q • 3h • -0.50";
+          subDesc = isPaid ? `अलग कोर्स: ₹49 (${examSpec})` : `Free (${examSpec})`;
+        }
+        card.innerHTML = `<h4>${secName}</h4><p>${subDesc}</p>`;
         card.onclick = () => {
           grid.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
           card.classList.add("active");
           selectedSubSection = secName;
-          document.getElementById("selectorHeader").textContent = "चयनित: " + secName + (isPaid ? " (Paid ₹49)" : " (Free)") + " — विकल्प चुनें:";
+          document.getElementById("selectorHeader").textContent = "चयनित: " + secName + (isPaid ? " (₹49)" : " (Free)") + " — विकल्प चुनें:";
           document.getElementById("optionSelector").style.display = "block";
         };
         grid.appendChild(card);
@@ -1136,9 +1215,6 @@
       pendingAction = null;
     });
 
-    // Strict per-subject / per-certificate isolation:
-    // - Topic Wise Quiz: returns the fixed set (e.g., set1 with 10 questions) of ONLY the selected subject/certificate
-    // - All Mix Quiz: returns ALL questions of ONLY the selected subject/certificate (never mixing other subjects)
     function resolveStrictQuestions(courseId, subSec, modeType) {
       const setBanks = window.EXAMMASTI_SET_BANKS || {};
       const topicBanks = window.EXAMMASTI_TOPIC_BANKS || {};
@@ -1161,7 +1237,7 @@
         "Paper 2 (History)": "ugc_p2",
         "इतिहास (History)": "history",
         "भूगोल (Geography)": "geography",
-        "राजनीति विज्ञान (Pol. Science)": "pol_science",
+        "राजनीति विज्ञान (Political Science)": "pol_science",
         "अर्थशास्त्र (Economics)": "economics",
         "समाजशास्त्र (Sociology)": "sociology",
         "मनोविज्ञान (Psychology)": "psychology",
@@ -1174,7 +1250,6 @@
       const targetKey = subSec ? (subKeyMap[subSec] || courseId) : courseId;
 
       if (modeType === "topic_quiz") {
-        // 1) Fixed topic/set array if available in setQuestionBanks
         if (setBanks[targetKey] && typeof setBanks[targetKey] === "object") {
           const sets = Object.values(setBanks[targetKey]);
           for (const s of sets) {
@@ -1183,18 +1258,15 @@
             }
           }
         }
-        // 2) Topic bank array for targetKey
         if (Array.isArray(topicBanks[targetKey]) && topicBanks[targetKey].length > 0) {
           return normalize(topicBanks[targetKey]);
         }
-        // 3) Fallback to first 10 of targetKey in qBank
         if (Array.isArray(qBank[targetKey]) && qBank[targetKey].length > 0) {
           return normalize(qBank[targetKey].slice(0, 10));
         }
         return [];
       }
 
-      // modeType === "all_mix_quiz": ALL questions strictly belonging to targetKey ONLY
       if (setBanks[targetKey] && typeof setBanks[targetKey] === "object") {
         const allFromSets = [];
         for (const s of Object.values(setBanks[targetKey])) {
@@ -1217,19 +1289,21 @@
     }
 
     function computeCurrentScore() {
-      let correctCount = 0;
+      let score = 0;
       for (let i = 0; i < quizQueue.length; i++) {
-        if (userAnswers[i] !== undefined && userAnswers[i] !== null && userAnswers[i] === quizQueue[i].ans) {
-          correctCount++;
+        const chosen = userAnswers[i];
+        if (chosen !== undefined && chosen !== null) {
+          if (chosen === quizQueue[i].ans) score += activeScoring.pos;
+          else score -= activeScoring.neg;
         }
       }
-      return correctCount * MARKS_PER_QUESTION;
+      return Number(score.toFixed(2));
     }
 
     function updateScoreBadge() {
-      const maxMarks = quizQueue.length * MARKS_PER_QUESTION;
+      const maxMarks = quizQueue.length * activeScoring.pos;
       const earned = computeCurrentScore();
-      document.getElementById("quizModalScore").textContent = "अंक: " + earned + " / " + maxMarks;
+      document.getElementById("quizModalScore").textContent = "अंक: " + formatScoreNumber(earned) + " / " + formatScoreNumber(maxMarks);
     }
 
     function updateBookmarkButton() {
@@ -1255,11 +1329,12 @@
       updateBookmarkButton();
     }
 
-    function launchQuizModal(title, questionsList) {
+    function launchQuizModal(title, questionsList, scoringSpec) {
       if (!questionsList || questionsList.length === 0) {
         alert(title + " के प्रश्न अभी questions.js में उपलब्ध नहीं हैं।");
         return;
       }
+      activeScoring = scoringSpec || { pos: 1, neg: 0, patternText: "प्रति प्रश्न +1 अंक" };
       quizQueue = questionsList.slice();
       quizIdx = 0;
       userAnswers = new Array(quizQueue.length).fill(null);
@@ -1284,7 +1359,7 @@
       updateBookmarkButton();
 
       document.getElementById("quizModalMeta").textContent =
-        "प्रश्न " + (quizIdx + 1) + " / " + total + "  •  प्रति प्रश्न 2 अंक";
+        "प्रश्न " + (quizIdx + 1) + " / " + total + "  •  " + activeScoring.patternText;
       document.getElementById("quizModalQuestion").textContent = item.q;
 
       const optsWrap = document.getElementById("quizModalOptions");
@@ -1340,7 +1415,7 @@
       updateBookmarkButton();
 
       const total = quizQueue.length;
-      const maxMarks = total * MARKS_PER_QUESTION;
+      const maxMarks = total * activeScoring.pos;
       const earnedMarks = computeCurrentScore();
       let wrongCount = 0;
 
@@ -1356,6 +1431,9 @@
           const rightOptLabel = (qItem.opts[qItem.ans] !== undefined)
             ? (String.fromCharCode(65 + qItem.ans) + ". " + qItem.opts[qItem.ans])
             : "";
+          const penaltyNote = (chosen !== null && chosen !== undefined && activeScoring.neg > 0)
+            ? ` (माइनस मार्किंग: -${formatScoreNumber(activeScoring.neg)} अंक)`
+            : "";
           const expText = qItem.exp
             ? qItem.exp
             : "यह प्रश्न गलत हुआ है; सही विकल्प (" + rightOptLabel + ") के अनुसार इस विषय का नियम दोहराएँ।";
@@ -1363,7 +1441,7 @@
           wrongItemsHtml.push(`
             <div class="wrong-review-card">
               <div class="wrong-review-q">प्रश्न ${i + 1}: ${qItem.q}</div>
-              <div class="wrong-review-ans">आपका उत्तर: ${userOptLabel}</div>
+              <div class="wrong-review-ans">आपका उत्तर: ${userOptLabel}${penaltyNote}</div>
               <div class="wrong-review-right">सही उत्तर: ${rightOptLabel}</div>
               <div class="wrong-review-exp"><strong>गलती की व्याख्या:</strong> ${expText}</div>
             </div>
@@ -1371,13 +1449,13 @@
         }
       }
 
-      document.getElementById("quizModalScore").textContent = "अंक: " + earnedMarks + " / " + maxMarks;
-      document.getElementById("quizModalMeta").textContent = "अंतिम परिणाम (केवल गलत प्रश्नों की व्याख्या)";
+      document.getElementById("quizModalScore").textContent = "अंक: " + formatScoreNumber(earnedMarks) + " / " + formatScoreNumber(maxMarks);
+      document.getElementById("quizModalMeta").textContent = "अंतिम परिणाम • " + activeScoring.patternText;
       document.getElementById("quizActiveView").style.display = "none";
       document.getElementById("quizResultView").style.display = "block";
 
       document.getElementById("quizFinalSummary").innerHTML = `
-        <div style="font-size:1.15rem; font-weight:800; color:#0f766e;">🏆 आपका स्कोर: ${earnedMarks} / ${maxMarks} अंक</div>
+        <div style="font-size:1.15rem; font-weight:800; color:#0f766e;">🏆 आपका स्कोर: ${formatScoreNumber(earnedMarks)} / ${formatScoreNumber(maxMarks)} अंक</div>
         <div style="font-size:0.86rem; color:#334155; margin-top:4px; font-weight:700;">
           कुल प्रश्न: ${total}  •  गलत / छूटे प्रश्न: ${wrongCount}
         </div>
@@ -1412,8 +1490,13 @@
         }
         return;
       }
+      if (optType === "ncc_combo") {
+        const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे NCC A + B + C तीनों का Combo कोर्स (₹99) लेना है।");
+        window.open("https://wa.me/" + EXAMMASTI_WHATSAPP + "?text=" + msg, "_blank", "noopener,noreferrer");
+        return;
+      }
       if (optType === "all_access") {
-        const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे ₹199 वाला All-Access Pass लेना है।");
+        const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे 81% डिस्काउंट वाला ₹149 All-Access Pass लेना है।");
         window.open("https://wa.me/" + EXAMMASTI_WHATSAPP + "?text=" + msg, "_blank", "noopener,noreferrer");
         return;
       }
@@ -1426,12 +1509,13 @@
       }
 
       const topicLabel = selectedSubSection ? `${cfg.title} (${selectedSubSection})` : cfg.title;
+      const spec = getScoringSpec(activeCourseId, selectedSubSection);
       if (optType === "topic_quiz") {
         const list = resolveStrictQuestions(activeCourseId, selectedSubSection, "topic_quiz");
-        launchQuizModal(topicLabel + " — Topic Wise Quiz", list);
+        launchQuizModal(topicLabel + " — Topic Wise Quiz", list, spec);
       } else if (optType === "all_mix_quiz") {
         const list = resolveStrictQuestions(activeCourseId, selectedSubSection, "all_mix_quiz");
-        launchQuizModal(topicLabel + " — All Mix Quiz", list);
+        launchQuizModal(topicLabel + " — All Mix Quiz", list, spec);
       } else {
         alert(`${topicLabel} की अध्ययन सामग्री जल्द अपडेट की जाएगी।`);
       }
