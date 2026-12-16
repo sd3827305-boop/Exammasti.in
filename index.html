@@ -255,6 +255,50 @@
     }
     .popup-btns { display: flex; gap: 10px; margin-top: 20px; }
 
+    /* Interactive Quiz Modal */
+    .quiz-modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px); z-index: 2000; align-items: center; justify-content: center;
+      padding: 14px;
+    }
+    .quiz-modal-overlay.show { display: flex; }
+    .quiz-modal-box {
+      background: #ffffff; width: 100%; max-width: 520px; max-height: 88vh;
+      overflow-y: auto; border-radius: 22px; padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .quiz-top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; gap: 8px;
+    }
+    .quiz-badge {
+      background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+    }
+    .quiz-score-pill {
+      background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+    }
+    .quiz-close-btn {
+      background: #f1f5f9; border: none; border-radius: 8px;
+      padding: 4px 10px; font-size: 1rem; font-weight: 800; cursor: pointer;
+    }
+    .quiz-q-text {
+      font-size: 1rem; font-weight: 800; color: #0f172a; margin: 12px 0;
+    }
+    .quiz-opt-btn {
+      width: 100%; text-align: left; padding: 11px 14px; margin-bottom: 8px;
+      border-radius: 12px; border: 1.5px solid #cbd5e1; background: #f8fafc;
+      font-size: 0.92rem; font-weight: 700; color: #1e293b; cursor: pointer;
+    }
+    .quiz-opt-btn:hover:not(:disabled) { border-color: #0f766e; background: #f0fdfa; }
+    .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .quiz-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .quiz-exp-box {
+      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      background: #f0fdfa; border: 1px solid #99f6e4; font-size: 0.85rem; color: #0f172a;
+    }
+
     /* Follow Us Horizontal Bar */
     .follow-box {
       background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px;
@@ -360,7 +404,7 @@
       </button>
     </div>
 
-    <!-- Courses Section (Clean Cards Without Payment Tags) -->
+    <!-- Courses Section -->
     <div id="coursesWrapper">
       <div class="section-head">
         <h2>हमारे लाइव कोर्सेज (Live Courses)</h2>
@@ -554,12 +598,11 @@
       </div>
     </div>
 
-    <!-- Course Dashboard: Shows Two Options (Free Course & Paid Course) -->
+    <!-- Course Dashboard -->
     <div id="courseDashboard" class="course-dashboard">
       <div class="back-btn" onclick="closeDashboard()">← Back to All Courses</div>
       <h2 id="dashTitle" style="color: #0f766e; font-size: 1.3rem;"></h2>
 
-      <!-- Two Options After Clicking Any Course -->
       <div class="mode-cards-grid">
         <div id="modeCardFree" class="mode-choice-card free" onclick="selectCourseAccessMode('free')">
           <span class="mode-icon">🔓</span>
@@ -602,6 +645,25 @@
     </div>
   </div>
 
+  <!-- Interactive Quiz Modal (Reads questions from questions.js) -->
+  <div id="quizModalOverlay" class="quiz-modal-overlay" onclick="if(event.target===this) closeQuizModal()">
+    <div class="quiz-modal-box">
+      <div class="quiz-top-bar">
+        <span id="quizModalTitle" class="quiz-badge">Quiz</span>
+        <span id="quizModalScore" class="quiz-score-pill">Score: 0 / 0</span>
+        <button type="button" class="quiz-close-btn" onclick="closeQuizModal()">✕</button>
+      </div>
+      <div id="quizModalMeta" style="font-size:0.78rem; color:#64748b; font-weight:700; margin-bottom:6px;"></div>
+      <div id="quizModalQuestion" class="quiz-q-text"></div>
+      <div id="quizModalOptions"></div>
+      <div id="quizModalExp" class="quiz-exp-box"></div>
+      <div style="display:flex; gap:10px; margin-top:14px;">
+        <button type="button" id="quizNextBtn" class="btn-action" style="display:none;" onclick="nextQuizItem()">अगला प्रश्न →</button>
+        <button type="button" class="btn-action btn-cancel" onclick="closeQuizModal()">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="site-footer">
     <p>© 2026 Exammasti.in • प्रस्तुति: सुशील दुबे</p>
@@ -613,7 +675,7 @@
     </div>
   </footer>
 
-  <!-- About Us Modal (Name Only) -->
+  <!-- About Us Modal -->
   <div id="aboutModal" class="info-modal-overlay" onclick="if(event.target===this) closeInfoModal('aboutModal')">
     <div class="info-modal-box">
       <div class="info-modal-header">
@@ -723,7 +785,7 @@
     </div>
   </div>
 
-  <!-- Course-Specific Routing Script (NCC PDF Isolated + Topic Wise Quiz & All Mix Quiz) -->
+  <!-- Course-Specific Routing + Interactive Quiz Engine (Reads questions.js) -->
   <script>
     const NCC_ONLY_PDF_URL = "https://drive.google.com/file/d/1075cd6q7Zu6wYPOQlF4TOI6PqtBRbFM-/view?usp=drivesdk";
     const EXAMMASTI_WHATSAPP = "919234004561";
@@ -740,6 +802,12 @@
     const STORE_KEY = "exammasti_student_v14";
     let activeCourseId = null, selectedSubSection = null, pendingAction = null;
     let selectedMode = null;
+
+    // Quiz Modal state
+    let quizQueue = [];
+    let quizIdx = 0;
+    let quizPoints = 0;
+    let quizAnswered = false;
 
     function renderFallbackLogo(containerId) {
       const el = document.getElementById(containerId);
@@ -1030,6 +1098,146 @@
       pendingAction = null;
     });
 
+    // Resolve questions from external questions.js for the selected course & sub-section
+    function resolveQuizQuestions(courseId, subSec, modeType) {
+      const qBank = window.EXAMMASTI_QUESTIONS || {};
+      const setBanks = window.EXAMMASTI_SET_BANKS || {};
+      const topicBanks = window.EXAMMASTI_TOPIC_BANKS || {};
+
+      const normalize = (arr) => Array.isArray(arr)
+        ? arr.map(item => ({
+            q: item.q,
+            opts: Array.isArray(item.opts) ? item.opts : (Array.isArray(item.ops) ? item.ops : []),
+            ans: item.ans,
+            exp: item.exp || ""
+          })).filter(item => item.q && item.opts.length > 0)
+        : [];
+
+      // Map sub-section labels to keys in questions.js
+      const subKeyMap = {
+        "NCC 'A'": "ncc_A",
+        "NCC 'B'": "ncc_B",
+        "NCC 'C'": "ncc_C",
+        "Paper 1 (General)": "ugc_p1",
+        "Paper 2 (History)": "ugc_p2",
+        "इतिहास (History)": "history",
+        "भूगोल (Geography)": "geography",
+        "राजनीति विज्ञान (Pol. Science)": "pol_science",
+        "अर्थशास्त्र (Economics)": "economics",
+        "समाजशास्त्र (Sociology)": "sociology",
+        "मनोविज्ञान (Psychology)": "psychology",
+        "दर्शनशास्त्र (Philosophy)": "philosophy",
+        "गृह विज्ञान (Home Science)": "home_science",
+        "हिंदी (Hindi)": "hindi",
+        "अंग्रेज़ी (English)": "english"
+      };
+
+      const mappedSubKey = subSec ? subKeyMap[subSec] : null;
+
+      if (modeType === "topic_quiz" && mappedSubKey) {
+        if (Array.isArray(qBank[mappedSubKey]) && qBank[mappedSubKey].length > 0) {
+          return normalize(qBank[mappedSubKey]);
+        }
+        if (setBanks[mappedSubKey] && Array.isArray(setBanks[mappedSubKey].set1)) {
+          return normalize(setBanks[mappedSubKey].set1);
+        }
+        if (Array.isArray(topicBanks[mappedSubKey])) {
+          return normalize(topicBanks[mappedSubKey]);
+        }
+      }
+
+      if (Array.isArray(qBank[courseId]) && qBank[courseId].length > 0) {
+        return normalize(qBank[courseId]);
+      }
+
+      if (mappedSubKey && Array.isArray(qBank[mappedSubKey])) {
+        return normalize(qBank[mappedSubKey]);
+      }
+
+      return [];
+    }
+
+    function launchQuizModal(title, questionsList) {
+      if (!questionsList || questionsList.length === 0) {
+        alert(title + " के प्रश्न अभी questions.js में उपलब्ध नहीं हैं।");
+        return;
+      }
+      quizQueue = questionsList.slice();
+      if (quizQueue.length > 1) {
+        quizQueue.sort(() => Math.random() - 0.5);
+      }
+      quizIdx = 0;
+      quizPoints = 0;
+      document.getElementById("quizModalTitle").textContent = title;
+      document.getElementById("quizModalOverlay").classList.add("show");
+      renderQuizItem();
+    }
+
+    function renderQuizItem() {
+      const total = quizQueue.length;
+      const item = quizQueue[quizIdx];
+      quizAnswered = false;
+
+      document.getElementById("quizModalScore").textContent = "Score: " + quizPoints + " / " + total;
+      document.getElementById("quizModalMeta").textContent = "प्रश्न " + (quizIdx + 1) + " / " + total;
+      document.getElementById("quizModalQuestion").textContent = item.q;
+      document.getElementById("quizModalExp").style.display = "none";
+      document.getElementById("quizNextBtn").style.display = "none";
+
+      const optsWrap = document.getElementById("quizModalOptions");
+      optsWrap.innerHTML = "";
+      item.opts.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt-btn";
+        btn.textContent = String.fromCharCode(65 + i) + ". " + optText;
+        btn.onclick = () => selectQuizAnswer(i);
+        optsWrap.appendChild(btn);
+      });
+    }
+
+    function selectQuizAnswer(chosen) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const item = quizQueue[quizIdx];
+      const btns = document.querySelectorAll("#quizModalOptions .quiz-opt-btn");
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+        if (i === chosen && chosen !== item.ans) b.classList.add("wrong");
+      });
+
+      if (chosen === item.ans) quizPoints++;
+      document.getElementById("quizModalScore").textContent = "Score: " + quizPoints + " / " + quizQueue.length;
+
+      const expBox = document.getElementById("quizModalExp");
+      const verdict = chosen === item.ans ? "✅ सही उत्तर!" : "❌ गलत उत्तर! सही विकल्प: " + item.opts[item.ans];
+      expBox.innerHTML = "<strong>" + verdict + "</strong>" + (item.exp ? "<br>" + item.exp : "");
+      expBox.style.display = "block";
+
+      const nextBtn = document.getElementById("quizNextBtn");
+      nextBtn.textContent = quizIdx + 1 < quizQueue.length ? "अगला प्रश्न →" : "रिज़ल्ट देखें 🏆";
+      nextBtn.style.display = "block";
+    }
+
+    function nextQuizItem() {
+      if (quizIdx + 1 < quizQueue.length) {
+        quizIdx++;
+        renderQuizItem();
+      } else {
+        document.getElementById("quizModalQuestion").textContent =
+          "🎉 क्विज़ पूरा हुआ! आपका स्कोर: " + quizPoints + " / " + quizQueue.length;
+        document.getElementById("quizModalOptions").innerHTML = "";
+        document.getElementById("quizModalExp").style.display = "none";
+        document.getElementById("quizNextBtn").style.display = "none";
+      }
+    }
+
+    function closeQuizModal() {
+      document.getElementById("quizModalOverlay").classList.remove("show");
+    }
+
     function executeCourseAction(optType) {
       const cfg = courseConfig[activeCourseId];
       if (!cfg) return;
@@ -1061,9 +1269,11 @@
 
       const topicLabel = selectedSubSection ? `${cfg.title} (${selectedSubSection})` : cfg.title;
       if (optType === "topic_quiz") {
-        alert(`${topicLabel} — Topic Wise Quiz सेक्शन जल्द अपडेट किया जाएगा।`);
+        const list = resolveQuizQuestions(activeCourseId, selectedSubSection, "topic_quiz");
+        launchQuizModal(topicLabel + " — Topic Wise Quiz", list);
       } else if (optType === "all_mix_quiz") {
-        alert(`${topicLabel} — All Mix Quiz सेक्शन जल्द अपडेट किया जाएगा।`);
+        const list = resolveQuizQuestions(activeCourseId, selectedSubSection, "all_mix_quiz");
+        launchQuizModal(topicLabel + " — All Mix Quiz", list);
       } else {
         alert(`${topicLabel} की अध्ययन सामग्री जल्द अपडेट की जाएगी।`);
       }
@@ -1074,13 +1284,16 @@
       const origOpenDash = openCourseDashboard;
       openCourseDashboard = function(cId) { origOpenDash(cId); history.pushState({ page: "dashboard" }, ""); };
       window.addEventListener("popstate", function() {
+        const quizM = document.getElementById("quizModalOverlay");
         const dash = document.getElementById("courseDashboard");
         const reg = document.getElementById("regOverlay");
-        if (reg && reg.style.display === "flex") hideOverlay();
+        if (quizM && quizM.classList.contains("show")) closeQuizModal();
+        else if (reg && reg.style.display === "flex") hideOverlay();
         else if (dash && dash.style.display === "block") closeDashboard();
       });
     })();
   </script>
+  <script src="questions.js" onerror="console.log('questions.js not found')"></script>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("service-worker.js");
