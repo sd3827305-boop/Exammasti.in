@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0f766e" />
   <!-- WhatsApp शेयरिंग प्रिव्यू (Open Graph) -->
   <meta property="og:title" content="ExamMasti.in - Study Notes & PDFs" />
-  <meta property="og:description" content="NCC, Bihar Special, UGC-NET, 11th-12th Arts, B.Ed, Diploma और BPSC परीक्षाओं की तैयारी के लिए नोट्स और पीडीएफ।" />
+  <meta property="og:description" content="NCC, Bihar STET, UGC-NET, 11th-12th Arts, B.Ed, Diploma और BPSC परीक्षाओं की तैयारी के लिए नोट्स और पीडीएफ।" />
   <meta property="og:image" content="https://exammasti.in/logo.png" />
   <meta property="og:url" content="https://exammasti.in/" />
   <meta property="og:type" content="website" />
@@ -717,8 +717,9 @@
     </div>
   </div>
 
-  <!-- Course-Specific PDF Routing Script (No Pre-Loaded Questions) -->
+  <!-- Course-Specific PDF Routing Script (Strictly Isolating NCC PDF to NCC Course) -->
   <script>
+    const NCC_ONLY_PDF_URL = "https://drive.google.com/file/d/1075cd6q7Zu6wYPOQlF4TOI6PqtBRbFM-/view?usp=drivesdk";
     const EXAMMASTI_WHATSAPP = "919234004561";
 
     function openInfoModal(id) { document.getElementById(id).classList.add('show'); }
@@ -739,54 +740,55 @@
       if (el) el.innerHTML = `<span style="color:#fff;font-weight:800;font-size:14px;">EM</span>`;
     }
 
-    // Each course keeps its own dedicated pdfUrl so PDFs never cross into another course.
+    // Only 'ncc' has pdfUrl set; all other courses keep their own isolated pdfUrl slot ("")
+    // so NCC PDF can never open inside Physics or any non-NCC course.
     const courseConfig = {
       ncc: {
         title: "NCC A, B, C Certificate",
         price: "₹49",
         pdfLabel: "📄 Chapter-Wise One-Liner PDF (NCC A, B & C)",
-        pdfUrl: "https://drive.google.com/file/d/1075cd6q7Zu6wYPOQlF4TOI6PqtBRbFM-/view?usp=drivesdk",
+        pdfUrl: NCC_ONLY_PDF_URL,
         sections: ["NCC 'A'", "NCC 'B'", "NCC 'C'"]
       },
       bihar: {
         title: "बिहार स्पेशल (Bihar Special)",
         price: "₹49",
-        pdfLabel: "📄 Bihar Special PDF",
+        pdfLabel: "📄 Bihar Special Chapter-Wise PDF",
         pdfUrl: "",
         sections: []
       },
       ugc: {
         title: "UGC NET JRF",
         price: "₹49",
-        pdfLabel: "📄 UGC NET JRF PDF",
+        pdfLabel: "📄 UGC NET JRF Chapter-Wise PDF",
         pdfUrl: "",
         sections: ["Paper 1 (General)", "Paper 2 (History)"]
       },
       science: {
         title: "सामान्य विज्ञान (General Science)",
         price: "₹49",
-        pdfLabel: "📄 General Science PDF",
+        pdfLabel: "📄 Physics / Science Chapter-Wise PDF",
         pdfUrl: "",
         sections: ["भौतिकी (Physics)", "रसायन विज्ञान (Chemistry)", "जीव विज्ञान (Biology)"]
       },
       social: {
         title: "सामाजिक अध्ययन (Social Studies)",
         price: "₹49",
-        pdfLabel: "📄 Social Studies PDF",
+        pdfLabel: "📄 Social Studies Chapter-Wise PDF",
         pdfUrl: "",
         sections: ["इतिहास (History)", "भूगोल (Geography)", "संविधान (Polity)", "अर्थशास्त्र (Economics)", "पर्यावरण अध्ययन (EVS)"]
       },
       aedo: {
         title: "BPSC AEDO Prelims",
         price: "₹49",
-        pdfLabel: "📄 BPSC AEDO PDF",
+        pdfLabel: "📄 BPSC AEDO Chapter-Wise PDF",
         pdfUrl: "",
         sections: []
       },
       arts: {
         title: "11th & 12th Arts (Bihar Board)",
         price: "₹49",
-        pdfLabel: "📄 11th & 12th Arts PDF",
+        pdfLabel: "📄 11th & 12th Arts Chapter-Wise PDF",
         pdfUrl: "",
         sections: [
           "इतिहास (History)",
@@ -804,63 +806,63 @@
       bihar_diploma: {
         title: "Bihar Diploma (Polytechnic)",
         price: "₹49",
-        pdfLabel: "📄 Bihar Diploma PDF",
+        pdfLabel: "📄 Bihar Diploma Chapter-Wise PDF",
         pdfUrl: "",
         sections: []
       },
       bihar_bed: {
         title: "Bihar B.Ed CET",
         price: "₹49",
-        pdfLabel: "📄 Bihar B.Ed CET PDF",
+        pdfLabel: "📄 Bihar B.Ed CET Chapter-Wise PDF",
         pdfUrl: "",
         sections: []
       },
       up_bed: {
         title: "UP B.Ed JEE",
         price: "₹49",
-        pdfLabel: "📄 UP B.Ed JEE PDF",
+        pdfLabel: "📄 UP B.Ed JEE Chapter-Wise PDF",
         pdfUrl: "",
         sections: []
       },
       bihar_stet: {
         title: "बिहार STET",
         price: "₹49",
-        pdfLabel: "📄 बिहार STET PDF",
+        pdfLabel: "📄 बिहार STET Chapter-Wise PDF",
         pdfUrl: "",
         sections: []
       },
       bpsc_tre: {
         title: "BPSC TRE",
         price: "₹49",
-        pdfLabel: "📄 BPSC TRE PDF",
+        pdfLabel: "📄 BPSC TRE Chapter-Wise PDF",
         pdfUrl: "",
         sections: []
       },
       bihar_daroga: {
         title: "बिहार दरोगा",
         price: "₹49",
-        pdfLabel: "📄 बिहार दरोगा PDF",
+        pdfLabel: "📄 बिहार दरोगा Chapter-Wise PDF",
         pdfUrl: "",
         sections: []
       },
       ctet: {
         title: "CTET",
         price: "₹49",
-        pdfLabel: "📄 CTET PDF",
+        pdfLabel: "📄 CTET Chapter-Wise PDF",
         pdfUrl: "",
         sections: []
       },
       up_deled: {
         title: "UP D.El.Ed",
         price: "₹49",
-        pdfLabel: "📄 UP D.El.Ed PDF",
+        pdfLabel: "📄 UP D.El.Ed Chapter-Wise PDF",
         pdfUrl: "",
         sections: []
       },
       bihar_deled: {
         title: "बिहार D.El.Ed",
         price: "₹49",
-        pdfLabel: "📄 बिहार D.El.Ed PDF",
+        pdfLabel: "📄 बिहार D.El.Ed Chapter-Wise PDF",
         pdfUrl: "",
         sections: []
       }
@@ -1027,6 +1029,18 @@
       const cfg = courseConfig[activeCourseId];
       if (!cfg) return;
 
+      // Guardrail: NCC_ONLY_PDF_URL may ONLY be opened when activeCourseId === "ncc"
+      if (optType === "pdf") {
+        if (activeCourseId === "ncc" && cfg.pdfUrl === NCC_ONLY_PDF_URL) {
+          window.open(NCC_ONLY_PDF_URL, "_blank", "noopener,noreferrer");
+        } else if (cfg.pdfUrl && activeCourseId !== "ncc") {
+          window.open(cfg.pdfUrl, "_blank", "noopener,noreferrer");
+        } else {
+          const topicLabel = selectedSubSection ? `${cfg.title} (${selectedSubSection})` : cfg.title;
+          alert(`${topicLabel} के लिए अभी कोई PDF लिंक नहीं जोड़ा गया है (NCC की PDF केवल NCC कोर्स में उपलब्ध है)।`);
+        }
+        return;
+      }
       if (optType === "all_access") {
         const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे ₹199 वाला All-Access Pass लेना है।");
         window.open("https://wa.me/" + EXAMMASTI_WHATSAPP + "?text=" + msg, "_blank", "noopener,noreferrer");
@@ -1036,14 +1050,6 @@
         const subText = selectedSubSection ? " (" + selectedSubSection + ")" : "";
         const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे " + cfg.title + subText + " का Paid कोर्स (₹49) लेना है।");
         window.open("https://wa.me/" + EXAMMASTI_WHATSAPP + "?text=" + msg, "_blank", "noopener,noreferrer");
-        return;
-      }
-      if (optType === "pdf") {
-        if (cfg.pdfUrl) {
-          window.open(cfg.pdfUrl, "_blank", "noopener,noreferrer");
-        } else {
-          alert(cfg.title + " का PDF लिंक अभी नहीं जोड़ा गया है। इस कोर्स का लिंक आने पर केवल इसी कोर्स में खुलेगा।");
-        }
         return;
       }
       alert(cfg.title + " की अध्ययन सामग्री जल्द अपडेट की जाएगी।");
