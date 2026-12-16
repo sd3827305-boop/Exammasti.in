@@ -52,13 +52,6 @@
     .brand-title span { color: #ea580c; }
     .brand-sub { font-size: 0.66rem; color: #64748b; font-weight: 600; }
 
-    .logo-all-access-mini {
-      background: #fffbeb; color: #92400e; border: 1.5px solid #f59e0b;
-      padding: 4px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 800;
-      cursor: pointer; white-space: nowrap;
-    }
-    .logo-all-access-mini:hover { background: #fef3c7; }
-
     .top-right { display: flex; align-items: center; gap: 6px; }
     .user-info {
       font-size: 0.76rem; font-weight: 700; color: #0f766e;
@@ -128,6 +121,33 @@
       font-size: 0.72rem; font-weight: 700; color: #ffffff;
       background: #ea580c; border: none; padding: 4px 10px;
       border-radius: 999px; cursor: pointer;
+    }
+
+    /* All-Access Pass Strip placed below Live Courses */
+    .below-live-pass-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b; border-radius: 18px; padding: 14px 16px;
+      margin: -8px 0 22px 0; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.16);
+    }
+    .below-live-pass-info { flex: 1; min-width: 200px; }
+    .below-live-pass-title {
+      font-size: 0.98rem; font-weight: 900; color: #92400e;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .off-badge-mini {
+      background: #dc2626; color: #ffffff; font-size: 0.68rem;
+      font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    }
+    .below-live-pass-sub {
+      font-size: 0.8rem; color: #78350f; font-weight: 700; margin-top: 3px;
+    }
+    .below-live-pass-btn {
+      background: linear-gradient(90deg, #d97706, #b45309);
+      color: #ffffff; border: none; padding: 10px 16px; border-radius: 12px;
+      font-weight: 800; font-size: 0.86rem; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(180, 83, 9, 0.28);
     }
 
     /* Courses Grid */
@@ -409,20 +429,17 @@
 </head>
 <body>
 
-  <!-- Top Navbar (Small All-Access button beside logo) -->
+  <!-- Top Navbar -->
   <div class="topbar">
-    <div style="display:flex; align-items:center; gap:8px;">
-      <a href="#" class="brand">
-        <div class="brand-logo-wrap" id="navLogoWrap">
-          <img src="logo.png" alt="Exammasti.in" onerror="renderFallbackLogo('navLogoWrap')" />
-        </div>
-        <div class="brand-text">
-          <div class="brand-title">Exammasti<span>.in</span></div>
-          <div class="brand-sub">Study Notes & PDFs</div>
-        </div>
-      </a>
-      <button type="button" class="logo-all-access-mini" onclick="triggerDirectAllAccess()">👑 All-Access ₹149</button>
-    </div>
+    <a href="#" class="brand">
+      <div class="brand-logo-wrap" id="navLogoWrap">
+        <img src="logo.png" alt="Exammasti.in" onerror="renderFallbackLogo('navLogoWrap')" />
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">Exammasti<span>.in</span></div>
+        <div class="brand-sub">Study Notes & PDFs</div>
+      </div>
+    </a>
     <div class="top-right">
       <div id="userPill" class="user-info"></div>
       <button id="loginBtn" onclick="openLoginModal()" style="background:#0f766e; color:#fff; border:none; padding:5px 12px; border-radius:999px; font-size:0.78rem; font-weight:700; cursor:pointer;">Login / Register</button>
@@ -573,6 +590,20 @@
           <p class="course-syllabus">सामान्य ज्ञान, हिंदी, रीजनिंग और विषय योग्यता के संपूर्ण नोट्स।</p>
           <button class="card-cta-btn">Open Course</button>
         </div>
+      </div>
+
+      <!-- All-Access ₹149 Box placed right below Live Courses -->
+      <div class="below-live-pass-box">
+        <div class="below-live-pass-info">
+          <div class="below-live-pass-title">
+            <span>👑 All-Access Pass — ₹149</span>
+            <span class="off-badge-mini">81% MEGA DISCOUNT</span>
+          </div>
+          <div class="below-live-pass-sub">
+            <span style="text-decoration:line-through; color:#94a3b8;">₹784</span> के बदले मात्र <strong>₹149</strong> में सभी कोर्सेज (1 साल वैलिडिटी)
+          </div>
+        </div>
+        <button type="button" class="below-live-pass-btn" onclick="triggerDirectAllAccess()">All-Access ₹149 लें →</button>
       </div>
 
       <div class="section-head">
