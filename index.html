@@ -293,6 +293,12 @@
     }
     .btn-action:hover:not(:disabled) { background: #115e59; }
     .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-share-result {
+      width: 100%; background: #25d366; color: #ffffff; border: none; padding: 11px 14px;
+      border-radius: 12px; font-weight: 800; font-size: 0.92rem; cursor: pointer;
+      margin-bottom: 10px; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.28);
+    }
+    .btn-share-result:hover { background: #1ebe5d; }
     .btn-secondary {
       width: 100%; background: #e2e8f0; color: #334155; border: none; padding: 11px 14px;
       border-radius: 12px; font-weight: 700; font-size: 0.92rem; cursor: pointer;
@@ -795,9 +801,10 @@
         <div id="quizModalOptions"></div>
       </div>
 
-      <!-- Final Result View (Shows score + ONLY wrong answers with detailed explanation) -->
+      <!-- Final Result View (Shows score + Share Result with Friends + ONLY wrong answers with detailed explanation) -->
       <div id="quizResultView" style="display:none;">
-        <div id="quizFinalSummary" style="background:#f0fdfa; border:1.5px solid #99f6e4; border-radius:14px; padding:14px; margin:10px 0 14px 0; text-align:center;"></div>
+        <div id="quizFinalSummary" style="background:#f0fdfa; border:1.5px solid #99f6e4; border-radius:14px; padding:14px; margin:10px 0 12px 0; text-align:center;"></div>
+        <button type="button" id="shareResultFriendsBtn" class="btn-share-result" onclick="shareQuizResultWithFriends()">📤 दोस्तों के साथ शेयर करें (Score + Website)</button>
         <div id="quizWrongReviewList"></div>
       </div>
 
@@ -902,7 +909,7 @@
 
       <div id="authMsgBox" class="auth-msg-box"></div>
 
-      <!-- 1. New Account Registration Form (Name, Mobile, Course, Password, Confirm Password) -->
+      <!-- 1. New Account Registration Form (Name, Mobile, Course Name Only, Password, Confirm Password) -->
       <form id="registerForm">
         <label for="pName">पूरा नाम (Full Name) *</label>
         <input type="text" id="pName" required placeholder="अपना पूरा नाम लिखें" />
@@ -913,11 +920,10 @@
         <label for="pExam">कोर्स / परीक्षा चुनें (Select Course) *</label>
         <select id="pExam" required>
           <option value="">-- अपनी परीक्षा / कोर्स चुनें --</option>
-          <option value="NCC A Certificate">NCC 'A' Certificate (₹49)</option>
-          <option value="NCC B Certificate">NCC 'B' Certificate (₹49)</option>
-          <option value="NCC C Certificate">NCC 'C' Certificate (₹49)</option>
-          <option value="NCC All Combo A+B+C">NCC All Combo — A, B & C Certificate (₹99)</option>
-          <option value="All-Access Pass (16 Courses)">All-Access Pass — सभी 16 कोर्सेज (₹149)</option>
+          <option value="NCC A Certificate">NCC 'A' Certificate</option>
+          <option value="NCC B Certificate">NCC 'B' Certificate</option>
+          <option value="NCC C Certificate">NCC 'C' Certificate</option>
+          <option value="NCC All Combo A+B+C">NCC All Combo — A, B & C Certificate</option>
           <option value="Bihar Special">Bihar Special</option>
           <option value="UGC NET JRF">UGC NET JRF</option>
           <option value="General Science">सामान्य विज्ञान (General Science)</option>
@@ -963,7 +969,7 @@
         </div>
       </form>
 
-      <!-- 3. Password Reset Form (Verify Mobile + Registered Name/Course, then Set & Confirm New Password) -->
+      <!-- 3. Password Reset Form (Verify Mobile + Registered Name, then Set & Confirm New Password) -->
       <form id="resetForm" style="display:none;">
         <label for="resetMob">रजिस्टर्ड मोबाइल नंबर *</label>
         <input type="tel" id="resetMob" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="अपना 10 अंकों का रजिस्टर्ड नंबर" />
@@ -991,12 +997,13 @@
   <script>
     const NCC_ONLY_PDF_URL = "https://drive.google.com/file/d/1075cd6q7Zu6wYPOQlF4TOI6PqtBRbFM-/view?usp=drivesdk";
     const EXAMMASTI_WHATSAPP = "919234004561";
+    const EXAMMASTI_SITE_URL = "https://exammasti.in";
 
     function openInfoModal(id) { document.getElementById(id).classList.add('show'); }
     function closeInfoModal(id) { document.getElementById(id).classList.remove('show'); }
 
     function shareWebsite() {
-      const shareData = { title: 'Exammasti.in', text: 'NCC, Bihar Special, BPSC, 11th-12th Arts aur B.Ed ke liye Study Notes & PDFs dekhein:', url: 'https://exammasti.in' };
+      const shareData = { title: 'Exammasti.in', text: 'NCC, Bihar Special, BPSC, 11th-12th Arts aur B.Ed ke liye Study Notes & PDFs dekhein:', url: EXAMMASTI_SITE_URL };
       if (navigator.share) navigator.share(shareData);
       else window.open('https://wa.me/?text=' + encodeURIComponent(shareData.text + ' ' + shareData.url), '_blank');
     }
@@ -1014,6 +1021,7 @@
     let bookmarks = loadBookmarks();
     let isResultShown = false;
     let activeScoring = { pos: 1, neg: 0, patternText: "" };
+    let lastResultSummary = { title: "Quiz", earned: 0, max: 0, total: 0, wrong: 0 };
 
     function loadBookmarks() {
       try { return JSON.parse(localStorage.getItem(BOOKMARK_KEY) || "[]"); }
@@ -1747,6 +1755,25 @@
       }
     }
 
+    function shareQuizResultWithFriends() {
+      const u = readUser();
+      const studentName = (u && u.name) ? u.name : "एक छात्र";
+      const shareText =
+        `🏆 ${studentName} ने Exammasti.in पर "${lastResultSummary.title}" क्विज़ हल किया!\n` +
+        `📊 स्कोर: ${lastResultSummary.earned} / ${lastResultSummary.max} अंक (कुल ${lastResultSummary.total} प्रश्न)\n` +
+        `आप भी प्रैक्टिस करें और नोट्स/PDF देखें: ${EXAMMASTI_SITE_URL}`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: "Exammasti.in — Quiz Result",
+          text: shareText,
+          url: EXAMMASTI_SITE_URL
+        }).catch(() => {});
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank", "noopener,noreferrer");
+      }
+    }
+
     function showFinalWrongOnlyResult() {
       isResultShown = true;
       updateBookmarkButton();
@@ -1785,6 +1812,14 @@
           `);
         }
       }
+
+      lastResultSummary = {
+        title: document.getElementById("quizModalTitle").textContent || "Quiz",
+        earned: formatScoreNumber(earnedMarks),
+        max: formatScoreNumber(maxMarks),
+        total,
+        wrong: wrongCount
+      };
 
       document.getElementById("quizModalScore").textContent = "अंक: " + formatScoreNumber(earnedMarks) + " / " + formatScoreNumber(maxMarks);
       document.getElementById("quizModalMeta").textContent = "अंतिम परिणाम • " + activeScoring.patternText;
