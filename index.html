@@ -283,6 +283,85 @@
     .sub-options {
       display: none; margin-top: 18px; padding-top: 16px; border-top: 2px dashed #99f6e4;
     }
+
+    /* New 2-Section Option Layout: Study Notes Material & Study Quiz Material */
+    .em-category-box {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+    .em-category-box.notes-box {
+      border-color: #99f6e4;
+    }
+    .em-category-box.quiz-box {
+      border-color: #fed7aa;
+    }
+    .em-category-header {
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .notes-header {
+      background: #f0fdfa;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+    }
+    .quiz-header {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+    }
+    .em-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .em-option-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .notes-btn {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+    }
+    .notes-btn:hover, .notes-btn:active {
+      background: #ccfbf1;
+      transform: scale(0.99);
+    }
+    .quiz-btn {
+      background: #fffaf5;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+    }
+    .quiz-btn:hover, .quiz-btn:active {
+      background: #ffedd5;
+      transform: scale(0.99);
+    }
+    .em-arrow {
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
     .option-pill {
       width: 100%; background: #f0fdfa; border: 1px solid #99f6e4;
       color: #0f766e; padding: 13px 15px; border-radius: 14px; font-weight: 700;
@@ -822,20 +901,62 @@
 
       <div id="subSectionsContainer"></div>
 
+      <!-- Updated 2-Category Option Selector (सभी कोर्सेज के लिए) -->
       <div id="optionSelector" class="sub-options">
-        <h4 id="selectorHeader" style="color: #0f766e; margin-bottom: 10px; font-size: 0.96rem;">अध्ययन विकल्प चुनें:</h4>
-        <button id="coursePdfBtn" class="option-pill" onclick="triggerOptionAction('pdf')">
-          <span id="coursePdfLabel">📄 Chapter-Wise PDF</span> <span>→</span>
-        </button>
-        <button id="courseNotesBtn" class="option-pill" onclick="triggerOptionAction('notes')">
-          <span>📖 Study Notes & Material</span> <span>→</span>
-        </button>
-        <button id="topicQuizBtn" class="option-pill" onclick="triggerOptionAction('topic_quiz')">
-          <span>🎯 Topic Wise Quiz</span> <span>→</span>
-        </button>
-        <button id="allMixQuizBtn" class="option-pill" onclick="triggerOptionAction('all_mix_quiz')">
-          <span>⚡ All Mix Quiz</span> <span>→</span>
-        </button>
+        <h4 id="selectorHeader" style="color: #0f766e; margin-bottom: 12px; font-size: 0.96rem;">अध्ययन विकल्प चुनें:</h4>
+
+        <!-- भाग 1: Study Notes Material (PDF) -->
+        <div class="em-category-box notes-box">
+          <div class="em-category-header notes-header">
+            <span>📚 Study Notes Material (PDF)</span>
+            <span style="font-size:0.74rem;">4 विकल्प</span>
+          </div>
+          <div class="em-btn-list">
+            <button type="button" class="em-option-btn notes-btn" onclick="triggerOptionAction('theory_pdf')">
+              <span>📖 Chapter-Wise Theory PDF</span>
+              <span class="em-arrow">→</span>
+            </button>
+            <button type="button" class="em-option-btn notes-btn" onclick="triggerOptionAction('oneliner_pdf')">
+              <span id="coursePdfLabel">📄 Chapter-Wise One-Liner PDF</span>
+              <span class="em-arrow">→</span>
+            </button>
+            <button type="button" class="em-option-btn notes-btn" onclick="triggerOptionAction('pyq_pdf')">
+              <span>📝 Previous Year Questions (PDF)</span>
+              <span class="em-arrow">→</span>
+            </button>
+            <button type="button" class="em-option-btn notes-btn" onclick="triggerOptionAction('model_pdf')">
+              <span>📑 Model Papers (PDF)</span>
+              <span class="em-arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- भाग 2: Study Quiz Material (MCQ) -->
+        <div class="em-category-box quiz-box">
+          <div class="em-category-header quiz-header">
+            <span>🎯 Study Quiz Material (MCQ)</span>
+            <span style="font-size:0.74rem;">4 विकल्प</span>
+          </div>
+          <div class="em-btn-list">
+            <button type="button" class="em-option-btn quiz-btn" onclick="triggerOptionAction('topic_quiz')">
+              <span>🎯 Topic Wise Quiz (MCQ)</span>
+              <span class="em-arrow">→</span>
+            </button>
+            <button type="button" class="em-option-btn quiz-btn" onclick="triggerOptionAction('all_mix_quiz')">
+              <span>⚡ All Mix Quiz (MCQ)</span>
+              <span class="em-arrow">→</span>
+            </button>
+            <button type="button" class="em-option-btn quiz-btn" onclick="triggerOptionAction('pyq_quiz')">
+              <span>🕒 Previous Year Questions (MCQ)</span>
+              <span class="em-arrow">→</span>
+            </button>
+            <button type="button" class="em-option-btn quiz-btn" onclick="triggerOptionAction('model_quiz')">
+              <span>🏆 Model Papers (MCQ)</span>
+              <span class="em-arrow">→</span>
+            </button>
+          </div>
+        </div>
+
         <button id="nccComboBtn" class="option-pill combo-pill" style="display:none;" onclick="triggerOptionAction('ncc_combo')">
           <span>🎖️ NCC All Combo Course (A, B & C Certificate — ₹99 • ₹48 की बचत)</span> <span>→</span>
         </button>
@@ -877,7 +998,7 @@
         <div id="quizModalOptions"></div>
       </div>
 
-      <!-- Final Result View (Shows score + Time Taken + Correct / Wrong / Skipped separately + Negative Marking Advice + Share Result + Review) -->
+      <!-- Final Result View -->
       <div id="quizResultView" style="display:none;">
         <div id="quizFinalSummary" style="background:#f0fdfa; border:1.5px solid #99f6e4; border-radius:14px; padding:14px; margin:10px 0 12px 0; text-align:center;"></div>
         <button type="button" id="shareResultFriendsBtn" class="btn-share-result" onclick="shareQuizResultWithFriends()">📤 दोस्तों के साथ शेयर करें (Score + Website)</button>
@@ -1129,7 +1250,6 @@
 
       if (quizMaxSeconds > 0) {
         pill.textContent = `⏱️ ${formatTimerText(quizElapsedSeconds)} / ${formatTimerText(quizMaxSeconds)}`;
-        // Aakhiri 5 minute (300 sec) bachne par red alert
         pill.classList.toggle("danger", (quizMaxSeconds - quizElapsedSeconds) <= 300);
       } else {
         pill.textContent = "⏱️ " + formatTimerText(quizElapsedSeconds);
@@ -1240,7 +1360,7 @@
           return {
             pos: 2,
             neg: 0,
-            maxSeconds: 3 * 60 * 60, // 3 घंटे
+            maxSeconds: 3 * 60 * 60,
             patternText: "NCC 'A': +2 अंक, कोई माइनस मार्किंग नहीं (परीक्षा पैटर्न: 175 प्रश्न, 3 घंटे)"
           };
         }
@@ -1248,14 +1368,14 @@
           return {
             pos: 2,
             neg: 0.50,
-            maxSeconds: 2 * 60 * 60, // 2 घंटे
+            maxSeconds: 2 * 60 * 60,
             patternText: "NCC 'C': +2 अंक, -0.50 माइनस मार्किंग (परीक्षा पैटर्न: 175 प्रश्न, 2 घंटे)"
           };
         }
         return {
           pos: 2,
           neg: 0.50,
-          maxSeconds: 3 * 60 * 60, // 3 घंटे
+          maxSeconds: 3 * 60 * 60,
           patternText: "NCC 'B': +2 अंक, -0.50 माइनस मार्किंग (परीक्षा पैटर्न: 175 प्रश्न, 3 घंटे)"
         };
       }
@@ -1272,48 +1392,69 @@
         price: "₹49 (अलग-अलग) • ₹99 All Combo",
         pdfLabel: "📄 Chapter-Wise One-Liner PDF (NCC A, B & C)",
         pdfUrl: NCC_ONLY_PDF_URL,
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: ["NCC 'A'", "NCC 'B'", "NCC 'C'"]
       },
       bihar: {
         title: "बिहार स्पेशल (Bihar Special)",
         price: "₹49",
-        pdfLabel: "📄 Bihar Special Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: []
       },
       ugc: {
         title: "UGC NET JRF",
         price: "₹49",
-        pdfLabel: "📄 UGC NET JRF Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: ["Paper 1 (General)", "Paper 2 (History)"]
       },
       science: {
         title: "सामान्य विज्ञान (General Science)",
         price: "₹49",
-        pdfLabel: "📄 Physics / Science Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: ["भौतिकी (Physics)", "रसायन विज्ञान (Chemistry)", "जीव विज्ञान (Biology)"]
       },
       social: {
         title: "सामाजिक अध्ययन (Social Studies)",
         price: "₹49",
-        pdfLabel: "📄 Social Studies Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: ["इतिहास (History)", "भूगोल (Geography)", "संविधान (Polity)", "अर्थशास्त्र (Economics)", "पर्यावरण अध्ययन (EVS)"]
       },
       aedo: {
         title: "BPSC AEDO Prelims",
         price: "₹49",
-        pdfLabel: "📄 BPSC AEDO Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: []
       },
       arts: {
         title: "11th & 12th Arts (Bihar Board)",
         price: "₹49",
-        pdfLabel: "📄 11th & 12th Arts Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: [
           "इतिहास (History)",
           "भूगोल (Geography)",
@@ -1330,64 +1471,91 @@
       bihar_diploma: {
         title: "Bihar Diploma (Polytechnic)",
         price: "₹49",
-        pdfLabel: "📄 Bihar Diploma Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: []
       },
       bihar_bed: {
         title: "Bihar B.Ed CET",
         price: "₹49",
-        pdfLabel: "📄 Bihar B.Ed CET Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: []
       },
       up_bed: {
         title: "UP B.Ed JEE",
         price: "₹49",
-        pdfLabel: "📄 UP B.Ed JEE Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: []
       },
       bihar_stet: {
         title: "बिहार STET",
         price: "₹49",
-        pdfLabel: "📄 बिहार STET Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: []
       },
       bpsc_tre: {
         title: "BPSC TRE",
         price: "₹49",
-        pdfLabel: "📄 BPSC TRE Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: []
       },
       bihar_daroga: {
         title: "बिहार दरोगा",
         price: "₹49",
-        pdfLabel: "📄 बिहार दरोगा Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: []
       },
       ctet: {
         title: "CTET",
         price: "₹49",
-        pdfLabel: "📄 CTET Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: []
       },
       up_deled: {
         title: "UP D.El.Ed",
         price: "₹49",
-        pdfLabel: "📄 UP D.El.Ed Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: []
       },
       bihar_deled: {
         title: "बिहार D.El.Ed",
         price: "₹49",
-        pdfLabel: "📄 बिहार D.El.Ed Chapter-Wise PDF",
+        pdfLabel: "📄 Chapter-Wise One-Liner PDF",
         pdfUrl: "",
+        theoryPdfUrl: "",
+        pyqPdfUrl: "",
+        modelPdfUrl: "",
         sections: []
       }
     };
@@ -1465,7 +1633,8 @@
       document.getElementById("coursesWrapper").style.display = "none";
       document.getElementById("dashTitle").textContent = cfg.title;
       document.getElementById("dashPriceChip").textContent = "Course Fee: " + cfg.price;
-      document.getElementById("coursePdfLabel").textContent = cfg.pdfLabel || "📄 Chapter-Wise PDF";
+      const pdfLbl = document.getElementById("coursePdfLabel");
+      if (pdfLbl) pdfLbl.textContent = cfg.pdfLabel || "📄 Chapter-Wise One-Liner PDF";
 
       document.getElementById("paidCardSubtext").textContent = (cId === "ncc")
         ? "₹49 अलग / ₹99 All Combo / ₹149 All-Access"
@@ -1713,6 +1882,8 @@
     function resolveStrictQuestions(courseId, subSec, modeType) {
       const setBanks = window.EXAMMASTI_SET_BANKS || {};
       const topicBanks = window.EXAMMASTI_TOPIC_BANKS || {};
+      const pyqBanks = window.EXAMMASTI_PYQ_BANKS || {};
+      const modelBanks = window.EXAMMASTI_MODEL_BANKS || {};
       const qBank = window.EXAMMASTI_QUESTIONS || {};
 
       const normalize = (arr) => Array.isArray(arr)
@@ -1743,6 +1914,20 @@
       };
 
       const targetKey = subSec ? (subKeyMap[subSec] || courseId) : courseId;
+
+      if (modeType === "pyq_quiz") {
+        if (Array.isArray(pyqBanks[targetKey]) && pyqBanks[targetKey].length > 0) {
+          return normalize(pyqBanks[targetKey]);
+        }
+        return [];
+      }
+
+      if (modeType === "model_quiz") {
+        if (Array.isArray(modelBanks[targetKey]) && modelBanks[targetKey].length > 0) {
+          return normalize(modelBanks[targetKey]);
+        }
+        return [];
+      }
 
       if (modeType === "topic_quiz") {
         if (setBanks[targetKey] && typeof setBanks[targetKey] === "object") {
@@ -1875,7 +2060,6 @@
           else if (i === chosen && chosen !== item.ans) btn.classList.add("wrong");
         } else {
           btn.onclick = () => {
-            // एक बार टच करने पर तुरंत लॉक हो जाए (दोबारा नहीं बदलेगा)
             if (userAnswers[quizIdx] !== null && userAnswers[quizIdx] !== undefined) return;
             userAnswers[quizIdx] = i;
             renderQuizStep();
@@ -2068,18 +2252,17 @@
       const idTag = u ? ` (ID: ${u.mobile} • ${u.name})` : "";
       if (!cfg) return;
 
-      // Guardrail: NCC_ONLY_PDF_URL may ONLY be opened when activeCourseId === "ncc"
-      if (optType === "pdf") {
-        if (activeCourseId === "ncc" && cfg.pdfUrl === NCC_ONLY_PDF_URL) {
-          window.open(NCC_ONLY_PDF_URL, "_blank", "noopener,noreferrer");
-        } else if (cfg.pdfUrl && activeCourseId !== "ncc") {
-          window.open(cfg.pdfUrl, "_blank", "noopener,noreferrer");
-        } else {
-          const topicLabel = selectedSubSection ? `${cfg.title} (${selectedSubSection})` : cfg.title;
-          alert(`${topicLabel} के लिए अभी कोई PDF लिंक नहीं जोड़ा गया है (NCC की PDF केवल NCC कोर्स में उपलब्ध है)।`);
-        }
-        return;
-      }
+      const optLabels = {
+        theory_pdf: "Chapter-Wise Theory PDF",
+        oneliner_pdf: "Chapter-Wise One-Liner PDF",
+        pyq_pdf: "Previous Year Questions (PDF)",
+        model_pdf: "Model Papers (PDF)",
+        topic_quiz: "Topic Wise Quiz (MCQ)",
+        all_mix_quiz: "All Mix Quiz (MCQ)",
+        pyq_quiz: "Previous Year Questions (MCQ)",
+        model_quiz: "Model Papers (MCQ)"
+      };
+
       if (optType === "ncc_combo") {
         const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे NCC All Combo Course (A, B & C Certificate) ₹99 में लेना है।" + idTag);
         window.open("https://wa.me/" + EXAMMASTI_WHATSAPP + "?text=" + msg, "_blank", "noopener,noreferrer");
@@ -2090,25 +2273,54 @@
         window.open("https://wa.me/" + EXAMMASTI_WHATSAPP + "?text=" + msg, "_blank", "noopener,noreferrer");
         return;
       }
+
+      // Paid Mode: Send WhatsApp request for ₹49 course
       if (selectedMode === "paid") {
         const subText = selectedSubSection ? " (" + selectedSubSection + ")" : "";
-        const optLabel = optType === "topic_quiz" ? " - Topic Wise Quiz" : (optType === "all_mix_quiz" ? " - All Mix Quiz" : "");
+        const optLabel = optLabels[optType] ? " - " + optLabels[optType] : "";
         const msg = encodeURIComponent("नमस्ते Exammasti.in, मुझे " + cfg.title + subText + optLabel + " का Paid कोर्स (₹49) लेना है।" + idTag);
         window.open("https://wa.me/" + EXAMMASTI_WHATSAPP + "?text=" + msg, "_blank", "noopener,noreferrer");
         return;
       }
 
       const topicLabel = selectedSubSection ? `${cfg.title} (${selectedSubSection})` : cfg.title;
-      const spec = getScoringSpec(activeCourseId, selectedSubSection);
-      if (optType === "topic_quiz") {
-        const list = resolveStrictQuestions(activeCourseId, selectedSubSection, "topic_quiz");
-        launchQuizModal(topicLabel + " — Topic Wise Quiz", list, spec);
-      } else if (optType === "all_mix_quiz") {
-        const list = resolveStrictQuestions(activeCourseId, selectedSubSection, "all_mix_quiz");
-        launchQuizModal(topicLabel + " — All Mix Quiz", list, spec);
-      } else {
-        alert(`${topicLabel} की अध्ययन सामग्री जल्द अपडेट की जाएगी।`);
+
+      // Free Mode — Study Notes Material (PDF)
+      if (optType === "oneliner_pdf") {
+        if (activeCourseId === "ncc" && cfg.pdfUrl === NCC_ONLY_PDF_URL) {
+          window.open(NCC_ONLY_PDF_URL, "_blank", "noopener,noreferrer");
+        } else if (cfg.pdfUrl && activeCourseId !== "ncc") {
+          window.open(cfg.pdfUrl, "_blank", "noopener,noreferrer");
+        } else {
+          alert(`${topicLabel} का Chapter-Wise One-Liner PDF जल्द अपडेट किया जाएगा।`);
+        }
+        return;
       }
+      if (optType === "theory_pdf") {
+        if (cfg.theoryPdfUrl) window.open(cfg.theoryPdfUrl, "_blank", "noopener,noreferrer");
+        else alert(`${topicLabel} का Chapter-Wise Theory PDF जल्द अपडेट किया जाएगा।`);
+        return;
+      }
+      if (optType === "pyq_pdf") {
+        if (cfg.pyqPdfUrl) window.open(cfg.pyqPdfUrl, "_blank", "noopener,noreferrer");
+        else alert(`${topicLabel} का Previous Year Questions (PDF) जल्द अपडेट किया जाएगा।`);
+        return;
+      }
+      if (optType === "model_pdf") {
+        if (cfg.modelPdfUrl) window.open(cfg.modelPdfUrl, "_blank", "noopener,noreferrer");
+        else alert(`${topicLabel} का Model Papers (PDF) जल्द अपडेट किया जाएगा।`);
+        return;
+      }
+
+      // Free Mode — Study Quiz Material (MCQ)
+      const spec = getScoringSpec(activeCourseId, selectedSubSection);
+      if (optType === "topic_quiz" || optType === "all_mix_quiz" || optType === "pyq_quiz" || optType === "model_quiz") {
+        const list = resolveStrictQuestions(activeCourseId, selectedSubSection, optType);
+        launchQuizModal(topicLabel + " — " + optLabels[optType], list, spec);
+        return;
+      }
+
+      alert(`${topicLabel} की अध्ययन सामग्री जल्द अपडेट की जाएगी।`);
     }
 
     initApp();
