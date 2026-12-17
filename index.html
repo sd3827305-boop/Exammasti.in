@@ -858,7 +858,7 @@
   <!-- Interactive Quiz Modal -->
   <div id="quizModalOverlay" class="quiz-modal-overlay">
     <div class="quiz-modal-box">
-      <!-- Top Header with Back Button + Countdown Timer -->
+      <!-- Top Header with Back Button + Sidha Timer -->
       <div class="quiz-header-row">
         <button type="button" id="quizExitBackBtn" class="quiz-exit-back-btn" onclick="closeQuizModal()">← Back</button>
         <span id="quizTimerPill" class="quiz-timer-pill">⏱️ 00:00</span>
@@ -877,7 +877,7 @@
         <div id="quizModalOptions"></div>
       </div>
 
-      <!-- Final Result View (Shows score + Correct / Wrong / Skipped separately + Share Result + Review) -->
+      <!-- Final Result View (Shows score + Time Taken + Correct / Wrong / Skipped separately + Negative Marking Advice + Share Result + Review) -->
       <div id="quizResultView" style="display:none;">
         <div id="quizFinalSummary" style="background:#f0fdfa; border:1.5px solid #99f6e4; border-radius:14px; padding:14px; margin:10px 0 12px 0; text-align:center;"></div>
         <button type="button" id="shareResultFriendsBtn" class="btn-share-result" onclick="shareQuizResultWithFriends()">📤 दोस्तों के साथ शेयर करें (Score + Website)</button>
@@ -1097,12 +1097,13 @@
     let userAnswers = [];
     let bookmarks = loadBookmarks();
     let isResultShown = false;
-    let activeScoring = { pos: 1, neg: 0, patternText: "" };
-    let lastResultSummary = { title: "Quiz", earned: 0, max: 0, total: 0, correct: 0, wrong: 0, skipped: 0 };
+    let activeScoring = { pos: 1, neg: 0, maxSeconds: 0, patternText: "" };
+    let lastResultSummary = { title: "Quiz", earned: 0, max: 0, total: 0, correct: 0, wrong: 0, skipped: 0, timeTaken: "00:00" };
 
-    // Quiz Countdown Timer State
+    // Quiz Stopwatch (Sidha Timer) with NCC 2h / 3h Exam Limit
     let quizTimerInterval = null;
-    let quizRemainingSeconds = 0;
+    let quizElapsedSeconds = 0;
+    let quizMaxSeconds = 0;
 
     function formatTimerText(sec) {
       const safeSec = Math.max(0, sec);
@@ -1125,20 +1126,28 @@
     function updateTimerDisplay() {
       const pill = document.getElementById("quizTimerPill");
       if (!pill) return;
-      pill.textContent = "⏱️ " + formatTimerText(quizRemainingSeconds);
-      pill.classList.toggle("danger", quizRemainingSeconds <= 60);
+
+      if (quizMaxSeconds > 0) {
+        pill.textContent = `⏱️ ${formatTimerText(quizElapsedSeconds)} / ${formatTimerText(quizMaxSeconds)}`;
+        // Aakhiri 5 minute (300 sec) bachne par red alert
+        pill.classList.toggle("danger", (quizMaxSeconds - quizElapsedSeconds) <= 300);
+      } else {
+        pill.textContent = "⏱️ " + formatTimerText(quizElapsedSeconds);
+        pill.classList.remove("danger");
+      }
     }
 
-    function startQuizTimer(totalQuestions) {
+    function startQuizTimer(maxSec) {
       clearQuizTimer();
-      // प्रति प्रश्न 45 सेकंड, कम से कम 5 मिनट (300 सेकंड)
-      quizRemainingSeconds = Math.max(300, totalQuestions * 45);
+      quizElapsedSeconds = 0;
+      quizMaxSeconds = maxSec || 0;
       updateTimerDisplay();
 
       quizTimerInterval = setInterval(() => {
-        quizRemainingSeconds--;
+        quizElapsedSeconds++;
         updateTimerDisplay();
-        if (quizRemainingSeconds <= 0) {
+
+        if (quizMaxSeconds > 0 && quizElapsedSeconds >= quizMaxSeconds) {
           clearQuizTimer();
           if (!isResultShown) {
             showFinalWrongOnlyResult(true);
@@ -1231,6 +1240,7 @@
           return {
             pos: 2,
             neg: 0,
+            maxSeconds: 3 * 60 * 60, // 3 घंटे
             patternText: "NCC 'A': +2 अंक, कोई माइनस मार्किंग नहीं (परीक्षा पैटर्न: 175 प्रश्न, 3 घंटे)"
           };
         }
@@ -1238,16 +1248,18 @@
           return {
             pos: 2,
             neg: 0.50,
+            maxSeconds: 2 * 60 * 60, // 2 घंटे
             patternText: "NCC 'C': +2 अंक, -0.50 माइनस मार्किंग (परीक्षा पैटर्न: 175 प्रश्न, 2 घंटे)"
           };
         }
         return {
           pos: 2,
           neg: 0.50,
+          maxSeconds: 3 * 60 * 60, // 3 घंटे
           patternText: "NCC 'B': +2 अंक, -0.50 माइनस मार्किंग (परीक्षा पैटर्न: 175 प्रश्न, 3 घंटे)"
         };
       }
-      return { pos: 1, neg: 0, patternText: "प्रति प्रश्न +1 अंक" };
+      return { pos: 1, neg: 0, maxSeconds: 0, patternText: "प्रति प्रश्न +1 अंक" };
     }
 
     function formatScoreNumber(val) {
@@ -1817,7 +1829,7 @@
         alert(title + " के प्रश्न अभी questions.js में उपलब्ध नहीं हैं।");
         return;
       }
-      activeScoring = scoringSpec || { pos: 1, neg: 0, patternText: "प्रति प्रश्न +1 अंक" };
+      activeScoring = scoringSpec || { pos: 1, neg: 0, maxSeconds: 0, patternText: "प्रति प्रश्न +1 अंक" };
       quizQueue = questionsList.slice();
       quizIdx = 0;
       userAnswers = new Array(quizQueue.length).fill(null);
@@ -1828,7 +1840,7 @@
       document.getElementById("quizResultView").style.display = "none";
       document.getElementById("quizModalOverlay").classList.add("show");
       history.pushState({ page: "quiz" }, "");
-      startQuizTimer(quizQueue.length);
+      startQuizTimer(activeScoring.maxSeconds || 0);
       renderQuizStep();
     }
 
@@ -1905,7 +1917,7 @@
       const studentName = (u && u.name) ? u.name : "एक छात्र";
       const shareText =
         `🏆 ${studentName} ने Exammasti.in पर "${lastResultSummary.title}" क्विज़ हल किया!\n` +
-        `📊 स्कोर: ${lastResultSummary.earned} / ${lastResultSummary.max} अंक (कुल ${lastResultSummary.total} प्रश्न)\n` +
+        `📊 स्कोर: ${lastResultSummary.earned} / ${lastResultSummary.max} अंक (कुल ${lastResultSummary.total} प्रश्न • ⏱️ समय: ${lastResultSummary.timeTaken})\n` +
         `✅ सही: ${lastResultSummary.correct} | ❌ ग़लत: ${lastResultSummary.wrong} | ⏭️ छूटा हुआ: ${lastResultSummary.skipped}\n` +
         `आप भी प्रैक्टिस करें और नोट्स/PDF देखें: ${EXAMMASTI_SITE_URL}`;
 
@@ -1928,6 +1940,7 @@
       const total = quizQueue.length;
       const maxMarks = total * activeScoring.pos;
       const earnedMarks = computeCurrentScore();
+      const elapsedFormatted = formatTimerText(quizElapsedSeconds);
 
       let correctCount = 0;
       let wrongCount = 0;
@@ -1966,6 +1979,9 @@
           const penaltyNote = (activeScoring.neg > 0)
             ? ` (माइनस मार्किंग: -${formatScoreNumber(activeScoring.neg)} अंक)`
             : "";
+          const negAdviceHtml = (activeScoring.neg > 0)
+            ? `<div style="margin-top:6px; color:#b91c1c; font-weight:700; font-size:0.82rem;">⚠️ ध्यान दें: इस ग़लत उत्तर के कारण नेगेटिव मार्किंग से आपके -${formatScoreNumber(activeScoring.neg)} अंक कटे हैं। आगे से ऐसी ग़लती न करें और पक्का उत्तर पता होने पर ही टिक करें।</div>`
+            : "";
           const expText = qItem.exp
             ? qItem.exp
             : "यह प्रश्न ग़लत हुआ है; सही विकल्प (" + rightOptLabel + ") के अनुसार इस विषय का नियम दोहराएँ।";
@@ -1975,7 +1991,10 @@
               <div class="wrong-review-q">प्रश्न ${i + 1}: ${qItem.q}</div>
               <div class="wrong-review-ans">आपका उत्तर: ${userOptLabel}${penaltyNote}</div>
               <div class="wrong-review-right">सही उत्तर: ${rightOptLabel}</div>
-              <div class="wrong-review-exp"><strong>गलती की व्याख्या:</strong> ${expText}</div>
+              <div class="wrong-review-exp">
+                <strong>गलती की व्याख्या:</strong> ${expText}
+                ${negAdviceHtml}
+              </div>
             </div>
           `);
         }
@@ -1988,8 +2007,14 @@
         total,
         correct: correctCount,
         wrong: wrongCount,
-        skipped: skippedCount
+        skipped: skippedCount,
+        timeTaken: elapsedFormatted
       };
+
+      const totalNegMarks = Number((wrongCount * activeScoring.neg).toFixed(2));
+      const negSummaryBanner = (activeScoring.neg > 0 && wrongCount > 0)
+        ? `<div style="margin-top:10px; background:#fee2e2; border:1px solid #fca5a5; color:#991b1b; padding:8px 10px; border-radius:10px; font-size:0.82rem; font-weight:800;">⚠️ नेगेटिव मार्किंग से कुल -${formatScoreNumber(totalNegMarks)} अंक कटे हैं। आगे से ग़लती न करें, ध्यान दें!</div>`
+        : "";
 
       document.getElementById("quizModalScore").textContent = "अंक: " + formatScoreNumber(earnedMarks) + " / " + formatScoreNumber(maxMarks);
       document.getElementById("quizModalMeta").textContent = (isTimeUp ? "⏰ समय समाप्त! " : "") + "अंतिम परिणाम • " + activeScoring.patternText;
@@ -1997,9 +2022,9 @@
       document.getElementById("quizResultView").style.display = "block";
 
       document.getElementById("quizFinalSummary").innerHTML = `
-        ${isTimeUp ? '<div style="color:#dc2626; font-size:0.84rem; font-weight:800; margin-bottom:4px;">⏰ समय समाप्त होने पर क्विज़ अपने आप सबमिट हो गया</div>' : ''}
+        ${isTimeUp ? '<div style="color:#dc2626; font-size:0.84rem; font-weight:800; margin-bottom:4px;">⏰ परीक्षा का निर्धारित समय समाप्त होने पर क्विज़ अपने आप सबमिट हो गया</div>' : ''}
         <div style="font-size:1.15rem; font-weight:800; color:#0f766e;">🏆 आपका स्कोर: ${formatScoreNumber(earnedMarks)} / ${formatScoreNumber(maxMarks)} अंक</div>
-        <div style="font-size:0.82rem; color:#475569; margin-top:2px; font-weight:700;">कुल प्रश्न: ${total}</div>
+        <div style="font-size:0.82rem; color:#475569; margin-top:2px; font-weight:700;">कुल प्रश्न: ${total} • ⏱️ लगा समय: ${elapsedFormatted}</div>
         <div class="result-stats-grid">
           <div class="stat-card correct">
             <span class="stat-num">✅ ${correctCount}</span>
@@ -2014,6 +2039,7 @@
             <span class="stat-lbl">छूटा हुआ (Skipped)</span>
           </div>
         </div>
+        ${negSummaryBanner}
       `;
 
       const listEl = document.getElementById("quizWrongReviewList");
