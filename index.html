@@ -249,6 +249,19 @@
       color: #b45309; font-size: 1.15rem; font-weight: 900;
     }
 
+    /* Paid Course 24-Hour Support & Refund Notice Box */
+    .paid-policy-notice {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 4px solid #0f766e;
+      border-radius: 14px; padding: 12px 14px; margin-top: 16px;
+      font-size: 0.82rem; color: #334155; line-height: 1.55;
+    }
+    .paid-policy-notice h4 {
+      color: #0f766e; font-size: 0.88rem; font-weight: 800; margin-bottom: 6px;
+    }
+    .paid-policy-notice ul { padding-left: 18px; margin: 0; }
+    .paid-policy-notice li { margin-bottom: 5px; }
+    .paid-policy-notice a { color: #0f766e; font-weight: 700; text-decoration: underline; }
+
     .category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .cat-card {
       background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 14px 10px;
@@ -362,9 +375,27 @@
     }
     .quiz-modal-overlay.show { display: flex; }
     .quiz-modal-box {
-      background: #ffffff; width: 100%; max-width: 540px; max-height: 88vh;
+      background: #ffffff; width: 100%; max-width: 540px; max-height: 90vh;
       overflow-y: auto; border-radius: 22px; padding: 20px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .quiz-header-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; gap: 8px; flex-wrap: wrap;
+    }
+    .quiz-exit-back-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+      border-radius: 999px; padding: 5px 12px; font-size: 0.78rem;
+      font-weight: 800; cursor: pointer;
+    }
+    .quiz-exit-back-btn:hover { background: #e2e8f0; }
+    .quiz-timer-pill {
+      background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe;
+      padding: 4px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+    }
+    .quiz-timer-pill.danger {
+      background: #fee2e2; color: #dc2626; border-color: #fca5a5;
     }
     .quiz-top-bar {
       display: flex; justify-content: space-between; align-items: center;
@@ -393,20 +424,50 @@
       width: 100%; text-align: left; padding: 10px 14px; margin-bottom: 8px;
       border-radius: 12px; border: 1.5px solid #cbd5e1; background: #f8fafc;
       font-size: 0.9rem; font-weight: 700; color: #1e293b; cursor: pointer;
+      transition: all 0.15s;
     }
     .quiz-opt-btn:hover:not(:disabled) { border-color: #0f766e; background: #f0fdfa; }
-    .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
-    .quiz-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .quiz-opt-btn:disabled { cursor: not-allowed; }
+    .quiz-opt-btn.locked { opacity: 0.92; }
+    .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+    .quiz-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 
-    /* Final Wrong-Answer Review Box */
+    /* Result Breakdown Stat Cards (Correct / Wrong / Skipped) */
+    .result-stats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      border-radius: 12px; padding: 10px 6px; text-align: center;
+      font-weight: 800; border: 1.5px solid transparent;
+    }
+    .stat-card .stat-num { font-size: 1.25rem; display: block; line-height: 1.2; }
+    .stat-card .stat-lbl { font-size: 0.74rem; display: block; margin-top: 2px; }
+    .stat-card.correct { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .stat-card.wrong { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .stat-card.skipped { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+
+    /* Final Review Boxes */
+    .review-section-title {
+      font-size: 0.9rem; font-weight: 800; margin: 14px 0 8px 0;
+      padding: 6px 10px; border-radius: 8px;
+    }
+    .review-section-title.wrong-head { background: #fee2e2; color: #991b1b; }
+    .review-section-title.skipped-head { background: #fef3c7; color: #92400e; }
+
     .wrong-review-card {
       background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 14px;
       padding: 12px 14px; margin-bottom: 10px; text-align: left;
     }
+    .skipped-review-card {
+      background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 10px; text-align: left;
+    }
     .wrong-review-q { font-weight: 800; color: #0f172a; font-size: 0.92rem; margin-bottom: 6px; }
     .wrong-review-ans { font-size: 0.84rem; color: #be123c; font-weight: 700; margin-bottom: 4px; }
+    .skipped-review-ans { font-size: 0.84rem; color: #b45309; font-weight: 700; margin-bottom: 4px; }
     .wrong-review-right { font-size: 0.84rem; color: #15803d; font-weight: 700; margin-bottom: 6px; }
-    .wrong-review-exp { font-size: 0.84rem; color: #334155; background: #ffffff; padding: 8px 10px; border-radius: 8px; border: 1px solid #ffe4e6; }
+    .wrong-review-exp { font-size: 0.84rem; color: #334155; background: #ffffff; padding: 8px 10px; border-radius: 8px; border: 1px solid #e2e8f0; }
 
     /* Follow Us Horizontal Bar */
     .follow-box {
@@ -782,12 +843,27 @@
           <span>👑 All-Access Pass (सभी 16 कोर्सेज — ₹149 • 81% OFF)</span> <span>→</span>
         </button>
       </div>
+
+      <!-- Paid Course Refund & 24-Hour Support Policy Notice -->
+      <div id="paidPolicyNoticeBox" class="paid-policy-notice" style="display:none;">
+        <h4>🛡️ रिफ़ंड और कैंसलेशन नीति (Refund & Cancellation Policy):</h4>
+        <ul>
+          <li>चूँकि हमारे सभी कोर्सेज, PDF नोट्स और टेस्ट सीरीज़ डिजिटल उत्पाद (Digital Content) हैं, इसलिए एक बार पेमेंट सफल होने और एक्सेस मिलने के बाद <strong>कोई रिफ़ंड (No Refund) या कैंसलेशन नहीं</strong> होगा।</li>
+          <li>यदि पेमेंट कटने के बाद किसी तकनीकी कारण से कोर्स अनलॉक नहीं होता है, तो छात्र <a href="mailto:exammasti.in@gmail.com">exammasti.in@gmail.com</a> या हमारे आधिकारिक <a href="https://wa.me/919234004561?text=नमस्ते%20Exammasti.in%20सपोर्ट%20टीम%2C%20मेरे%20Paid%20Course%20पेमेंट/अनलॉक%20में%20सहायता%20चाहिए।" target="_blank" rel="noopener noreferrer">WhatsApp (+91 9234004561)</a> पर संपर्क कर सकते हैं—<strong>24 घंटे के भीतर</strong> समस्या हल कर दी जाएगी या पेमेंट वापस कर दिया जाएगा।</li>
+        </ul>
+      </div>
     </div>
   </div>
 
   <!-- Interactive Quiz Modal -->
   <div id="quizModalOverlay" class="quiz-modal-overlay">
     <div class="quiz-modal-box">
+      <!-- Top Header with Back Button + Countdown Timer -->
+      <div class="quiz-header-row">
+        <button type="button" id="quizExitBackBtn" class="quiz-exit-back-btn" onclick="closeQuizModal()">← Back</button>
+        <span id="quizTimerPill" class="quiz-timer-pill">⏱️ 00:00</span>
+      </div>
+
       <div class="quiz-top-bar">
         <span id="quizModalTitle" class="quiz-badge">Quiz</span>
         <span id="quizModalScore" class="quiz-score-pill">अंक: 0 / 0</span>
@@ -801,14 +877,14 @@
         <div id="quizModalOptions"></div>
       </div>
 
-      <!-- Final Result View (Shows score + Share Result with Friends + ONLY wrong answers with detailed explanation) -->
+      <!-- Final Result View (Shows score + Correct / Wrong / Skipped separately + Share Result + Review) -->
       <div id="quizResultView" style="display:none;">
         <div id="quizFinalSummary" style="background:#f0fdfa; border:1.5px solid #99f6e4; border-radius:14px; padding:14px; margin:10px 0 12px 0; text-align:center;"></div>
         <button type="button" id="shareResultFriendsBtn" class="btn-share-result" onclick="shareQuizResultWithFriends()">📤 दोस्तों के साथ शेयर करें (Score + Website)</button>
         <div id="quizWrongReviewList"></div>
       </div>
 
-      <!-- Navigation Bar: Previous + Next (No 'बंद करें' button) -->
+      <!-- Navigation Bar: Previous + Next -->
       <div style="display:flex; gap:10px; margin-top:14px;">
         <button type="button" id="quizPrevBtn" class="btn-secondary" onclick="prevQuizItem()">← पिछला</button>
         <button type="button" id="quizNextBtn" class="btn-action" onclick="nextQuizItem()">अगला →</button>
@@ -887,9 +963,10 @@
           <li>Exammasti.in पर उपलब्ध सभी स्टडी नोट्स, PDFs और अध्ययन सामग्री केवल छात्रों की व्यक्तिगत परीक्षा तैयारी (Personal Educational Use) के लिए हैं।</li>
           <li>बिना अनुमति के इन नोट्स या सामग्री को कॉपी करना, बेचना या किसी अन्य प्लेटफ़ॉर्म पर दोबारा अपलोड करना मना है।</li>
         </ul>
-        <h4>रिफंड और कैंसलेशन नीति (Refund & Cancellation Policy):</h4>
+        <h4>रिफ़ंड और कैंसलेशन नीति (Refund & Cancellation Policy):</h4>
         <ul>
-          <li>चूँकि हमारे सभी कोर्सेज और PDF नोट्स डिजिटल सामग्री हैं, इसलिए एक्सेस या लिंक मिलने के बाद कोई रिफंड (No Refund) या कैंसलेशन नहीं होगा।</li>
+          <li>चूँकि हमारे सभी कोर्सेज, PDF नोट्स और टेस्ट सीरीज़ डिजिटल उत्पाद (Digital Content) हैं, इसलिए एक बार पेमेंट सफल होने और एक्सेस मिलने के बाद <strong>कोई रिफ़ंड (No Refund) या कैंसलेशन नहीं</strong> होगा।</li>
+          <li>यदि पेमेंट कटने के बाद किसी तकनीकी कारण से कोर्स अनलॉक नहीं होता है, तो छात्र <a href="mailto:exammasti.in@gmail.com" style="color:#0f766e; font-weight:700;">exammasti.in@gmail.com</a> या हमारे आधिकारिक <a href="https://wa.me/919234004561?text=नमस्ते%20Exammasti.in%20सपोर्ट%20टीम%2C%20मेरे%20Paid%20Course%20पेमेंट/अनलॉक%20में%20सहायता%20चाहिए।" target="_blank" rel="noopener noreferrer" style="color:#0f766e; font-weight:700;">WhatsApp (+91 9234004561)</a> पर संपर्क कर सकते हैं—<strong>24 घंटे के भीतर</strong> समस्या हल कर दी जाएगी या पेमेंट वापस कर दिया जाएगा।</li>
         </ul>
       </div>
       <button class="btn-action" onclick="closeInfoModal('termsModal')">Close</button>
@@ -909,7 +986,7 @@
 
       <div id="authMsgBox" class="auth-msg-box"></div>
 
-      <!-- 1. New Account Registration Form (Name, Mobile, Course Name Only, Password, Confirm Password) -->
+      <!-- 1. New Account Registration Form -->
       <form id="registerForm">
         <label for="pName">पूरा नाम (Full Name) *</label>
         <input type="text" id="pName" required placeholder="अपना पूरा नाम लिखें" />
@@ -953,7 +1030,7 @@
         </div>
       </form>
 
-      <!-- 2. Login Form (Mobile ID + Password + Forgot Password Link) -->
+      <!-- 2. Login Form -->
       <form id="loginForm" style="display:none;">
         <label for="loginMob">मोबाइल नंबर (Registered Mobile ID) *</label>
         <input type="tel" id="loginMob" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="रजिस्टर्ड मोबाइल नंबर दर्ज करें" />
@@ -969,7 +1046,7 @@
         </div>
       </form>
 
-      <!-- 3. Password Reset Form (Verify Mobile + Registered Name, then Set & Confirm New Password) -->
+      <!-- 3. Password Reset Form -->
       <form id="resetForm" style="display:none;">
         <label for="resetMob">रजिस्टर्ड मोबाइल नंबर *</label>
         <input type="tel" id="resetMob" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="अपना 10 अंकों का रजिस्टर्ड नंबर" />
@@ -1021,7 +1098,66 @@
     let bookmarks = loadBookmarks();
     let isResultShown = false;
     let activeScoring = { pos: 1, neg: 0, patternText: "" };
-    let lastResultSummary = { title: "Quiz", earned: 0, max: 0, total: 0, wrong: 0 };
+    let lastResultSummary = { title: "Quiz", earned: 0, max: 0, total: 0, correct: 0, wrong: 0, skipped: 0 };
+
+    // Quiz Countdown Timer State
+    let quizTimerInterval = null;
+    let quizRemainingSeconds = 0;
+
+    function formatTimerText(sec) {
+      const safeSec = Math.max(0, sec);
+      const hrs = Math.floor(safeSec / 3600);
+      const mins = Math.floor((safeSec % 3600) / 60);
+      const remSec = safeSec % 60;
+      if (hrs > 0) {
+        return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(remSec).padStart(2, "0")}`;
+      }
+      return `${String(mins).padStart(2, "0")}:${String(remSec).padStart(2, "0")}`;
+    }
+
+    function clearQuizTimer() {
+      if (quizTimerInterval) {
+        clearInterval(quizTimerInterval);
+        quizTimerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const pill = document.getElementById("quizTimerPill");
+      if (!pill) return;
+      pill.textContent = "⏱️ " + formatTimerText(quizRemainingSeconds);
+      pill.classList.toggle("danger", quizRemainingSeconds <= 60);
+    }
+
+    function startQuizTimer(totalQuestions) {
+      clearQuizTimer();
+      // प्रति प्रश्न 45 सेकंड, कम से कम 5 मिनट (300 सेकंड)
+      quizRemainingSeconds = Math.max(300, totalQuestions * 45);
+      updateTimerDisplay();
+
+      quizTimerInterval = setInterval(() => {
+        quizRemainingSeconds--;
+        updateTimerDisplay();
+        if (quizRemainingSeconds <= 0) {
+          clearQuizTimer();
+          if (!isResultShown) {
+            showFinalWrongOnlyResult(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function closeQuizModal(forceClose) {
+      const overlay = document.getElementById("quizModalOverlay");
+      if (!overlay || !overlay.classList.contains("show")) return;
+
+      if (!forceClose && !isResultShown) {
+        const leave = confirm("क्या आप क्विज़ से बाहर जाना चाहते हैं?");
+        if (!leave) return;
+      }
+      clearQuizTimer();
+      overlay.classList.remove("show");
+    }
 
     function loadBookmarks() {
       try { return JSON.parse(localStorage.getItem(BOOKMARK_KEY) || "[]"); }
@@ -1327,6 +1463,7 @@
       document.getElementById("modeCardPaid").classList.remove("active");
       document.getElementById("allAccessDiscountBanner").style.display = "none";
       document.getElementById("dashMetaRow").style.display = "none";
+      document.getElementById("paidPolicyNoticeBox").style.display = "none";
       document.getElementById("subSectionsContainer").innerHTML = "";
       document.getElementById("optionSelector").style.display = "none";
       document.getElementById("nccComboBtn").style.display = "none";
@@ -1349,6 +1486,7 @@
       const isPaid = (mode === "paid");
       document.getElementById("allAccessDiscountBanner").style.display = isPaid ? "block" : "none";
       document.getElementById("dashMetaRow").style.display = isPaid ? "flex" : "none";
+      document.getElementById("paidPolicyNoticeBox").style.display = isPaid ? "block" : "none";
       document.getElementById("allAccessBtn").style.display = isPaid ? "flex" : "none";
       document.getElementById("nccComboBtn").style.display = (isPaid && activeCourseId === "ncc") ? "flex" : "none";
 
@@ -1451,7 +1589,7 @@
       pendingAction = null;
     }
 
-    // 1. Register New Account Handler (Prevents duplicate mobile registration + requires Password & Confirm Password)
+    // 1. Register New Account Handler
     document.getElementById("registerForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const name = document.getElementById("pName").value.trim();
@@ -1497,7 +1635,7 @@
       completeAuthSuccess(newAccount);
     });
 
-    // 2. Login Handler (Mobile ID + Password Verification)
+    // 2. Login Handler
     document.getElementById("loginForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const mobile = document.getElementById("loginMob").value.trim();
@@ -1523,7 +1661,7 @@
       completeAuthSuccess(acc);
     });
 
-    // 3. Password Reset Handler (Verify Mobile + Registered Name, then update Password)
+    // 3. Password Reset Handler
     document.getElementById("resetForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const mobile = document.getElementById("resetMob").value.trim();
@@ -1689,6 +1827,8 @@
       document.getElementById("quizActiveView").style.display = "block";
       document.getElementById("quizResultView").style.display = "none";
       document.getElementById("quizModalOverlay").classList.add("show");
+      history.pushState({ page: "quiz" }, "");
+      startQuizTimer(quizQueue.length);
       renderQuizStep();
     }
 
@@ -1697,6 +1837,7 @@
       const total = quizQueue.length;
       const item = quizQueue[quizIdx];
       const chosen = userAnswers[quizIdx];
+      const isLocked = (chosen !== null && chosen !== undefined);
 
       document.getElementById("quizActiveView").style.display = "block";
       document.getElementById("quizResultView").style.display = "none";
@@ -1715,15 +1856,19 @@
         btn.className = "quiz-opt-btn";
         btn.textContent = String.fromCharCode(65 + i) + ". " + optText;
 
-        if (chosen !== null && chosen !== undefined) {
+        if (isLocked) {
+          btn.disabled = true;
+          btn.classList.add("locked");
           if (i === item.ans) btn.classList.add("correct");
           else if (i === chosen && chosen !== item.ans) btn.classList.add("wrong");
+        } else {
+          btn.onclick = () => {
+            // एक बार टच करने पर तुरंत लॉक हो जाए (दोबारा नहीं बदलेगा)
+            if (userAnswers[quizIdx] !== null && userAnswers[quizIdx] !== undefined) return;
+            userAnswers[quizIdx] = i;
+            renderQuizStep();
+          };
         }
-
-        btn.onclick = () => {
-          userAnswers[quizIdx] = i;
-          renderQuizStep();
-        };
         optsWrap.appendChild(btn);
       });
 
@@ -1751,7 +1896,7 @@
         quizIdx++;
         renderQuizStep();
       } else {
-        showFinalWrongOnlyResult();
+        showFinalWrongOnlyResult(false);
       }
     }
 
@@ -1761,6 +1906,7 @@
       const shareText =
         `🏆 ${studentName} ने Exammasti.in पर "${lastResultSummary.title}" क्विज़ हल किया!\n` +
         `📊 स्कोर: ${lastResultSummary.earned} / ${lastResultSummary.max} अंक (कुल ${lastResultSummary.total} प्रश्न)\n` +
+        `✅ सही: ${lastResultSummary.correct} | ❌ ग़लत: ${lastResultSummary.wrong} | ⏭️ छूटा हुआ: ${lastResultSummary.skipped}\n` +
         `आप भी प्रैक्टिस करें और नोट्स/PDF देखें: ${EXAMMASTI_SITE_URL}`;
 
       if (navigator.share) {
@@ -1774,33 +1920,55 @@
       }
     }
 
-    function showFinalWrongOnlyResult() {
+    function showFinalWrongOnlyResult(isTimeUp) {
       isResultShown = true;
+      clearQuizTimer();
       updateBookmarkButton();
 
       const total = quizQueue.length;
       const maxMarks = total * activeScoring.pos;
       const earnedMarks = computeCurrentScore();
+
+      let correctCount = 0;
       let wrongCount = 0;
+      let skippedCount = 0;
 
       const wrongItemsHtml = [];
+      const skippedItemsHtml = [];
+
       for (let i = 0; i < total; i++) {
         const qItem = quizQueue[i];
         const chosen = userAnswers[i];
-        if (chosen !== qItem.ans) {
+        const rightOptLabel = (qItem.opts[qItem.ans] !== undefined)
+          ? (String.fromCharCode(65 + qItem.ans) + ". " + qItem.opts[qItem.ans])
+          : "";
+
+        if (chosen === null || chosen === undefined) {
+          skippedCount++;
+          const expText = qItem.exp
+            ? qItem.exp
+            : "यह प्रश्न आपने छोड़ दिया था; सही उत्तर (" + rightOptLabel + ") ध्यान में रखें।";
+          skippedItemsHtml.push(`
+            <div class="skipped-review-card">
+              <div class="wrong-review-q">प्रश्न ${i + 1}: ${qItem.q}</div>
+              <div class="skipped-review-ans">स्थिति: छूटा हुआ (उत्तर नहीं दिया गया)</div>
+              <div class="wrong-review-right">सही उत्तर: ${rightOptLabel}</div>
+              <div class="wrong-review-exp"><strong>व्याख्या:</strong> ${expText}</div>
+            </div>
+          `);
+        } else if (chosen === qItem.ans) {
+          correctCount++;
+        } else {
           wrongCount++;
-          const userOptLabel = (chosen !== null && chosen !== undefined && qItem.opts[chosen] !== undefined)
+          const userOptLabel = (qItem.opts[chosen] !== undefined)
             ? (String.fromCharCode(65 + chosen) + ". " + qItem.opts[chosen])
-            : "उत्तर नहीं दिया गया";
-          const rightOptLabel = (qItem.opts[qItem.ans] !== undefined)
-            ? (String.fromCharCode(65 + qItem.ans) + ". " + qItem.opts[qItem.ans])
             : "";
-          const penaltyNote = (chosen !== null && chosen !== undefined && activeScoring.neg > 0)
+          const penaltyNote = (activeScoring.neg > 0)
             ? ` (माइनस मार्किंग: -${formatScoreNumber(activeScoring.neg)} अंक)`
             : "";
           const expText = qItem.exp
             ? qItem.exp
-            : "यह प्रश्न गलत हुआ है; सही विकल्प (" + rightOptLabel + ") के अनुसार इस विषय का नियम दोहराएँ।";
+            : "यह प्रश्न ग़लत हुआ है; सही विकल्प (" + rightOptLabel + ") के अनुसार इस विषय का नियम दोहराएँ।";
 
           wrongItemsHtml.push(`
             <div class="wrong-review-card">
@@ -1818,26 +1986,48 @@
         earned: formatScoreNumber(earnedMarks),
         max: formatScoreNumber(maxMarks),
         total,
-        wrong: wrongCount
+        correct: correctCount,
+        wrong: wrongCount,
+        skipped: skippedCount
       };
 
       document.getElementById("quizModalScore").textContent = "अंक: " + formatScoreNumber(earnedMarks) + " / " + formatScoreNumber(maxMarks);
-      document.getElementById("quizModalMeta").textContent = "अंतिम परिणाम • " + activeScoring.patternText;
+      document.getElementById("quizModalMeta").textContent = (isTimeUp ? "⏰ समय समाप्त! " : "") + "अंतिम परिणाम • " + activeScoring.patternText;
       document.getElementById("quizActiveView").style.display = "none";
       document.getElementById("quizResultView").style.display = "block";
 
       document.getElementById("quizFinalSummary").innerHTML = `
+        ${isTimeUp ? '<div style="color:#dc2626; font-size:0.84rem; font-weight:800; margin-bottom:4px;">⏰ समय समाप्त होने पर क्विज़ अपने आप सबमिट हो गया</div>' : ''}
         <div style="font-size:1.15rem; font-weight:800; color:#0f766e;">🏆 आपका स्कोर: ${formatScoreNumber(earnedMarks)} / ${formatScoreNumber(maxMarks)} अंक</div>
-        <div style="font-size:0.86rem; color:#334155; margin-top:4px; font-weight:700;">
-          कुल प्रश्न: ${total}  •  गलत / छूटे प्रश्न: ${wrongCount}
+        <div style="font-size:0.82rem; color:#475569; margin-top:2px; font-weight:700;">कुल प्रश्न: ${total}</div>
+        <div class="result-stats-grid">
+          <div class="stat-card correct">
+            <span class="stat-num">✅ ${correctCount}</span>
+            <span class="stat-lbl">सही (Correct)</span>
+          </div>
+          <div class="stat-card wrong">
+            <span class="stat-num">❌ ${wrongCount}</span>
+            <span class="stat-lbl">ग़लत (Wrong)</span>
+          </div>
+          <div class="stat-card skipped">
+            <span class="stat-num">⏭️ ${skippedCount}</span>
+            <span class="stat-lbl">छूटा हुआ (Skipped)</span>
+          </div>
         </div>
       `;
 
       const listEl = document.getElementById("quizWrongReviewList");
-      if (wrongItemsHtml.length === 0) {
-        listEl.innerHTML = `<div style="background:#dcfce7; color:#166534; padding:12px; border-radius:12px; font-weight:800; text-align:center;">🎉 शानदार! आपका कोई भी प्रश्न गलत नहीं हुआ है।</div>`;
+      if (wrongItemsHtml.length === 0 && skippedItemsHtml.length === 0) {
+        listEl.innerHTML = `<div style="background:#dcfce7; color:#166534; padding:12px; border-radius:12px; font-weight:800; text-align:center;">🎉 शानदार! आपने सभी प्रश्न सही हल किए हैं।</div>`;
       } else {
-        listEl.innerHTML = wrongItemsHtml.join("");
+        let htmlOut = "";
+        if (wrongItemsHtml.length > 0) {
+          htmlOut += `<div class="review-section-title wrong-head">❌ ग़लत प्रश्न (${wrongCount})</div>` + wrongItemsHtml.join("");
+        }
+        if (skippedItemsHtml.length > 0) {
+          htmlOut += `<div class="review-section-title skipped-head">⏭️ छूटे हुए प्रश्न (${skippedCount})</div>` + skippedItemsHtml.join("");
+        }
+        listEl.innerHTML = htmlOut;
       }
 
       document.getElementById("quizPrevBtn").disabled = false;
@@ -1900,9 +2090,11 @@
       const origOpenDash = openCourseDashboard;
       openCourseDashboard = function(cId) { origOpenDash(cId); history.pushState({ page: "dashboard" }, ""); };
       window.addEventListener("popstate", function() {
+        const quizModal = document.getElementById("quizModalOverlay");
         const dash = document.getElementById("courseDashboard");
         const reg = document.getElementById("regOverlay");
-        if (reg && reg.style.display === "flex") hideOverlay();
+        if (quizModal && quizModal.classList.contains("show")) closeQuizModal(true);
+        else if (reg && reg.style.display === "flex") hideOverlay();
         else if (dash && dash.style.display === "block") closeDashboard();
       });
     })();
