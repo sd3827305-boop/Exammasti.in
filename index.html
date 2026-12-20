@@ -824,6 +824,14 @@
         <span class="meta-chip teal">Validity: 1 Year</span>
       </div>
 
+      <!-- NCC C-Certificate Image Box (Shown when NCC Paid Course is selected) -->
+      <div id="nccCertBox" style="display:none; background:#f0fdfa; border:2px solid #0f766e; border-radius:16px; padding:14px; margin:12px 0; text-align:center;">
+        <div style="font-size:0.9rem; font-weight:800; color:#0f766e; margin-bottom:8px;">
+          🎖️ Mentor's NCC 'C' Certificate
+        </div>
+        <img src="c-cert.png" alt="NCC C Certificate" style="width:100%; max-width:420px; border-radius:10px; border:1px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.1);" />
+      </div>
+
       <div id="subSectionsContainer"></div>
 
       <!-- Updated 2-Category Option Selector -->
@@ -1109,7 +1117,7 @@
     </div>
   </div>
 
-  <!-- Course-Specific Routing + Isolated Quiz Engine (Reads questions.js) -->
+  <!-- Course-Specific Routing + Modular JSON & Quiz Engine -->
   <script>
     const NCC_ONLY_PDF_URL = "https://drive.google.com/file/d/1075cd6q7Zu6wYPOQlF4TOI6PqtBRbFM-/view?usp=drivesdk";
     const NCC_MODEL_PDF_URL = "https://drive.google.com/file/d/1aJy03C10lv6urpdDa0ZjyJfrjyB84JxZ/view?usp=drivesdk";
@@ -1432,6 +1440,7 @@
       document.getElementById("dashMetaRow").style.display = "none";
       document.getElementById("paidPolicyNoticeBox").style.display = "none";
       document.getElementById("subSectionsContainer").innerHTML = "";
+      document.getElementById("nccCertBox").style.display = "none";
       document.getElementById("optionSelector").style.display = "none";
       document.getElementById("nccComboBtn").style.display = "none";
       document.getElementById("allAccessBtn").style.display = "none";
@@ -1451,6 +1460,7 @@
       document.getElementById("modeCardPaid").classList.toggle("active", mode === "paid");
 
       const isPaid = (mode === "paid");
+      document.getElementById("nccCertBox").style.display = (activeCourseId === "ncc" && isPaid) ? "block" : "none";
       document.getElementById("allAccessDiscountBanner").style.display = isPaid ? "block" : "none";
       document.getElementById("dashMetaRow").style.display = isPaid ? "flex" : "none";
       document.getElementById("paidPolicyNoticeBox").style.display = isPaid ? "block" : "none";
@@ -1741,6 +1751,72 @@
       return [];
     }
 
+    // Modular JSON Loader (बिना HTML बदले data/ फ़ोल्डर से 4-पार्ट JSON लोड करने के लिए)
+    async function loadModularQuestions(courseId, subSec, modeType) {
+      const subKeyMap = {
+        "NCC 'A'": "ncc_A",
+        "NCC 'B'": "ncc_B",
+        "NCC 'C'": "ncc_C",
+        "Paper 1 (General)": "ugc_p1",
+        "Paper 2 (History)": "ugc_p2",
+        "भौतिकी (Physics)": "science_physics",
+        "रसायन विज्ञान (Chemistry)": "science_chemistry",
+        "जीव विज्ञान (Biology)": "science_biology",
+        "इतिहास (History)": "history",
+        "भूगोल (Geography)": "geography",
+        "राजनीति विज्ञान (Political Science)": "pol_science",
+        "संविधान (Polity)": "polity",
+        "अर्थशास्त्र (Economics)": "economics",
+        "पर्यावरण अध्ययन (EVS)": "evs",
+        "समाजशास्त्र (Sociology)": "sociology",
+        "मनोविज्ञान (Psychology)": "psychology",
+        "दर्शनशास्त्र (Philosophy)": "philosophy",
+        "गृह विज्ञान (Home Science)": "home_science",
+        "हिंदी (Hindi)": "hindi",
+        "अंग्रेज़ी (English)": "english"
+      };
+
+      const targetKey = subSec ? (subKeyMap[subSec] || courseId) : courseId;
+      const normalize = (arr) => Array.isArray(arr)
+        ? arr.map(item => ({
+            q: item.q,
+            opts: Array.isArray(item.opts) ? item.opts : (Array.isArray(item.ops) ? item.ops : []),
+            ans: item.ans,
+            exp: item.exp || ""
+          })).filter(item => item.q && item.opts.length > 0)
+        : [];
+
+      let filesToTry = [];
+      if (modeType === "pyq_quiz") {
+        filesToTry = [`data/${targetKey}_pyq.json`];
+      } else if (modeType === "model_quiz") {
+        filesToTry = [`data/${targetKey}_model.json`, `data/${courseId}_model.json`];
+      } else if (modeType === "topic_quiz") {
+        filesToTry = [`data/${targetKey}_part1.json`];
+      } else {
+        filesToTry = [
+          `data/${targetKey}_part1.json`,
+          `data/${targetKey}_part2.json`,
+          `data/${targetKey}_part3.json`,
+          `data/${targetKey}_part4.json`
+        ];
+      }
+
+      let combined = [];
+      for (const path of filesToTry) {
+        try {
+          const res = await fetch(path + "?v=" + Date.now());
+          if (res.ok) {
+            const data = await res.json();
+            combined.push(...normalize(data));
+          }
+        } catch (e) {}
+      }
+
+      if (combined.length > 0) return combined;
+      return resolveStrictQuestions(courseId, subSec, modeType);
+    }
+
     function computeCurrentScore() {
       let score = 0;
       for (let i = 0; i < quizQueue.length; i++) {
@@ -1784,7 +1860,7 @@
 
     function launchQuizModal(title, questionsList, scoringSpec) {
       if (!questionsList || questionsList.length === 0) {
-        alert(title + " के प्रश्न अभी questions.js में उपलब्ध नहीं हैं।");
+        alert(title + " के प्रश्न अभी उपलब्ध नहीं हैं।");
         return;
       }
       activeScoring = scoringSpec || { pos: 1, neg: 0, maxSeconds: 0, patternText: "प्रति प्रश्न +1 अंक" };
@@ -2066,11 +2142,12 @@
         return;
       }
 
-      // Free Mode — Study Quiz Material (MCQ)
+      // Free Mode — Study Quiz Material (MCQ) - Auto JSON Loader
       const spec = getScoringSpec(activeCourseId, selectedSubSection);
       if (optType === "topic_quiz" || optType === "all_mix_quiz" || optType === "pyq_quiz" || optType === "model_quiz") {
-        const list = resolveStrictQuestions(activeCourseId, selectedSubSection, optType);
-        launchQuizModal(topicLabel + " — " + optLabels[optType], list, spec);
+        loadModularQuestions(activeCourseId, selectedSubSection, optType).then(list => {
+          launchQuizModal(topicLabel + " — " + optLabels[optType], list, spec);
+        });
         return;
       }
 
