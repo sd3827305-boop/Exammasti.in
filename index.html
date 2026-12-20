@@ -824,14 +824,6 @@
         <span class="meta-chip teal">Validity: 1 Year</span>
       </div>
 
-      <!-- NCC C-Certificate Image Box (Shown when NCC Paid Course is selected) -->
-      <div id="nccCertBox" style="display:none; background:#f0fdfa; border:2px solid #0f766e; border-radius:16px; padding:14px; margin:12px 0; text-align:center;">
-        <div style="font-size:0.9rem; font-weight:800; color:#0f766e; margin-bottom:8px;">
-          🎖️ Mentor's NCC 'C' Certificate
-        </div>
-        <img src="c-cert.png" alt="NCC C Certificate" style="width:100%; max-width:420px; border-radius:10px; border:1px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.1);" />
-      </div>
-
       <div id="subSectionsContainer"></div>
 
       <!-- Updated 2-Category Option Selector -->
@@ -906,6 +898,18 @@
           <li>यदि पेमेंट कटने के बाद किसी तकनीकी कारण से कोर्स अनलॉक नहीं होता है, तो छात्र <a href="mailto:exammasti.in@gmail.com">exammasti.in@gmail.com</a> या हमारे आधिकारिक <a href="https://wa.me/919234004561?text=नमस्ते%20Exammasti.in%20सपोर्ट%20टीम%2C%20मेरे%20Paid%20Course%20पेमेंट/अनलॉक%20में%20सहायता%20चाहिए।" target="_blank" rel="noopener noreferrer">WhatsApp (+91 9234004561)</a> पर संपर्क कर सकते हैं—<strong>24 घंटे के भीतर</strong> समस्या हल कर दी जाएगी या पेमेंट वापस कर दिया जाएगा।</li>
         </ul>
       </div>
+    </div>
+  </div>
+
+  <!-- NCC C-Certificate Auto Popup Modal (Free & Paid दोनों के लिए) -->
+  <div id="nccCertModal" class="info-modal-overlay" onclick="if(event.target===this) closeNccCertPopup()">
+    <div class="info-modal-box" style="text-align:center; max-width:460px; position:relative;">
+      <div class="info-modal-header" style="margin-bottom:10px;">
+        <h3 style="font-size:1.05rem;">🎖️ Mentor's NCC 'C' Certificate</h3>
+        <button type="button" class="info-close-x" onclick="closeNccCertPopup()" style="font-size:1.8rem; font-weight:800; color:#dc2626; line-height:1;">&times;</button>
+      </div>
+      <img src="c-cert.png" alt="NCC C Certificate" style="width:100%; border-radius:12px; border:1.5px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.12); margin-bottom:12px;" />
+      <button type="button" class="btn-action" onclick="closeNccCertPopup()">Close (बंद करें)</button>
     </div>
   </div>
 
@@ -1126,6 +1130,15 @@
 
     function openInfoModal(id) { document.getElementById(id).classList.add('show'); }
     function closeInfoModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    function openNccCertPopup() {
+      const modal = document.getElementById("nccCertModal");
+      if (modal) modal.classList.add("show");
+    }
+    function closeNccCertPopup() {
+      const modal = document.getElementById("nccCertModal");
+      if (modal) modal.classList.remove("show");
+    }
 
     function shareWebsite() {
       const shareData = { title: 'Exammasti.in', text: 'NCC, Bihar Special, BPSC, 11th-12th Arts aur B.Ed ke liye Study Notes & PDFs dekhein:', url: EXAMMASTI_SITE_URL };
@@ -1440,7 +1453,7 @@
       document.getElementById("dashMetaRow").style.display = "none";
       document.getElementById("paidPolicyNoticeBox").style.display = "none";
       document.getElementById("subSectionsContainer").innerHTML = "";
-      document.getElementById("nccCertBox").style.display = "none";
+      closeNccCertPopup();
       document.getElementById("optionSelector").style.display = "none";
       document.getElementById("nccComboBtn").style.display = "none";
       document.getElementById("allAccessBtn").style.display = "none";
@@ -1460,7 +1473,14 @@
       document.getElementById("modeCardPaid").classList.toggle("active", mode === "paid");
 
       const isPaid = (mode === "paid");
-      document.getElementById("nccCertBox").style.display = (activeCourseId === "ncc" && isPaid) ? "block" : "none";
+
+      // NCC में Free या Paid चुनते ही C-Certificate अपने आप पॉपअप में खुलेगा
+      if (activeCourseId === "ncc") {
+        openNccCertPopup();
+      } else {
+        closeNccCertPopup();
+      }
+
       document.getElementById("allAccessDiscountBanner").style.display = isPaid ? "block" : "none";
       document.getElementById("dashMetaRow").style.display = isPaid ? "flex" : "none";
       document.getElementById("paidPolicyNoticeBox").style.display = isPaid ? "block" : "none";
@@ -1528,6 +1548,7 @@
     }
 
     function closeDashboard() {
+      closeNccCertPopup();
       document.getElementById("courseDashboard").style.display = "none";
       document.getElementById("coursesWrapper").style.display = "block";
     }
@@ -2159,10 +2180,12 @@
       const origOpenDash = openCourseDashboard;
       openCourseDashboard = function(cId) { origOpenDash(cId); history.pushState({ page: "dashboard" }, ""); };
       window.addEventListener("popstate", function() {
+        const certModal = document.getElementById("nccCertModal");
         const quizModal = document.getElementById("quizModalOverlay");
         const dash = document.getElementById("courseDashboard");
         const reg = document.getElementById("regOverlay");
-        if (quizModal && quizModal.classList.contains("show")) closeQuizModal(true);
+        if (certModal && certModal.classList.contains("show")) closeNccCertPopup();
+        else if (quizModal && quizModal.classList.contains("show")) closeQuizModal(true);
         else if (reg && reg.style.display === "flex") hideOverlay();
         else if (dash && dash.style.display === "block") closeDashboard();
       });
