@@ -200,7 +200,7 @@
     .mp-box.locked { background: #f1f5f9; color: #64748b; border-style: dashed; }
     .mp-tag { display: block; font-size: 0.65rem; font-weight: 500; margin-top: 2px; }
 
-    /* Other Courses (Unchanged clean layout) */
+    /* Other Courses */
     .other-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -296,7 +296,7 @@
 
   <main class="container">
 
-    <!-- NCC SECTION (Updated Compact Structure) -->
+    <!-- NCC SECTION -->
     <section class="section-card">
       <div class="section-head">
         <h2>🎖️ NCC A, B & C सर्टिफिकेट</h2>
@@ -334,7 +334,7 @@
       <div id="nccPanel"></div>
     </section>
 
-    <!-- OTHER COURSES (Untouched) -->
+    <!-- OTHER COURSES -->
     <section class="section-card">
       <div class="section-head">
         <h2>📚 अन्य प्रतियोगी परीक्षाएँ</h2>
@@ -384,8 +384,7 @@
     // ==============================
     // 1. GOOGLE ONE-TAP AUTH CONFIG
     // ==============================
-    // नीचे अपना असली Google Cloud OAuth Client ID डालें:
-    const GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
+    const GOOGLE_CLIENT_ID = "464236891538-h951974fogh8sd69np1cjhp0bp3mb4id.apps.googleusercontent.com";
 
     // पेड यूज़र स्टेटस (फ्री यूज़र के लिए false रखें, पेड के लिए true)
     let isPaidUser = false;
@@ -462,14 +461,14 @@
         google.accounts.id.initialize({
           client_id: GOOGLE_CLIENT_ID,
           callback: handleCredentialResponse,
-          auto_select: true, // फ़ोन का सक्रिय Google अकाउंट अपने-आप चुनेगा
+          auto_select: true,
           cancel_on_tap_outside: false
         });
         google.accounts.id.renderButton(
           document.getElementById("googleSignInBtn"),
           { theme: "filled_blue", size: "large", text: "continue_with", width: 280 }
         );
-        google.accounts.id.prompt(); // One-Tap पॉपअप
+        google.accounts.id.prompt();
       }
     };
 
@@ -558,7 +557,7 @@
       const panel = document.getElementById("nccPanel");
       let boxes = "";
       for (let i = 1; i <= 10; i++) {
-        const unlocked = isPaidUser || i <= 2; // फ्री में केवल 1 और 2
+        const unlocked = isPaidUser || i <= 2;
         boxes += `
           <div class="mp-box ${unlocked ? 'free' : 'locked'}" onclick="handleModelPaperClick(${i}, ${unlocked})">
             मॉडल पेपर ${i}
