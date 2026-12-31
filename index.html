@@ -158,11 +158,23 @@
     .mode-choice-card h4 { font-size: 1.02rem; font-weight: 800; margin-bottom: 3px; }
     .mode-choice-card p { font-size: 0.76rem; color: #475569; font-weight: 600; }
 
-    /* Inline Certificate Card */
+    /* Inline Certificate Card with Close (X) Button */
     .ncc-inline-cert-box {
       display: none; background: #f8fafc; border: 1.5px solid #cbd5e1;
       border-radius: 16px; padding: 12px; margin: 12px 0 16px 0; text-align: center;
+      position: relative;
     }
+    .inline-cert-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; gap: 8px;
+    }
+    .inline-cert-close-btn {
+      background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5;
+      width: 30px; height: 30px; border-radius: 50%; font-size: 1.2rem;
+      font-weight: 900; line-height: 1; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .inline-cert-close-btn:hover { background: #fecaca; }
     .ncc-inline-cert-box img {
       width: 100%; max-width: 440px; border-radius: 12px;
       border: 1.5px solid #94a3b8; cursor: zoom-in;
@@ -189,9 +201,7 @@
       border-radius: 14px; text-align: center; cursor: pointer; transition: all 0.2s;
     }
     .cat-card:hover, .cat-card.active { background: #f0fdfa; border-color: #0f766e; transform: translateY(-2px); }
-    .cat-card.combo-card { background: #eff6ff; border: 2px solid #2563eb; }
     .cat-card h4 { color: #0f766e; font-size: 0.94rem; font-weight: 800; margin-bottom: 3px; }
-    .cat-card.combo-card h4 { color: #1e3a8a; }
     .cat-card p { font-size: 0.74rem; color: #64748b; }
 
     /* Dynamic Model Paper Grid (1, 2, 3 ... 10+) */
@@ -246,7 +256,9 @@
     .soc-wac { background: #128c7e; }
     .soc-gm { background: #ea4335; }
     .site-footer { background: #0f766e; color: #ffffff; text-align: center; padding: 22px 16px; border-radius: 18px 18px 0 0; margin-top: 24px; }
-    .footer-links a { color: #fef3c7; text-decoration: none; font-weight: 600; margin: 0 6px; }
+    .site-footer p { font-size: 0.86rem; margin-bottom: 8px; }
+    .footer-links { font-size: 0.85rem; }
+    .footer-links a { color: #fef3c7; text-decoration: none; font-weight: 600; margin: 0 6px; cursor: pointer; }
 
     /* Buttons & Modals */
     .btn-action { width: 100%; background: #0f766e; color: #ffffff; border: none; padding: 11px 14px; border-radius: 12px; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
@@ -257,13 +269,18 @@
     .overlay, .info-modal-overlay {
       display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(3px); align-items: center; justify-content: center;
-      padding: 16px; z-index: 1500;
+      padding: 16px; z-index: 9999;
     }
     .info-modal-overlay.show { display: flex; }
     .popup, .info-modal-box { background: #ffffff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 22px; padding: 20px; }
     .info-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .info-modal-header h3 { color: #0f766e; font-size: 1.1rem; font-weight: 800; }
-    .info-close-x { background: none; border: none; font-size: 1.6rem; color: #64748b; cursor: pointer; }
+    .info-close-x { background: none; border: none; font-size: 1.7rem; color: #dc2626; font-weight: 800; cursor: pointer; line-height: 1; }
+    .info-modal-body { font-size: 0.92rem; color: #334155; line-height: 1.55; margin-bottom: 14px; text-align: left; }
+    .info-modal-body p { margin-bottom: 10px; }
+    .info-modal-body h4 { color: #0f766e; font-size: 0.96rem; margin: 10px 0 6px 0; }
+    .info-modal-body ul { padding-left: 18px; margin-bottom: 10px; }
+    .info-modal-body li { margin-bottom: 6px; }
 
     /* Quiz Modal */
     .quiz-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); z-index: 2000; align-items: center; justify-content: center; padding: 14px; }
@@ -488,10 +505,11 @@
         </div>
       </div>
 
-      <!-- Inline NCC 'C' Certificate -->
+      <!-- Inline NCC 'C' Certificate with working X button -->
       <div id="nccInlineCertBox" class="ncc-inline-cert-box">
-        <div style="font-size:0.9rem; font-weight:800; color:#0f766e; margin-bottom:8px;">
-          🎖️ Mentor's NCC 'C' Certificate (क्लिक करके बड़ा देखें)
+        <div class="inline-cert-header">
+          <span style="font-size:0.9rem; font-weight:800; color:#0f766e;">🎖️ Mentor's NCC 'C' Certificate</span>
+          <button type="button" class="inline-cert-close-btn" title="हटाएँ" onclick="hideInlineCert()">&times;</button>
         </div>
         <img src="c-cert.png" alt="NCC C Certificate" onclick="openNccCertPopup()" onerror="this.style.display='none'; document.getElementById('certInlineFallback').style.display='block';" />
         <div id="certInlineFallback" style="display:none; font-size:0.8rem; color:#b91c1c; font-weight:700; margin-top:6px;">
@@ -566,7 +584,7 @@
         <button type="button" class="info-close-x" onclick="closeNccCertPopup()">&times;</button>
       </div>
       <img src="c-cert.png" alt="NCC C Certificate" style="width:100%; border-radius:12px; margin-bottom:12px;" />
-      <button type="button" class="btn-action" onclick="closeNccCertPopup()">Close</button>
+      <button type="button" class="btn-action" onclick="closeNccCertPopup()">Close (बंद करें)</button>
     </div>
   </div>
 
@@ -611,6 +629,87 @@
     </div>
   </div>
 
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>© 2026 Exammasti.in • प्रस्तुति: सुशील दुबे</p>
+    <div class="footer-links">
+      <a href="javascript:void(0)" onclick="openInfoModal('aboutModal')">About Us</a> |
+      <a href="javascript:void(0)" onclick="openInfoModal('contactModal')">Contact Us</a> |
+      <a href="javascript:void(0)" onclick="openInfoModal('privacyModal')">Privacy Policy</a> |
+      <a href="javascript:void(0)" onclick="openInfoModal('termsModal')">Terms & Refund</a>
+    </div>
+  </footer>
+
+  <!-- About Us Modal -->
+  <div id="aboutModal" class="info-modal-overlay" onclick="if(event.target===this) closeInfoModal('aboutModal')">
+    <div class="info-modal-box">
+      <div class="info-modal-header">
+        <h3>हमारे बारे में (About Us)</h3>
+        <button type="button" class="info-close-x" onclick="closeInfoModal('aboutModal')">&times;</button>
+      </div>
+      <div class="info-modal-body">
+        <p><strong style="color:#ea580c;">Exammasti.in</strong> एक समर्पित एजुकेशनल प्लेटफॉर्म है, जिसे प्रतियोगी परीक्षाओं की तैयारी करने वाले छात्रों की मदद के लिए बनाया गया है।</p>
+        <p><strong>नाम:</strong> Sushil Dubey</p>
+      </div>
+      <button type="button" class="btn-action" onclick="closeInfoModal('aboutModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Contact Us Modal -->
+  <div id="contactModal" class="info-modal-overlay" onclick="if(event.target===this) closeInfoModal('contactModal')">
+    <div class="info-modal-box">
+      <div class="info-modal-header">
+        <h3>संपर्क करें (Contact Us)</h3>
+        <button type="button" class="info-close-x" onclick="closeInfoModal('contactModal')">&times;</button>
+      </div>
+      <div class="info-modal-body">
+        <p><strong>नाम:</strong> Sushil Dubey</p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/919234004561?text=नमस्ते%20सर%2C%20मुझे%20Exammasti.in%20के%20कोर्स%20के%20बारे%20में%20जानकारी%20चाहिए।" target="_blank" style="color:#0f766e; font-weight:700;">+91 9234004561</a></p>
+        <p><strong>ईमेल:</strong> exammasti.in@gmail.com</p>
+        <p><strong>WhatsApp Channel:</strong> <a href="https://whatsapp.com/channel/0029VbEfcF4It5rqiMbiV93E" target="_blank" style="color:#0f766e; font-weight:700;">Join Channel</a></p>
+      </div>
+      <button type="button" class="btn-action" onclick="closeInfoModal('contactModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+  <div id="privacyModal" class="info-modal-overlay" onclick="if(event.target===this) closeInfoModal('privacyModal')">
+    <div class="info-modal-box">
+      <div class="info-modal-header">
+        <h3>Privacy Policy</h3>
+        <button type="button" class="info-close-x" onclick="closeInfoModal('privacyModal')">&times;</button>
+      </div>
+      <div class="info-modal-body">
+        <p>At <strong>Exammasti.in</strong>, we collect your name and mobile number strictly to provide study material access and user support.</p>
+        <p>For any questions, email us at <strong>exammasti.in@gmail.com</strong>.</p>
+      </div>
+      <button type="button" class="btn-action" onclick="closeInfoModal('privacyModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Terms & Refund Modal -->
+  <div id="termsModal" class="info-modal-overlay" onclick="if(event.target===this) closeInfoModal('termsModal')">
+    <div class="info-modal-box">
+      <div class="info-modal-header">
+        <h3>Terms & Refund Policy</h3>
+        <button type="button" class="info-close-x" onclick="closeInfoModal('termsModal')">&times;</button>
+      </div>
+      <div class="info-modal-body">
+        <h4>सेवा की शर्तें (Terms & Conditions):</h4>
+        <ul>
+          <li>Exammasti.in पर उपलब्ध सभी स्टडी नोट्स, PDFs और अध्ययन सामग्री केवल छात्रों की व्यक्तिगत परीक्षा तैयारी (Personal Educational Use) के लिए हैं।</li>
+          <li>बिना अनुमति के इन नोट्स या सामग्री को कॉपी करना, बेचना या किसी अन्य प्लेटफ़ॉर्म पर दोबारा अपलोड करना मना है।</li>
+        </ul>
+        <h4>रिफ़ंड और कैंसलेशन नीति (Refund & Cancellation Policy):</h4>
+        <ul>
+          <li>चूँकि हमारे सभी कोर्सेज, PDF नोट्स और टेस्ट सीरीज़ डिजिटल उत्पाद (Digital Content) हैं, इसलिए एक बार पेमेंट सफल होने और एक्सेस मिलने के बाद <strong>कोई रिफ़ंड (No Refund) या कैंसलेशन नहीं</strong> होगा।</li>
+          <li>यदि पेमेंट कटने के बाद किसी तकनीकी कारण से कोर्स अनलॉक नहीं होता है, तो छात्र <a href="mailto:exammasti.in@gmail.com" style="color:#0f766e; font-weight:700;">exammasti.in@gmail.com</a> या हमारे आधिकारिक <a href="https://wa.me/919234004561" target="_blank" rel="noopener noreferrer" style="color:#0f766e; font-weight:700;">WhatsApp (+91 9234004561)</a> पर संपर्क कर सकते हैं—<strong>24 घंटे के भीतर</strong> समस्या हल कर दी जाएगी या पेमेंट वापस कर दिया जाएगा।</li>
+        </ul>
+      </div>
+      <button type="button" class="btn-action" onclick="closeInfoModal('termsModal')">Close</button>
+    </div>
+  </div>
+
   <!-- Auth Modal -->
   <div class="overlay" id="regOverlay">
     <div class="popup">
@@ -646,14 +745,6 @@
     </div>
   </div>
 
-  <footer class="site-footer">
-    <p>© 2026 Exammasti.in • प्रस्तुति: सुशील दुबे</p>
-    <div class="footer-links">
-      <a href="https://wa.me/919234004561" target="_blank">WhatsApp</a> |
-      <a href="mailto:exammasti.in@gmail.com">Gmail</a>
-    </div>
-  </footer>
-
   <!-- Separate JS Data Banks -->
   <script>window.EXAMMASTI_DATA = window.EXAMMASTI_DATA || {};</script>
   <script src="data/ncc-a.js" onerror="void(0)"></script>
@@ -673,7 +764,28 @@
     let pendingResourceAction = null;
     let quizQueue = [], quizIdx = 0, userAnswers = [], isResultShown = false;
     let activeScoring = { pos: 1, neg: 0, maxSeconds: 0, patternText: "" };
-    let quizTimerInterval = null, quizElapsedSeconds = 0, quizMaxSeconds = 0;
+    let quizTimerInterval = null, quizElapsedSeconds = 0;
+
+    function openInfoModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("show");
+    }
+    function closeInfoModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("show");
+    }
+    function openNccCertPopup() {
+      const modal = document.getElementById("nccCertModal");
+      if (modal) modal.classList.add("show");
+    }
+    function closeNccCertPopup() {
+      const modal = document.getElementById("nccCertModal");
+      if (modal) modal.classList.remove("show");
+    }
+    function hideInlineCert() {
+      const box = document.getElementById("nccInlineCertBox");
+      if (box) box.style.display = "none";
+    }
 
     const courseConfig = {
       ncc: { title: "NCC A, B, C Certificate", price: "₹49 / ₹99 Combo", sections: ["NCC 'A'", "NCC 'B'", "NCC 'C'"] },
@@ -732,8 +844,6 @@
       if (navigator.share) navigator.share({ title: "Exammasti.in", text: txt, url: EXAMMASTI_SITE_URL }).catch(() => {});
       else window.open("https://wa.me/?text=" + encodeURIComponent(txt + " " + EXAMMASTI_SITE_URL), "_blank");
     }
-    function openNccCertPopup() { document.getElementById("nccCertModal").classList.add("show"); }
-    function closeNccCertPopup() { document.getElementById("nccCertModal").classList.remove("show"); }
     function closeAudioModal() {
       const p = document.getElementById("modelAudioPlayer");
       p.pause();
@@ -829,7 +939,8 @@
       document.getElementById("dashPriceChip").textContent = "Course Fee: " + cfg.price;
       document.getElementById("modeCardFree").classList.remove("active");
       document.getElementById("modeCardPaid").classList.remove("active");
-      document.getElementById("nccInlineCertBox").style.display = "none";
+      hideInlineCert();
+      closeNccCertPopup();
       document.getElementById("allAccessDiscountBanner").style.display = "none";
       document.getElementById("dashMetaRow").style.display = "none";
       document.getElementById("paidPolicyNoticeBox").style.display = "none";
@@ -840,6 +951,8 @@
     }
 
     function closeDashboard() {
+      hideInlineCert();
+      closeNccCertPopup();
       document.getElementById("courseDashboard").style.display = "none";
       document.getElementById("coursesWrapper").style.display = "block";
     }
