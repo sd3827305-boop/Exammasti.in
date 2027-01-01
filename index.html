@@ -742,8 +742,47 @@
     window.addEventListener("load", () => setTimeout(hidePageLoader, 500));
     setTimeout(hidePageLoader, 2200);
 
-    // Clean Analytics Tracking (केवल Google Analytics GA4 पर — Google Sheet में फालतू विज़िट लॉग नहीं जाएगा)
-    function logVisitorEvent(eventName, detailText) {
+    // Google Analytics (GA4) + Google Sheet ('User Activity' टैब) ट्रैकिंग
+    let sessionStartTime = Date.now();
+    let activeTopicName = "Home Page";
+    let activeTopicStartTime = Date.now();
+
+    function formatTrackDuration(ms) {
+      const sec = Math.max(1, Math.round(ms / 1000));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m > 0 ? `${m} मिनट ${s} सेकंड` : `${s} सेकंड`;
+    }
+
+    function sendActivityToSheet(actionName, topicText, durationText) {
+      const u = readUser();
+      const payload = {
+        type: "activity",
+        name: u ? (u.name || "Student") : "Guest",
+        mobile: u ? (u.mobile || "") : "",
+        action: actionName || "visit",
+        topic: topicText || activeTopicName,
+        duration: durationText || ""
+      };
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    function switchTrackedTopic(newTopic) {
+      const now = Date.now();
+      const spentMs = now - activeTopicStartTime;
+      if (spentMs >= 3000) {
+        sendActivityToSheet("topic_time_spent", activeTopicName, formatTrackDuration(spentMs));
+      }
+      activeTopicName = newTopic || "Home Page";
+      activeTopicStartTime = now;
+    }
+
+    function logVisitorEvent(eventName, detailText, customDuration) {
       const u = readUser();
       if (typeof gtag === "function") {
         gtag("event", eventName, {
@@ -752,7 +791,24 @@
           exam_category: (u && u.exam) ? u.exam : "unknown"
         });
       }
+      sendActivityToSheet(eventName, detailText || activeTopicName, customDuration || "");
     }
+
+    // यूज़र साइट बंद करे या दूसरे ऐप पर जाए, तो बिताया गया समय सेव करें
+    document.addEventListener("visibilitychange", function() {
+      if (document.visibilityState === "hidden") {
+        const topicMs = Date.now() - activeTopicStartTime;
+        const totalMs = Date.now() - sessionStartTime;
+        if (topicMs >= 3000) {
+          sendActivityToSheet("topic_exit", activeTopicName, formatTrackDuration(topicMs));
+        }
+        if (totalMs >= 5000) {
+          sendActivityToSheet("total_site_time", "Full Session", formatTrackDuration(totalMs));
+        }
+      } else if (document.visibilityState === "visible") {
+        activeTopicStartTime = Date.now();
+      }
+    });
 
     // Helpers
     function openInfoModal(id) { document.getElementById(id).classList.add("show"); }
@@ -898,7 +954,7 @@
       cache[u.email] = { name, mobile, exam, planType: updatedUser.planType || "Free", syncedToSheet: true };
       saveProfilesCache(cache);
 
-      // Google Sheet में केवल साफ़ रजिस्ट्रेशन डेटा भेजें (बिना डुप्लीकेट के)
+      // Google Sheet ('Clean Registrations' टैब) में केवल साफ़ रजिस्ट्रेशन डेटा भेजें
       const payload = {
         action: isUpdate ? "profile_update" : "student_register",
         date: new Date().toLocaleDateString("en-IN"),
@@ -1104,6 +1160,7 @@
     function openCourseDashboard(cId) {
       activeCourseId = cId; selectedSubSection = null; selectedMode = null;
       const cfg = courseConfig[cId]; if (!cfg) return;
+      switchTrackedTopic(cfg.title);
       logVisitorEvent("open_course", cfg.title);
       document.getElementById("coursesWrapper").style.display = "none";
       document.getElementById("dashTitle").textContent = cfg.title;
@@ -1275,7 +1332,7 @@
       openInfoModal("paidLockModal");
     }
 
-    function closeDashboard() { closeNccCertPopup(); document.getElementById("courseDashboard").style.display = "none"; document.getElementById("coursesWrapper").style.display = "block"; }
+    function closeDashboard() { switchTrackedTopic("Home Page"); closeNccCertPopup(); document.getElementById("courseDashboard").style.display = "none"; document.getElementById("coursesWrapper").style.display = "block"; }
 
     function triggerOptionAction(optType, extraLabel) {
       if (!ensureLoggedInWithProfile({ type: "option", optType, extraLabel }, (courseConfig[activeCourseId]?.title || "कोर्स") + " एक्सेस करने के लिए Google अकाउंट से लॉगिन करें।")) return;
@@ -1666,7 +1723,7 @@
         }
       }
       lastResultSummary = { title: document.getElementById("quizModalTitle").textContent || "Quiz", earned: formatScoreNumber(earn), max: formatScoreNumber(maxM), total, correct: ok, wrong: bad, skipped: skip, timeTaken: elapsedHindi };
-      logVisitorEvent("finish_quiz", `${lastResultSummary.title} | ${lastResultSummary.earned}/${lastResultSummary.max} | ${elapsedHindi}`);
+      logVisitorEvent("finish_quiz", `${lastResultSummary.title} | स्कोर: ${lastResultSummary.earned}/${lastResultSummary.max}`, elapsedHindi);
       updateScoreBadge();
       document.getElementById("quizModalMeta").textContent = (isTimeUp ? "⏰ समय समाप्त! " : "") + "अंतिम परिणाम • " + activeScoring.patternText;
       document.getElementById("quizActiveView").style.display = "none";
@@ -1725,8 +1782,7 @@
       const date = new Date().toLocaleDateString("hi-IN"), list = loadFeedbacks();
       list.unshift({ name, rating: Number(rating), msg, date });
       try { localStorage.setItem(FEEDBACK_KEY, JSON.stringify(list)); } catch (err) {}
-      fetch(APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ action: "feedback", name, rating, message: msg, date }) }).catch(() => {});
-      logVisitorEvent("submit_feedback", `Rating:${rating} by ${name}`);
+      logVisitorEvent("submit_feedback", `Rating:${rating}★ | ${name}: ${msg}`);
       document.getElementById("feedbackForm").reset(); renderFeedbacks();
       alert("धन्यवाद! आपका फीडबैक जोड़ दिया गया है।");
     });
